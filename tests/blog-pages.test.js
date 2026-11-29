@@ -291,7 +291,7 @@ test('the approved DingTalk article is Chinese only, published, and keeps both s
   const route = `/zh/blog/${slug}/`;
   const source = read(`src/content/blog/${slug}.zh.md`);
   const body = source.replace(/^---\n[\s\S]*?\n---\n/, '');
-  assert.equal(createHash('sha256').update(body).digest('hex'), 'bc8f5df13c757946f1812d321d2259c30305e97f1cd4afcc6fb530bfbe66996d');
+  assert.equal(createHash('sha256').update(body).digest('hex'), 'f41e09cff085e98c8e646fdeae51bcdeba5090ee4a1513734d5f2a31030100e4');
   assert.match(source, /^status: published$/m);
   assert.match(source, /^reviewStatus: approved$/m);
   assert.match(source, new RegExp(`^datePublished: ${thirdPublishedPattern}$`, 'm'));
@@ -369,12 +369,12 @@ test('the approved slides-to-script article is published in both languages with 
   };
   const copy = {
     zh: {
-      hash: '4483de62fe3db4d2fc92639b46e1a43009f5566349d654acc17c01d1d3ae175b',
+      hash: 'ee9c6e56de1ae508bb86d72b33d53aac079dace77577bc762486cea7494822d8',
       title: '把幻灯片改成能开口讲的稿',
       seoTitle: '把幻灯片改成演讲稿：不要照着PPT念 · Oralo',
       limits: [
         '不能当作语音跟随、自动同步幻灯片，或真实人声识别已经实测通过的证据',
-        '测试预览版还不是 App Store 中的正式 Mac 产品',
+        '暂未在中国大陆 App Store 提供，原因是尚未完成备案。',
         '不保证能跳到任意较远的段落',
         '图中文案属于演示内容，不代表真实业务结果',
         '图中“+18%”“12 天”等为示例数据，不是真实业绩',
@@ -390,7 +390,8 @@ test('the approved slides-to-script article is published in both languages with 
         'https://oralo.fun/zh/tools/speech-preview/',
         'https://oralo.fun/zh/voice-following/',
         'https://oralo.fun/zh/#macos',
-        'https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605'
+        'https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605',
+        'https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605?platform=mac'
       ],
       alts: [
         '用户提供的示例演示实拍：后方显示器播放《季度业务进展汇报》幻灯片，前方 Mac 屏幕上方有粉色悬浮提词窗，键盘右侧有一只手。',
@@ -398,12 +399,12 @@ test('the approved slides-to-script article is published in both languages with 
       ]
     },
     en: {
-      hash: 'c3e4b0360aa813edd5fc914860567bc71dc1829b99a1dcd798a4f755fa374df0',
+      hash: 'e87531707e4eee9a6f3c97577e7257ae13ea9c5dbf0e8e4e871f66c472547b61',
       title: 'How to turn your slides into a script you can actually say',
       seoTitle: 'From Slides to a Speakable Script · Oralo',
       limits: [
         'it is not evidence that voice following, automatic slide sync, or live speech recognition has been tested successfully',
-        'The preview is not a finished Mac App Store product',
+        'It is not currently available on the App Store in mainland China.',
         'A jump to a distant paragraph is not guaranteed',
         'The wording and figures on the slides are demonstration content, not a real team’s results',
         'The on-screen wording is demonstration content, not a real business result',
@@ -418,7 +419,8 @@ test('the approved slides-to-script article is published in both languages with 
         'https://oralo.fun/en/tools/speech-preview/',
         'https://oralo.fun/en/voice-following/',
         'https://oralo.fun/en/#macos',
-        'https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605'
+        'https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605',
+        'https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605?platform=mac'
       ],
       alts: [
         'User-provided example demonstration: a large display shows a quarterly update slide, while a Mac in the foreground has a pink floating teleprompter window and a hand near the keyboard.',

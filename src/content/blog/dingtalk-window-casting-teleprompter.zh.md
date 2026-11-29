@@ -64,4 +64,4 @@ heroImage: null
 
 都确认后，再开始讲。观众侧应只看到汇报内容；提词则留在你自己的屏幕上。
 
-如果你要在 Mac 上准备类似的汇报，可以先体验 Oralo 的 macOS 测试预览版。最新版本和安装说明，见 [oralo.fun](https://oralo.fun/zh/#macos)。
+如果你要在 Mac 上准备类似的汇报，可在 App Store 可用地区下载 [Oralo 的 Mac 版](https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605?platform=mac)。暂未在中国大陆 App Store 提供，原因是尚未完成备案。说明见[官网的 Mac 介绍](https://oralo.fun/zh/#macos)。

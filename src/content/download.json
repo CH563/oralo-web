@@ -7,7 +7,8 @@
     "copy": "Copy link",
     "copied": "Link copied. Open it on your iPhone or iPad.",
     "fallback": "Select this link and press Ctrl+C or ⌘C to copy it.",
-    "note": "This shares only the download link, not your script."
+    "note": "This shares only the download link, not your script.",
+    "homeScan": "Scan with your camera to open the App Store for iPhone or iPad. On a Mac, use the Mac App Store link above."
   },
   "zh": {
     "title": "在 iPhone 或 iPad 上打开 Oralo",
@@ -17,6 +18,7 @@
     "copy": "复制链接",
     "copied": "链接已复制，可在 iPhone 或 iPad 上打开。",
     "fallback": "请选中此链接，按 Ctrl+C 或 ⌘C 复制。",
-    "note": "仅分享下载链接，不包含你的讲稿。"
+    "note": "仅分享下载链接，不包含你的讲稿。",
+    "homeScan": "用相机扫码，前往 App Store 下载 iPhone 或 iPad 版。Mac 请使用上方的 Mac 商店链接。"
   }
 }

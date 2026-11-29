@@ -130,11 +130,11 @@ Toastmasters International 在 2023 年的一篇幻灯片建议里写过一个�
 
 如果使用会议或投屏软件，只共享幻灯片或演示所在的应用窗口，并检查观众预览。共享整个桌面时，提词窗也可能被看到。钉钉场景的具体做法，见[《钉钉投屏时，怎样让观众看汇报、自己看提词》](https://oralo.fun/zh/blog/dingtalk-window-casting-teleprompter/)。那篇文章以当时的预览条件为准，不代表所有会议软件或正式 Mac 版已经同样验收。
 
-Oralo 已有 iPhone 与 iPad 版本，并提供 [Mac 测试预览版](https://oralo.fun/zh/#macos)。测试预览版还不是 App Store 中的正式 Mac 产品。若要用语音跟随辅助汇报，先按[语音跟随上手指南](https://oralo.fun/zh/voice-following/)放入一小段自己的讲稿，选对识别语言，完成开始前检查，再练一次停顿、翻页和选句接稿。
+Oralo 已有 iPhone 与 iPad 版本，并在 App Store 可用地区提供 Mac 版。暂未在中国大陆 App Store 提供，原因是尚未完成备案。若要用语音跟随辅助汇报，先按[语音跟随上手指南](https://oralo.fun/zh/voice-following/)放入一小段自己的讲稿，选对识别语言，完成开始前检查，再练一次停顿、翻页和选句接稿。
 
 按当前官网说明，语音跟随会在停顿时等待；当你按稿继续，并且识别到明确的原稿内容时，它会尝试接回原句或附近后文。也可以打开「接稿」，选中一句，以你的选择为准。这些能力有明确边界：不保证能跳到任意较远的段落；背景噪声、距离、多人讲话、语言和设备上的系统模型，都会影响识别。语音暂时无法启动时，指南提供「手动开讲」，仍可用手动切句继续阅读。
 
-现场验收仍然是：听众能否抓住每一页的判断和今天要做的决定，以及你是否能在约定时间内讲完，而不是是否把页面文字完整读出。想在 iPhone 或 iPad 上对着自己的讲稿排练，可以[在 App Store 查看 Oralo](https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605)。这是普通下载链接，不会把文章或工具里的稿件传给 App。Mac 测试预览版的说明与下载入口，见[官网的 Mac 介绍](https://oralo.fun/zh/#macos)。
+现场验收仍然是：听众能否抓住每一页的判断和今天要做的决定，以及你是否能在约定时间内讲完，而不是是否把页面文字完整读出。想在 iPhone 或 iPad 上对着自己的讲稿排练，可以[在 App Store 查看 Oralo](https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605)。这是普通下载链接，不会把文章或工具里的稿件传给 App。Mac 版请使用 [App Store 的 Mac 页面](https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605?platform=mac)，或见[官网的 Mac 介绍](https://oralo.fun/zh/#macos)。
 
 ## 常见问题
 
