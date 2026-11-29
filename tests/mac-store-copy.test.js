@@ -30,7 +30,20 @@ test('homepage Mac actions use the Mac App Store page, and the preview build sta
     assert.deepEqual(hrefs(html, /<div class="announcement">[\s\S]*?<a href="([^"]+)"/), [macUrl]);
     assert.deepEqual(hrefs(html, /<header class="header wrap">[\s\S]*?<a class="button small" href="([^"]+)"/), [iosUrl]);
     assert.deepEqual(hrefs(html, /class="app-store-badge download-link" href="([^"]+)"/), [iosUrl]);
-    assert.deepEqual(hrefs(html, /class="mac-download" href="([^"]+)"/g), [macUrl, macUrl]);
+    assert.deepEqual(hrefs(html, /class="app-store-badge mac-store-badge" href="([^"]+)"/g), [macUrl, macUrl]);
+    assert.equal((html.match(/class="mac-download"/g) || []).length, 0);
+    assert.doesNotMatch(html, /badge-download-on-the-mac-app-store-cn\.svg|Download_on_the_Mac_App_Store_Badge_CNSC/);
+    const badges = [...html.matchAll(/<a class="app-store-badge mac-store-badge" href="[^"]+">([\s\S]*?)<\/a>/g)].map(match => match[1]);
+    assert.equal(badges.length, 2);
+    for (const badge of badges) {
+      assert.match(badge, /src="\/assets\/badge-download-on-the-mac-app-store\.svg"/);
+      assert.equal((badge.match(/<img\b/g) || []).length, 1);
+      assert.doesNotMatch(badge, /↗|<svg|mac-link-arrow/);
+    }
+    const heroActions = html.match(/<div class="download-actions hero-download-actions">([\s\S]*?)<\/div>/)[1];
+    assert.ok(heroActions.indexOf('app-store-badge download-link') < heroActions.indexOf('app-store-badge mac-store-badge'));
+    assert.ok(heroActions.indexOf('app-store-badge mac-store-badge') < heroActions.indexOf('class="source-link"'));
+    assert.match(html, /id="download"[\s\S]*class="button download-link"[\s\S]*class="app-store-badge mac-store-badge"/);
     assert.deepEqual(hrefs(html, /class="mac-release-link" href="([^"]+)"/), [macUrl]);
     assert.deepEqual(hrefs(html, /class="button download-link" href="([^"]+)"/), [iosUrl]);
     assert.deepEqual(hrefs(html, /class="source-link" href="([^"]+)"/), ['https://github.com/CH563/oralo']);
@@ -47,9 +60,14 @@ test('homepage Mac actions use the Mac App Store page, and the preview build sta
   const en = visible(pages.en);
   assert.ok(zh.includes('在 App Store 查看 Mac 版 ↗'));
   assert.ok(zh.includes('下载 Mac 版'));
+  assert.ok(pages.zh.includes('alt="在 Mac App Store 下载"'));
   assert.ok(en.includes('View on the App Store ↗'));
-  assert.ok(en.includes('Get it for Mac'));
   assert.ok(en.includes('Get it on the App Store'));
+  assert.ok(pages.en.includes('alt="Download on the Mac App Store"'));
+  const badge = read('public/assets/badge-download-on-the-mac-app-store.svg');
+  assert.match(badge, /<title>Download_on_the_Mac_App_Store_Badge_US-UK_RGB_blk_092917<\/title>/);
+  assert.match(badge, /width="156\.10054" height="40"/);
+  assert.doesNotMatch(badge, /CNSC|rotate|animation/);
   assert.equal(JSON.parse(read('src/content/product.json')).macStoreUrl, macUrl);
 });
 
