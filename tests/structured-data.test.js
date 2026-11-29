@@ -61,8 +61,9 @@ test('both homepages describe the same App Store product using visible, localize
     const author=graph.find(node=>node['@id']===app.author['@id']);
     assert.equal(author['@type'],'Person');assert.ok(visible.includes(author.name));assert.ok(visible.includes(`href="${author.url}"`));
     assert.ok(existsSync(new URL(`../public${new URL(app.image).pathname}`,import.meta.url)));
-    assert.deepEqual(app.availableOnDevice,['iPhone','iPad']);
-    assert.deepEqual(app.operatingSystem,['iOS 18.0 or later','iPadOS 18.0 or later']);
+    assert.deepEqual(app.availableOnDevice,['iPhone','iPad','Mac']);
+    assert.deepEqual(app.operatingSystem,['iOS 18.0 or later','iPadOS 18.0 or later','macOS 15.0 or later']);
+    assert.equal(JSON.stringify(app).includes('visionOS') || JSON.stringify(app).includes('Apple Vision'), false);
   }
   for(const field of ['@id','name','identifier','applicationCategory','installUrl','sameAs','author'])assert.deepEqual(apps[0][field],apps[1][field]);
 });

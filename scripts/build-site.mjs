@@ -31,7 +31,7 @@ function render(template, context) {
 }
 function contextFor(lang, slug = '') {
   const suffix = slug ? `${slug}/` : '';
-  return {...locales[lang], macReleaseUrl: product.macPreview.releaseUrl, macVersion: product.macPreview.version, macMinimumOS: product.macPreview.minimumOS, macArchitectures: product.macPreview.architectures, imageSuffix: lang === 'en' ? '-en' : '', ipadWidth: lang === 'en' ? englishScreenshots.screenshots.ipad.width : 2420, ipadHeight: lang === 'en' ? englishScreenshots.screenshots.ipad.height : 1668, mirrorHeight: lang === 'en' ? 1566 : 960, desktopDownload: desktopDownload(lang), desktopDownloadJump: lang === 'en' ? 'Scan QR code or copy link' : '扫码或复制下载链接', appStoreUrl, developerName:product.developer.name, developerUrl:product.developer.url, slug, language:lang, htmlLang:lang === 'zh' ? 'zh-Hans' : 'en',
+  return {...locales[lang], macStoreUrl: product.macStoreUrl, macPreviewUrl: product.macPreview.releaseUrl, imageSuffix: lang === 'en' ? '-en' : '', ipadWidth: lang === 'en' ? englishScreenshots.screenshots.ipad.width : 2420, ipadHeight: lang === 'en' ? englishScreenshots.screenshots.ipad.height : 1668, mirrorHeight: lang === 'en' ? 1566 : 960, desktopDownload: desktopDownload(lang), desktopDownloadJump: lang === 'en' ? 'Scan QR code or copy link' : '扫码或复制下载链接', appStoreUrl, developerName:product.developer.name, developerUrl:product.developer.url, slug, language:lang, htmlLang:lang === 'zh' ? 'zh-Hans' : 'en',
     homePath:`/${lang}/`, voicePath:`/${lang}/voice-following/`, floatingPath:`/${lang}/floating-prompt/`, toolPath:`/${lang}/tools/speech-length/`, previewPath:`/${lang}/tools/speech-preview/`, micPath:`/${lang}/tools/microphone-test/`, cameraPath:`/${lang}/tools/camera-test/`, blogPath:`/${lang}/blog/`,
     enPath:`/en/${suffix}`, zhPath:`/zh/${suffix}`, enCurrent:lang === 'en' ? 'page' : 'false', zhCurrent:lang === 'zh' ? 'page' : 'false', enLinkAttrs:' hreflang="en"',
     canonical:`${origin}/${lang}/${suffix}`, ogLocale:lang === 'zh' ? 'zh_CN' : 'en_US', alternateLocale:lang === 'zh' ? 'en_US' : 'zh_CN'};
@@ -96,10 +96,11 @@ function guideSection(section, lang) {
     ${section.note ? `<p class="guide-note">${escape(section.note)}</p>` : ''}
   </div>${section.image ? guideImage(section.image, lang) : ''}</section>`;
 }
-function desktopDownload(lang) {
+function desktopDownload(lang, {home = false} = {}) {
   const copy = downloads[lang];
+  const scan = home ? copy.homeScan : copy.scan;
   return `<section id="download-transfer" class="desktop-download" aria-labelledby="download-transfer-title" data-download>
-    <div class="download-scan"><a href="${escape(appStoreUrl)}"><img src="/assets/app-store-qr.png" width="164" height="164" loading="lazy" alt="${escape(copy.alt)}"></a><div><h3 id="download-transfer-title">${escape(copy.title)}</h3><p>${escape(copy.scan)}</p></div></div>
+    <div class="download-scan"><a href="${escape(appStoreUrl)}"><img src="/assets/app-store-qr.png" width="164" height="164" loading="lazy" alt="${escape(copy.alt)}"></a><div><h3 id="download-transfer-title">${escape(copy.title)}</h3><p>${escape(scan)}</p></div></div>
     <label for="app-store-link">${escape(copy.linkLabel)}</label><div class="download-copy-row"><input id="app-store-link" data-download-link type="url" value="${escape(appStoreUrl)}" readonly spellcheck="false" autocomplete="off"><button type="button" data-copy-download data-copied="${escape(copy.copied)}" data-fallback="${escape(copy.fallback)}" hidden>${escape(copy.copy)}</button></div>
     <p class="download-copy-status" data-copy-status role="status" aria-live="polite" aria-atomic="true"></p><p class="download-transfer-note">${escape(copy.note)}</p>
   </section>`;
@@ -147,7 +148,7 @@ for (const lang of ['zh','en']) {
   const c=contextFor(lang);
   const homeChrome = {header: render(templates.header, c), footer: render(templates.footer, c)};
   await mkdir(path.join(root,`public/${lang}`),{recursive:true});
-  await writeFile(path.join(root,`public/${lang}/index.html`),document(c,render(templates.home,{...c, siteHeader:homeChrome.header, siteFooter:homeChrome.footer}),true));
+  await writeFile(path.join(root,`public/${lang}/index.html`),document(c,render(templates.home,{...c, desktopDownload:desktopDownload(lang,{home:true}), siteHeader:homeChrome.header, siteFooter:homeChrome.footer}),true));
   urls.push(c.canonical);
   for (const slug of ['voice-following','floating-prompt']) {
     const context={...contextFor(lang,slug),pageTitle:guides[slug][lang].fields.title,pageDescription:guides[slug][lang].fields.description};

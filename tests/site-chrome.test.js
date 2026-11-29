@@ -92,7 +92,7 @@ test('shared navigation and footer use the current language, include Blog, and l
     const html = read(`public/${slug}/index.html`);
     assert.equal(createHash('sha256').update(html.match(/<main[\s\S]*<\/main>/)[0]).digest('hex'), slug === 'privacy'
       ? '8c24202ee7ec09e33b25d436f735d04edc63ec0711142092fda4acf82235c1a5'
-      : '30e734a929eedde859cf81a7497e992d4e31573d389ede97fe4a2eb2fe577cf0');
+      : '9e724aeb422109d6c32f278948672ea4fc1a54ac7233e98893fdf38f75d39e91');
     assert.doesNotMatch(html, /info-header|info-footer|data-page-language/);
     assert.doesNotMatch(html, /navigation\.js/);
     for (const lang of ['zh', 'en']) {
