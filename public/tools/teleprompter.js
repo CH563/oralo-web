@@ -49,7 +49,14 @@ function renderTokens(next) {
     if(token.reading){const rt=document.createElement('rt');rt.textContent=token.reading;node.append(rt);}
     fragment.append(node);tokenElements.push(node);
   }
-  text.replaceChildren(fragment);updateFocus();
+  text.replaceChildren(fragment);fitAnnotations();updateFocus();
+}
+function fitAnnotations() {
+  const rubies=[...text.querySelectorAll('ruby')];
+  for(const node of rubies)node.classList.remove('is-wide');
+  const width=text.clientWidth;
+  const wide=rubies.filter(node=>node.getBoundingClientRect().width>width);
+  for(const node of wide)node.classList.add('is-wide');
 }
 function renderScript() {
   if(!input.value.trim()){text.textContent=copy.emptyPreview;tokens=[];tokenElements=[];}
@@ -200,7 +207,7 @@ function resize() {
   paper.style.paddingTop = `${viewport.clientHeight * .5}px`;
   paper.style.paddingBottom = `${viewport.clientHeight * .5}px`;
   clock.seek(viewport.scrollTop, maxScroll());
-  updateFocus();update();
+  fitAnnotations();updateFocus();update();
 }
 function syncScript() {
   reset();
@@ -237,8 +244,8 @@ player.addEventListener('change', e => {
   values[name] = control.value;
   const output = $(`prompter-${name}-value`);
   if (output) output.textContent = control.value;
-  if (name === 'font') { pause(); text.style.fontSize = `${control.value}px`; }
-  if (name === 'width') { pause(); text.style.maxWidth = `${control.value}ch`; }
+  if (name === 'font') { pause(); text.style.fontSize = `${control.value}px`;fitAnnotations(); }
+  if (name === 'width') { pause(); text.style.maxWidth = `${control.value}ch`;fitAnnotations(); }
   if (name === 'align') text.style.textAlign = control.value;
   if (name === 'theme') player.dataset.theme = control.value;
   if (name === 'mirror') paper.classList.toggle('is-mirrored', control.value === 'mirrored');
