@@ -153,9 +153,9 @@ async function setViewport(page, width, height) {
   await evaluate(page, 'new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))');
 }
 
-test('published guide pages keep the reading column inside 390px and open the 1700px contents list beside it', {timeout: 180000}, async () => {
+test('published guide pages keep the reading column inside 390px and open the 1700px contents list beside it', {timeout: 300000}, async () => {
   assert.ok(chromePath, 'Chrome is required for the viewport check');
-  const articles = ['on-camera-update', 'one-minute-standup'];
+  const articles = ['on-camera-update', 'one-minute-standup', 'start-a-short-presentation'];
   const server = await startServer();
   const profile = mkdtempSync(path.join(tmpdir(), 'oralo-chrome-'));
   const port = await freePort();

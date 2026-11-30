@@ -242,7 +242,9 @@ for (const name of (await readdir(path.join(root, 'src/content/blog'))).filter(n
   const canonical = `${origin}/${lang}/blog/${article.meta.slug}/`;
   if (article.meta.canonical !== canonical) throw new Error(`${name} canonical must be ${canonical}`);
   if (publishedArticle(article.meta)) {
-    if (!article.meta.datePublished || article.meta.datePublished === article.meta.draftedAt) throw new Error(`${name} needs a publication time distinct from draftedAt`);
+    // An authorized listing may still be waiting for its Asia/Shanghai first-publication time.
+    // Leave datePublished unset; never substitute draftedAt. The publisher row is added only with that time.
+    if (article.meta.datePublished && article.meta.datePublished === article.meta.draftedAt) throw new Error(`${name} needs a publication time distinct from draftedAt`);
     if (article.meta.author) throw new Error(`${name} must not override the site publisher`);
   }
   blogArticles.push({lang, file: name, ...article});
@@ -337,8 +339,9 @@ ${chrome(templates.footer)}`;
     });
     const articleChrome = blogChrome(articleBase);
     const toc = rendered.toc.length ? `<div class="blog-toc"><button type="button" aria-expanded="false" aria-controls="blog-toc-panel">${escape(indexCopy.contentsLabel)}</button><nav id="blog-toc-panel" class="guide-contents" aria-label="${escape(indexCopy.contentsLabel)}"><ul>${rendered.toc.map(item => `<li><a href="#${item.id}">${item.text}</a></li>`).join('')}</ul></nav></div>` : '';
-    const byline = draft ? '' : publisherMarkup(lang);
-    const dates = !draft && article.meta.datePublished ? `<p class="blog-dates">${escape(indexCopy.publishedLabel)} ${publishedTime(article.meta.datePublished, lang)}${article.meta.dateModified ? ` · ${escape(indexCopy.updatedLabel)} ${publishedTime(article.meta.dateModified, lang)}` : ''}</p>` : '';
+    const dated = !draft && Boolean(article.meta.datePublished);
+    const byline = dated ? publisherMarkup(lang) : '';
+    const dates = dated ? `<p class="blog-dates">${escape(indexCopy.publishedLabel)} ${publishedTime(article.meta.datePublished, lang)}${article.meta.dateModified ? ` · ${escape(indexCopy.updatedLabel)} ${publishedTime(article.meta.dateModified, lang)}` : ''}</p>` : '';
     const articleBody = `<a class="skip" href="#main">${escape(articleBase.skip)}</a>
 ${articleChrome(templates.header)}
 <main id="main" class="wrap guide-page blog-page" data-content-status="${escape(article.meta.status)}" data-review-status="${escape(article.meta.reviewStatus || '')}" data-drafted-at="${escape(article.meta.draftedAt || '')}">
@@ -367,20 +370,20 @@ ${articleChrome(templates.footer)}`;
       ],
       article: draft ? undefined : {
         headline: article.meta.title,
-        datePublished: article.meta.datePublished,
+        datePublished: article.meta.datePublished || undefined,
         dateModified: article.meta.dateModified,
-        author: {
+        author: dated ? {
           '@type': 'Person',
           name: blogPublisher.name,
           url: blogPublisher.x,
           image: `${origin}${blogPublisher.avatar}`,
           sameAs: [blogPublisher.x, blogPublisher.github]
-        }
+        } : undefined
       }
     }));
     if (!draft) {
       urls.push(articleBase.canonical);
-      lastmod.set(articleBase.canonical, article.meta.datePublished);
+      if (article.meta.datePublished) lastmod.set(articleBase.canonical, article.meta.datePublished);
     }
   }
   if (indexable) {

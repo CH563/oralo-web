@@ -38,7 +38,7 @@ export function structuredData({canonical, title, description, language, kind, p
     const posting = {
       '@type': 'BlogPosting', '@id': `${canonical}#article`,
       headline: article.headline, description, inLanguage: language,
-      datePublished: article.datePublished,
+      ...(article.datePublished ? {datePublished: article.datePublished} : {}),
       url: canonical, mainEntityOfPage: {'@id': `${canonical}#webpage`},
       isPartOf: {'@id': websiteId},
       publisher: {'@type': 'Organization', name: 'Oralo', url: origin}

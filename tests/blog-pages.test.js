@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {existsSync, readFileSync, readdirSync} from 'node:fs';
+import {publicationLabel} from '../scripts/blog-byline.mjs';
 
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const origin = 'https://oralo.fun';
@@ -18,8 +19,10 @@ const cameraPublishedAt = '2026-11-26T10:36:00+08:00';
 const cameraPublishedPattern = cameraPublishedAt.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const standupPublishedAt = '2026-11-27T10:19:31+08:00';
 const standupPublishedPattern = standupPublishedAt.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const publishedSlugs = ['five-minute-work-update', 'get-back-on-script', 'dingtalk-window-casting-teleprompter', 'from-slides-to-script', 'on-camera-update', 'one-minute-standup'];
-const draftSlugHeader = '/:lang(zh|en)/blog/:slug((?!(?:five-minute-work-update|get-back-on-script|dingtalk-window-casting-teleprompter|from-slides-to-script|on-camera-update|one-minute-standup)(?:/|$))[a-z0-9-]+)';
+const openingPublishedAt = '2026-11-30T11:08:45+08:00';
+const openingPublishedPattern = openingPublishedAt.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const publishedSlugs = ['five-minute-work-update', 'get-back-on-script', 'dingtalk-window-casting-teleprompter', 'from-slides-to-script', 'on-camera-update', 'one-minute-standup', 'start-a-short-presentation'];
+const draftSlugHeader = '/:lang(zh|en)/blog/:slug((?!(?:five-minute-work-update|get-back-on-script|dingtalk-window-casting-teleprompter|from-slides-to-script|on-camera-update|one-minute-standup|start-a-short-presentation)(?:/|$))[a-z0-9-]+)';
 
 const visibleTime = {
   zh: {
@@ -110,7 +113,7 @@ test('the reviewed blog indexes and first article are public, and other blog URL
     for (const route of [`/${lang}/blog/`, `/${lang}/blog/get-back-on-script/`]) {
       const html = read(`public${route}index.html`);
       assert.doesNotMatch(html, /<meta name="robots" content="noindex, nofollow">/);
-      const lastmod = route.endsWith('/blog/') ? standupPublishedPattern : secondPublishedPattern;
+      const lastmod = route.endsWith('/blog/') ? openingPublishedPattern : secondPublishedPattern;
       assert.match(sitemap, new RegExp(`<loc>${origin}${route}</loc><lastmod>${lastmod}</lastmod>`));
       assert.equal((html.match(/<h1\b/g) || []).length, 1);
       assert.match(html, new RegExp(`<link rel="canonical" href="${origin}${route}">`));
@@ -154,7 +157,8 @@ test('the reviewed blog indexes and first article are public, and other blog URL
     'from-slides-to-script.en.md', 'from-slides-to-script.zh.md',
     'get-back-on-script.en.md', 'get-back-on-script.zh.md',
     'on-camera-update.en.md', 'on-camera-update.zh.md',
-    'one-minute-standup.en.md', 'one-minute-standup.zh.md'
+    'one-minute-standup.en.md', 'one-minute-standup.zh.md',
+    'start-a-short-presentation.en.md', 'start-a-short-presentation.zh.md'
   ]);
   for (const file of ['src/content/blog/five-minute-work-update.zh.md', 'src/content/blog/five-minute-work-update.en.md']) {
     assert.doesNotMatch(read(file), /get-back-on-script/);
@@ -171,13 +175,15 @@ test('the reviewed second article is published in both languages without draft m
     `${origin}/en/blog/get-back-on-script/`,
     `${origin}/en/blog/on-camera-update/`,
     `${origin}/en/blog/one-minute-standup/`,
+    `${origin}/en/blog/start-a-short-presentation/`,
     `${origin}/zh/blog/`,
     `${origin}/zh/blog/dingtalk-window-casting-teleprompter/`,
     `${origin}/zh/blog/five-minute-work-update/`,
     `${origin}/zh/blog/from-slides-to-script/`,
     `${origin}/zh/blog/get-back-on-script/`,
     `${origin}/zh/blog/on-camera-update/`,
-    `${origin}/zh/blog/one-minute-standup/`
+    `${origin}/zh/blog/one-minute-standup/`,
+    `${origin}/zh/blog/start-a-short-presentation/`
   ]);
   assert.doesNotMatch(sitemap, /future-draft|another-update|get-back-on-script\/[^<]/);
   const articles = {
@@ -270,7 +276,7 @@ test('the reviewed second article is published in both languages without draft m
     assert.ok(graph['@graph'].every(node => node['@type'] !== 'Person'));
     const index = read(`public/${lang}/blog/index.html`);
     const cards = [...index.matchAll(/<article class="blog-card">([\s\S]*?)<\/article>/g)].map(match => match[1]);
-    assert.equal(cards.length, lang === 'zh' ? 6 : 5);
+    assert.equal(cards.length, lang === 'zh' ? 7 : 6);
     assert.match(cards[0], new RegExp(`href="/${lang}/blog/five-minute-work-update/"`));
     assert.match(cards[0], new RegExp(`<time datetime="${publishedPattern}">`));
     assert.match(cards[1], new RegExp(`href="/${lang}/blog/get-back-on-script/"`));
@@ -349,7 +355,7 @@ test('the approved DingTalk article is Chinese only, published, and keeps both s
   const zhIndex = read('public/zh/blog/index.html');
   const enIndex = read('public/en/blog/index.html');
   const zhCards = [...zhIndex.matchAll(/<article class="blog-card">([\s\S]*?)<\/article>/g)].map(match => match[1]);
-  assert.equal(zhCards.length, 6);
+  assert.equal(zhCards.length, 7);
   assert.match(zhCards[2], new RegExp(`href="${route}"`));
   assert.match(zhCards[2], /钉钉投屏时，怎样让观众看汇报、自己看提词/);
   assert.match(zhCards[2], new RegExp(`<time datetime="${thirdPublishedPattern}">`));
@@ -767,16 +773,189 @@ test('the approved one-minute standup article is published in both languages wit
     assert.ok(graph['@graph'].every(node => node['@type'] !== 'Person'));
     const index = read(`public/${lang}/blog/index.html`);
     const cards = [...index.matchAll(/<article class="blog-card">([\s\S]*?)<\/article>/g)].map(match => match[1]);
-    assert.equal(cards.length, lang === 'zh' ? 6 : 5);
-    assert.match(cards.at(-1), new RegExp(`href="${route}"`));
-    assert.match(cards.at(-1), new RegExp(copy[lang].title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
-    assert.ok(cards.at(-1).includes(timeTag(standupPublishedAt, lang)));
-    assert.doesNotMatch(cards.at(-1), /blog-draft-banner|编辑预览|Editorial preview/);
+    assert.equal(cards.length, lang === 'zh' ? 7 : 6);
+    const card = cards.find(item => item.includes(`href="${route}"`));
+    assert.ok(card, lang);
+    assert.match(card, new RegExp(copy[lang].title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+    assert.ok(card.includes(timeTag(standupPublishedAt, lang)));
+    assert.doesNotMatch(card, /blog-draft-banner|编辑预览|Editorial preview/);
     assert.match(read('public/sitemap.xml'), new RegExp(`<loc>${origin}${route}</loc><lastmod>${standupPublishedPattern}</lastmod>`));
     assert.doesNotMatch(read('public/sitemap.xml'), /one-minute-standup\/[^<]|status: draft|noindex/);
   }
-  assert.match(read('public/sitemap.xml'), new RegExp(`<loc>${origin}/zh/blog/</loc><lastmod>${standupPublishedPattern}</lastmod>`));
-  assert.match(read('public/sitemap.xml'), new RegExp(`<loc>${origin}/en/blog/</loc><lastmod>${standupPublishedPattern}</lastmod>`));
+  assert.match(read('public/sitemap.xml'), new RegExp(`<loc>${origin}/zh/blog/</loc><lastmod>${openingPublishedPattern}</lastmod>`));
+  assert.match(read('public/sitemap.xml'), new RegExp(`<loc>${origin}/en/blog/</loc><lastmod>${openingPublishedPattern}</lastmod>`));
   assert.doesNotMatch(read('public/en/blog/one-minute-standup/index.html'), /dingtalk/);
+  assert.equal(existsSync(new URL('../public/en/blog/dingtalk-window-casting-teleprompter/index.html', import.meta.url)), false);
+});
+
+test('the short-presentation article is published with its Shanghai time and the site publisher', () => {
+  const slug = 'start-a-short-presentation';
+  const store = 'https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605';
+  const copy = {
+    zh: {
+      hash: '7082e3b3931ec2ef7e3e2f048b3c0c127e3a836b76f061ed4be423fecb60e157',
+      title: '短分享怎样开场，让人马上听出这次要解决什么',
+      seoTitle: '短分享怎样开场：先说出判断和请求 · Oralo',
+      excerpt: '开场不是一段更热闹的开场白。先让人听见这次要解决什么、你的判断是什么、需要大家做什么，再展开理由和方案。',
+      limits: [
+        '开场要准备的，不是一段更热闹的开场白，而是能在大约二三十秒里说完的几句话',
+        '婚礼致辞、毕业发言、典礼司仪这类场合，开场的任务不同，本稿不覆盖。',
+        '下面是虚构的教学示例，不代表真实团队、客户或上线安排',
+        '「开通步骤」和「邀请同事」只属于这个示例',
+        '估算结果不是你开口后的真实时长。',
+        '如果只估开场，不要默认加上该工具示例里为整场换页预留的 30 秒。',
+        '只是可调整的算例，不是标准语速',
+        '若按上述中文算例、额外预留为 0，三十秒的字数预算是 100 个汉字。',
+        '合成声音读完用了多久，不等于你会讲多久。',
+        '不要把保密内容粘贴进网页工具。',
+        '那篇文章以当时的预览条件为准。',
+        'Oralo 已在 App Store 可用地区提供 iPhone、iPad 与 Mac 版。暂未在中国大陆 App Store 提供，原因是尚未完成备案。',
+        '不保证能跳到任意较远的段落',
+        '系统相机拍照预览已在 iPhone 15 Pro／iOS 18.1 验证',
+        '本稿没有新的录屏或真机测试，不把已公布范围写成所有会议软件都可用。',
+        '这是普通的下载链接，不会把文章或网页工具里的讲稿传到 App。',
+        '同一 Apple 账户下的一次获取可用于这三种设备（以商店「通用购买」说明为准）'
+      ],
+      links: [
+        'https://oralo.fun/zh/blog/five-minute-work-update/',
+        'https://oralo.fun/zh/blog/from-slides-to-script/',
+        'https://oralo.fun/zh/blog/one-minute-standup/',
+        'https://oralo.fun/zh/blog/get-back-on-script/',
+        'https://oralo.fun/zh/tools/speech-length/',
+        'https://oralo.fun/zh/tools/speech-preview/',
+        'https://oralo.fun/zh/blog/dingtalk-window-casting-teleprompter/',
+        'https://oralo.fun/zh/voice-following/',
+        'https://oralo.fun/zh/floating-prompt/',
+        'https://oralo.fun/zh/blog/on-camera-update/',
+        'https://oralo.fun/zh/tools/camera-test/',
+        'https://oralo.fun/zh/tools/microphone-test/',
+        store
+      ]
+    },
+    en: {
+      hash: '10bc7ecf4def00031b9ac5227ad5a8394ac0c0852e8891c1d0bf055ed12b61ad',
+      title: 'How to start a short presentation without a long warm-up',
+      seoTitle: 'How to start a short presentation so the room gets the point · Oralo',
+      excerpt: 'An opening is not a warmer introduction. Let people hear what this talk is for, what you have concluded, and what you need, before you expand on the reasoning.',
+      limits: [
+        'The opening is not a warmer introduction.',
+        'Wedding speeches, graduation remarks, and ceremonial introductions have a different job. This article does not cover them.',
+        'The following is a fictional teaching example. It does not describe a real team, customer, or release plan.',
+        '“Setup steps” and “invite a teammate” belong only to this example.',
+        'The estimate is not your actual speaking time.',
+        'do not add the 30-second slide allowance used in that tool’s examples for a full talk.',
+        'adjustable examples, not a standard pace',
+        'a thirty-second budget is 65 words.',
+        'How long the synthetic voice takes is not how long you will take.',
+        'Do not paste confidential material into a website tool.',
+        'Oralo is on the App Store for iPhone, iPad, and Mac where available. It is not currently available on the App Store in mainland China, because the required filing has not been completed.',
+        'A jump to a distant paragraph is not guaranteed.',
+        'System Camera photo preview was checked on iPhone 15 Pro / iOS 18.1.',
+        'This article does not include a new screen recording or device test, and it does not treat the published scope as proof that every meeting app works.',
+        'This is an ordinary download link. It does not send the script from the article or the tools to the app.',
+        'where the store offers universal purchase',
+        'Hear your script before you speak'
+      ],
+      links: [
+        'https://oralo.fun/en/blog/five-minute-work-update/',
+        'https://oralo.fun/en/blog/from-slides-to-script/',
+        'https://oralo.fun/en/blog/one-minute-standup/',
+        'https://oralo.fun/en/tools/speech-length/',
+        'https://oralo.fun/en/tools/speech-preview/',
+        'https://oralo.fun/en/blog/get-back-on-script/',
+        'https://oralo.fun/en/voice-following/',
+        'https://oralo.fun/en/floating-prompt/',
+        'https://oralo.fun/en/blog/on-camera-update/',
+        'https://oralo.fun/en/tools/camera-test/',
+        'https://oralo.fun/en/tools/microphone-test/',
+        store
+      ]
+    }
+  };
+  for (const lang of ['zh', 'en']) {
+    const source = read(`src/content/blog/${slug}.${lang}.md`);
+    const body = source.replace(/^---\n[\s\S]*?\n---\n/, '');
+    assert.equal(createHash('sha256').update(body).digest('hex'), copy[lang].hash);
+    assert.match(source, /^status: published$/m);
+    assert.match(source, /^reviewStatus: approved$/m);
+    assert.match(source, /^draftedAt: 2026-11-30$/m);
+    assert.match(source, new RegExp(`^datePublished: ${openingPublishedPattern}$`, 'm'));
+    assert.match(source, new RegExp(`^dateModified: ${openingPublishedPattern}$`, 'm'));
+    assert.notEqual(openingPublishedAt, '2026-11-30');
+    assert.match(source, /^author: null$/m);
+    assert.match(source, /^heroImage: null$/m);
+    assert.doesNotMatch(source, /^author: (?!null$)/m);
+    assert.doesNotMatch(source, /^datePublished: null$/m);
+    assert.doesNotMatch(source, /^dateModified: null$/m);
+    assert.doesNotMatch(source, /<!--|zh-article-|en-article-|内部交付说明|内部编辑说明|!\[/);
+    const route = `/${lang}/blog/${slug}/`;
+    const html = read(`public${route}index.html`);
+    const visible = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '');
+    const article = visible.match(/<article class="blog-article">([\s\S]*?)<\/article>/)[1];
+    assert.equal((visible.match(/<h1\b/g) || []).length, 1);
+    assert.match(visible, new RegExp(`<title>${copy[lang].seoTitle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</title>`));
+    assert.match(visible, new RegExp(`<h1>${copy[lang].title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</h1>`));
+    assert.match(article, new RegExp(copy[lang].excerpt.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+    assert.equal((article.match(/<h2\b/g) || []).length, 6);
+    assert.equal((article.match(/<h3\b/g) || []).length, 3);
+    assert.equal((article.match(/<figure\b/g) || []).length, 0);
+    assert.equal((article.match(/<img\b/g) || []).length, 1);
+    assert.match(article, /src="\/assets\/liwen-chen.jpg"/);
+    assert.match(article, /LiWen Chen/);
+    assert.match(article, /https:\/\/x\.com\/LiWen563/);
+    assert.match(article, /https:\/\/github\.com\/CH563"/);
+    const expectedLabel = publicationLabel(openingPublishedAt, lang);
+    const times = [...article.matchAll(/<time datetime="([^"]+)">([^<]+)<\/time>/g)];
+    assert.deepEqual(times.map(match => match[1]), [openingPublishedAt, openingPublishedAt], lang);
+    assert.deepEqual(times.map(match => match[2]), [expectedLabel, expectedLabel], lang);
+    for (const label of times.map(match => match[2])) assert.doesNotMatch(label, /\+08:00|CST|UTC|GMT|时区/);
+    assert.match(article, lang === 'zh' ? /发布于/ : /Published/);
+    assert.match(article, lang === 'zh' ? /更新于/ : /Updated/);
+    for (const sentence of copy[lang].limits) assert.ok(article.includes(sentence), sentence);
+    for (const link of copy[lang].links) assert.match(article, new RegExp(`href="${link.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`));
+    assert.deepEqual([...article.matchAll(/href="(https:\/\/apps\.apple\.com[^"]*)"/g)].map(match => match[1]), [store]);
+    assert.doesNotMatch(article, /\?platform=|\?mt=12|platform=macos|visionOS|Apple Vision|badge-download|macos-v0|mac-store-badge|限免|价格|已测试成功|github\.com\/CH563\/oralo\/releases/);
+    if (lang === 'en') assert.doesNotMatch(html, /dingtalk-window-casting-teleprompter|钉钉/);
+    if (lang === 'zh') {
+      assert.match(article, /href="https:\/\/oralo\.fun\/zh\/blog\/dingtalk-window-casting-teleprompter\/"/);
+      assert.doesNotMatch(html, /\/en\/blog\/dingtalk-window-casting-teleprompter/);
+    }
+    assert.doesNotMatch(article, /内部交付说明|内部编辑说明|editorial-notes|contentId|reviewStatus|pending-editorial|datePublished:|heroImage|status: draft|author:|seoTitle:|```|:\s*null\b|\bnull\b|zh-article-|en-article-|Search Console|free_credit/);
+    assert.doesNotMatch(html, /<meta name="robots" content="noindex, nofollow">|blog-draft-banner|编辑预览，尚未发布|Editorial preview\. Not published/);
+    assert.match(html, /data-content-status="published"/);
+    assert.match(html, /data-review-status="approved"/);
+    assert.match(html, /data-drafted-at="2026-11-30"/);
+    assert.doesNotMatch(html, /<time datetime="2026-11-30">/);
+    assert.match(html, new RegExp(`<link rel="canonical" href="${origin}${route}">`));
+    assert.match(html, new RegExp(`hreflang="zh-Hans" href="${origin}/zh/blog/${slug}/"`));
+    assert.match(html, new RegExp(`hreflang="en" href="${origin}/en/blog/${slug}/"`));
+    assert.match(html, new RegExp(`hreflang="x-default" href="${origin}/en/blog/${slug}/"`));
+    assert.match(html, new RegExp(`href="/zh/blog/${slug}/"[^>]*data-language-link="zh"`));
+    assert.match(html, new RegExp(`href="/en/blog/${slug}/"[^>]*data-language-link="en"`));
+    const graph = JSON.parse(html.match(/<script id="site-structured-data" type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    const posting = graph['@graph'].find(node => node['@type'] === 'BlogPosting');
+    assert.equal(posting.headline, copy[lang].title);
+    assert.equal(posting.description, html.match(/<meta name="description" content="([^"]+)"/)[1]);
+    assert.equal(posting.datePublished, openingPublishedAt);
+    assert.equal(posting.dateModified, openingPublishedAt);
+    assert.deepEqual(posting.author, publisher);
+    assert.equal(posting.url, `${origin}${route}`);
+    assert.equal(posting.image, undefined);
+    assert.equal(posting.publisher.name, 'Oralo');
+    assert.ok(graph['@graph'].every(node => node['@type'] !== 'Person'));
+    const index = read(`public/${lang}/blog/index.html`);
+    const cards = [...index.matchAll(/<article class="blog-card">([\s\S]*?)<\/article>/g)].map(match => match[1]);
+    assert.equal(cards.length, lang === 'zh' ? 7 : 6);
+    assert.match(cards.at(-1), new RegExp(`href="${route}"`));
+    assert.match(cards.at(-1), new RegExp(copy[lang].title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+    assert.match(cards.at(-1), new RegExp(copy[lang].excerpt.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+    assert.ok(cards.at(-1).includes(`<time datetime="${openingPublishedAt}">${publicationLabel(openingPublishedAt, lang)}</time>`));
+    assert.doesNotMatch(cards.at(-1), /blog-draft-banner|blog-byline|<time datetime="2026-11-30">/);
+    assert.match(cards.at(-2), /one-minute-standup/);
+    assert.match(read('public/sitemap.xml'), new RegExp(`<loc>${origin}${route}</loc><lastmod>${openingPublishedPattern}</lastmod>`));
+    assert.doesNotMatch(read('public/sitemap.xml'), /<lastmod>2026-11-30<\/lastmod>|status: draft|noindex/);
+  }
+  assert.match(read('public/sitemap.xml'), new RegExp(`<loc>${origin}/zh/blog/</loc><lastmod>${openingPublishedPattern}</lastmod>`));
+  assert.match(read('public/sitemap.xml'), new RegExp(`<loc>${origin}/en/blog/</loc><lastmod>${openingPublishedPattern}</lastmod>`));
   assert.equal(existsSync(new URL('../public/en/blog/dingtalk-window-casting-teleprompter/index.html', import.meta.url)), false);
 });
