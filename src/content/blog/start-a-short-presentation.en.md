@@ -3,7 +3,7 @@ contentId: start-a-short-presentation
 locale: en
 slug: start-a-short-presentation
 status: published
-reviewStatus: pending-editorial-review
+reviewStatus: approved
 title: "How to start a short presentation without a long warm-up"
 seoTitle: "How to start a short presentation so the room gets the point · Oralo"
 description: "In a three-to-ten-minute talk, the first half-minute is easy to lose to thanks, introductions, and a section list. Write the situation, the judgment, and the request, keep the opening to about twenty or thirty seconds, and time it in your own voice. A short fictional script shows the difference."
@@ -11,8 +11,8 @@ excerpt: "An opening is not a warmer introduction. Let people hear what this tal
 canonical: https://oralo.fun/en/blog/start-a-short-presentation/
 translationUrl: https://oralo.fun/zh/blog/start-a-short-presentation/
 draftedAt: 2026-11-30
-datePublished: null
-dateModified: null
+datePublished: 2026-11-30T11:08:45+08:00
+dateModified: 2026-11-30T11:08:45+08:00
 author: null
 publisher: Oralo
 heroImage: null

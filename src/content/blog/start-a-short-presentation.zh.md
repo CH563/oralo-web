@@ -3,7 +3,7 @@ contentId: start-a-short-presentation
 locale: zh-Hans
 slug: start-a-short-presentation
 status: published
-reviewStatus: pending-editorial-review
+reviewStatus: approved
 title: "短分享怎样开场，让人马上听出这次要解决什么"
 seoTitle: "短分享怎样开场：先说出判断和请求 · Oralo"
 description: "三到十分钟的分享，开头那几十秒很容易被感谢、自我介绍和议程占掉。先写清场合、判断和请求，把开场压到大约二三十秒，再用自己的声音计时删改。用一段虚构短稿对照冗长开场和能说完的三句话。"
@@ -11,8 +11,8 @@ excerpt: "开场不是一段更热闹的开场白。先让人听见这次要解�
 canonical: https://oralo.fun/zh/blog/start-a-short-presentation/
 translationUrl: https://oralo.fun/en/blog/start-a-short-presentation/
 draftedAt: 2026-11-30
-datePublished: null
-dateModified: null
+datePublished: 2026-11-30T11:08:45+08:00
+dateModified: 2026-11-30T11:08:45+08:00
 author: null
 publisher: Oralo
 heroImage: null

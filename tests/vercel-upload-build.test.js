@@ -134,8 +134,12 @@ test('the Vercel upload keeps every file npm run build imports and still builds'
       if (lang === 'en') assert.doesNotMatch(standup, /dingtalk/);
       if (lang === 'zh') assert.match(standup, /\/zh\/blog\/dingtalk-window-casting-teleprompter\//);
       const opening = readFileSync(path.join(directory, `public/${lang}/blog/start-a-short-presentation/index.html`), 'utf8');
-      assert.doesNotMatch(opening, /noindex, nofollow|blog-draft-banner|blog-byline|liwen-chen|LiWen Chen|<time\b|datePublished|已测试成功|\bnull\b|status: draft|platform=mac|platform=macos|\?mt=12/);
+      assert.doesNotMatch(opening, /noindex, nofollow|blog-draft-banner|已测试成功|\bnull\b|status: draft|platform=mac|platform=macos|\?mt=12/);
+      assert.ok(opening.includes('2026-11-30T11:08:45+08:00'));
+      assert.match(opening, /LiWen Chen/);
+      assert.ok(opening.includes('<time datetime="2026-11-30T11:08:45+08:00">'));
       assert.match(opening, /data-content-status="published"/);
+      assert.match(opening, /data-review-status="approved"/);
       assert.match(opening, /data-drafted-at="2026-11-30"/);
       assert.match(opening, /https:\/\/apps\.apple\.com\/app\/oralo-ai-teleprompter\/id6835449605/);
       if (lang === 'en') assert.doesNotMatch(opening, /dingtalk/);
