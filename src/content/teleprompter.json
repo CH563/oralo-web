@@ -1,0 +1,520 @@
+{
+  "en": {
+    "pageTitle": "Online Teleprompter — Scroll Your Script in the Browser · Oralo",
+    "pageDescription": "Paste a script and rehearse with adjustable scrolling, text size, reading width, mirror mode and full screen. No signup, microphone or script upload.",
+    "pageName": "Online teleprompter",
+    "kicker": "ONLINE TOOLS",
+    "heading": "Online teleprompter",
+    "intro": "Paste a script, find a comfortable speed, and start speaking. An online teleprompter for your next video, presentation or rehearsal.",
+    "privacy": "No account. No microphone. Your script stays in this page and is cleared when you leave or reload.",
+    "noJs": "Enable JavaScript to use the teleprompter. Your script is not sent to a server.",
+    "scriptLabel": "Your script",
+    "placeholder": "Paste what you want to say…",
+    "lifecycle": "Keep your original elsewhere. This page does not save your script. Up to 30,000 characters.",
+    "sampleButton": "Try a sample",
+    "clear": "Clear script",
+    "readerLabel": "READING VIEW",
+    "viewportLabel": "Script reading area. Space to play or pause; arrow keys to move.",
+    "elapsedLabel": "Scrolling time",
+    "progressLabel": "Scroll progress",
+    "start": "Start",
+    "pause": "Pause",
+    "resume": "Resume",
+    "replay": "Read again",
+    "reset": "Back to start",
+    "mirror": "Mirror",
+    "fullscreen": "System full screen",
+    "exitScreen": "Exit system full screen",
+    "settings": "Reading settings",
+    "speed": "Scroll speed",
+    "speedUnit": "px/s",
+    "font": "Text size",
+    "width": "Line width",
+    "widthUnit": "characters",
+    "theme": "Reading colors",
+    "dark": "Light on dark",
+    "paper": "Dark on paper",
+    "contrast": "Yellow on black",
+    "delay": "Start countdown",
+    "off": "Off",
+    "seconds": "seconds",
+    "shortcuts": "Focus the reading area: Space = play / pause · ↑ ↓ = move · Home = start. Touch or scroll to pause and find your place.",
+    "idle": "Paste a script or try the sample to get started.",
+    "countdown": "Get ready…",
+    "playing": "Scrolling. Use Pause whenever you need more time.",
+    "paused": "Paused. Continue from this spot when you are ready.",
+    "finished": "End of script. Read again or edit your next take.",
+    "emptyPreview": "Your next sentence belongs here.\n\nPaste your script to begin.",
+    "confirmTitle": "Leave this script behind?",
+    "confirmBody": "This will replace or clear the text in this page. Keep a copy first if you need it.",
+    "keep": "Keep script",
+    "replace": "Continue",
+    "methodTitle": "Set up one comfortable take",
+    "methodBody": "Start with a short paragraph. Adjust the text size and line width at your speaking distance, then choose a scroll speed you can follow. Pause for questions, an example or a breath; Resume picks up where you stopped.",
+    "limitTitle": "Fixed speed, with you in control",
+    "limitBody": "Speed is measured in screen pixels per second, not words per minute. Font size and line width change the amount of text you see. This tool does not listen, record, follow your voice or float above another app. Background tabs pause automatically.",
+    "guidesTitle": "What are you getting ready for?",
+    "youtube": "YouTube videos",
+    "youtubeNote": "Write and record in short takes",
+    "presentations": "Presentations",
+    "presentationsNote": "Make room for slides and questions",
+    "podcasts": "Podcasts",
+    "podcastsNote": "Keep an outline, leave room to listen",
+    "zoom": "Zoom meetings",
+    "zoomNote": "Place notes near the camera",
+    "faqTitle": "Before you start",
+    "nextTitle": "Want the script to follow your voice?",
+    "nextBody": "Oralo for iPhone, iPad and Mac adds voice following and app-specific floating prompt controls. Read the setup guide and test your own recording or meeting setup first.",
+    "nextGuide": "Voice-following guide",
+    "nextFloating": "Floating prompt guide",
+    "nextNote": "The download link does not transfer this script. Copy it into the app yourself.",
+    "downloadLabel": "Download on the App Store",
+    "otherTools": "Also useful before you speak",
+    "lengthLink": "Estimate script length",
+    "previewLink": "Listen to your script",
+    "sample": "Today I want to share one small change that made preparing a video easier.\n\nBefore I record, I write down the one thing I want someone to remember. Then I turn that idea into short sentences I would actually say out loud.\n\nI keep the script close to the camera, choose a comfortable text size, and rehearse the opening once. If I need a breath, I pause the scroll.\n\nThe goal is not a perfect first take. It is a clear idea, delivered in my own voice.\n\nFor your next recording, try one short paragraph first. Adjust the speed until you can speak without chasing the words. Then look up and let the point land.",
+    "faqs": [
+      [
+        "Is the online teleprompter free?",
+        "Yes. Use it in your browser without an account or download. Oralo’s App Store app is a separate product."
+      ],
+      [
+        "Does it follow my voice or record video?",
+        "No. It scrolls at the speed you select and does not request microphone or camera access. Record in your own camera or meeting app."
+      ],
+      [
+        "Can I use a phone, tablet or laptop?",
+        "The layout adapts to smaller screens and supports touch scrolling. Page full screen expands the reading view inside the current tab. System full screen hides the browser interface where supported. Rehearse on your actual device first."
+      ],
+      [
+        "Will my script still be here tomorrow?",
+        "No. The text is held in the current page, not saved to browser storage or uploaded. Keep a copy before leaving, reloading or changing language."
+      ],
+      [
+        "How do I use mirror mode?",
+        "Mirror flips only the script horizontally for a reflective teleprompter setup. Buttons stay readable. Keep it off for direct reading from a screen."
+      ],
+      [
+        "Can I use this beside Zoom?",
+        "Keep the tool visible in its own browser window, near your camera. It is not an always-on-top overlay. Share a specific application window and check the audience preview; sharing the whole screen can expose your notes."
+      ]
+    ],
+    "openReader": "Open reading view",
+    "ready": "Ready. Press Start when you are ready to speak.",
+    "alignment": "Alignment",
+    "direction": "Text direction",
+    "normal": "Normal",
+    "mirrored": "Mirrored",
+    "groups": [
+      {
+        "name": "speed",
+        "label": "Scroll speed",
+        "icon": "speed",
+        "default": "35",
+        "unit": "px/s",
+        "choices": [
+          [
+            "15",
+            "1"
+          ],
+          [
+            "25",
+            "2"
+          ],
+          [
+            "35",
+            "3"
+          ],
+          [
+            "55",
+            "4"
+          ],
+          [
+            "80",
+            "5"
+          ]
+        ]
+      },
+      {
+        "name": "font",
+        "label": "Text size",
+        "icon": "type",
+        "default": "36",
+        "unit": "px",
+        "choices": [
+          [
+            "28",
+            "Small"
+          ],
+          [
+            "36",
+            "Medium"
+          ],
+          [
+            "48",
+            "Large"
+          ]
+        ]
+      },
+      {
+        "name": "width",
+        "label": "Line width",
+        "icon": "width",
+        "default": "26",
+        "choices": [
+          [
+            "18",
+            "Narrow"
+          ],
+          [
+            "26",
+            "Balanced"
+          ],
+          [
+            "38",
+            "Wide"
+          ]
+        ]
+      },
+      {
+        "name": "align",
+        "label": "Alignment",
+        "icon": "align",
+        "default": "left",
+        "choices": [
+          [
+            "left",
+            "Left"
+          ],
+          [
+            "center",
+            "Center"
+          ],
+          [
+            "right",
+            "Right"
+          ]
+        ]
+      },
+      {
+        "name": "theme",
+        "label": "Reading colors",
+        "icon": "theme",
+        "default": "dark",
+        "choices": [
+          [
+            "dark",
+            "Dark"
+          ],
+          [
+            "paper",
+            "Paper"
+          ],
+          [
+            "contrast",
+            "Yellow"
+          ]
+        ]
+      },
+      {
+        "name": "delay",
+        "label": "Start countdown",
+        "icon": "timer",
+        "default": "3",
+        "choices": [
+          [
+            "0",
+            "Off"
+          ],
+          [
+            "3",
+            "3s"
+          ],
+          [
+            "5",
+            "5s"
+          ]
+        ]
+      },
+      {
+        "name": "mirror",
+        "label": "Text direction",
+        "icon": "mirror",
+        "default": "normal",
+        "choices": [
+          [
+            "normal",
+            "Normal"
+          ],
+          [
+            "mirrored",
+            "Mirrored"
+          ]
+        ]
+      }
+    ],
+    "pageScreen": "Page full screen",
+    "exitPageScreen": "Exit page view",
+    "fullscreenUnavailable": "System full screen is unavailable in this browser. Use Page full screen.",
+    "fullscreenError": "Could not enter system full screen. Try Page full screen instead."
+  },
+  "zh": {
+    "pageTitle": "在线提词器：浏览器滚动提词、镜像与全屏 · Oralo",
+    "pageDescription": "粘贴讲稿即可在线提词，调整滚动速度、字号、行宽和颜色，支持镜像与全屏。无需注册，不使用麦克风，不上传讲稿。",
+    "pageName": "在线提词器",
+    "kicker": "在线工具",
+    "heading": "在线提词，按你的节奏讲。",
+    "intro": "粘贴讲稿，调好速度，开始说。为下一条视频、一次演讲，或一轮排练准备的在线提词器。",
+    "privacy": "无需账号，不用麦克风。讲稿仅留在当前页面，离开或刷新后清空。",
+    "noJs": "请启用 JavaScript 使用在线提词器。讲稿不会发送到服务器。",
+    "scriptLabel": "你的讲稿",
+    "placeholder": "把想说的话粘贴到这里……",
+    "lifecycle": "请在别处保留原稿，本页不会保存讲稿。最多 30,000 个字符。",
+    "sampleButton": "试用中文示例",
+    "clear": "清空讲稿",
+    "readerLabel": "提词画面",
+    "viewportLabel": "讲稿阅读区。空格播放或暂停，方向键调整位置。",
+    "elapsedLabel": "滚动用时",
+    "progressLabel": "滚动进度",
+    "start": "开始",
+    "pause": "暂停",
+    "resume": "继续",
+    "replay": "再读一遍",
+    "reset": "回到开头",
+    "mirror": "镜像",
+    "fullscreen": "系统全屏",
+    "exitScreen": "退出系统全屏",
+    "settings": "阅读设置",
+    "speed": "滚动速度",
+    "speedUnit": "像素/秒",
+    "font": "字号",
+    "width": "行宽",
+    "widthUnit": "字符宽度",
+    "theme": "阅读配色",
+    "dark": "深底浅字",
+    "paper": "浅底深字",
+    "contrast": "黑底黄字",
+    "delay": "开始倒计时",
+    "off": "关闭",
+    "seconds": "秒",
+    "shortcuts": "聚焦阅读区后：空格播放／暂停，↑ ↓ 调整位置，Home 回到开头。触摸或滚动画面会暂停，方便手动找句。",
+    "idle": "粘贴讲稿，或先试用一篇示例。",
+    "countdown": "准备开讲……",
+    "playing": "正在滚动。需要多一点时间时，随时暂停。",
+    "paused": "已暂停，准备好后从这里继续。",
+    "finished": "已到讲稿结尾。可以再读一遍，或修改下一遍要讲的内容。",
+    "emptyPreview": "下一句话，就放在这里。\n\n粘贴讲稿，开始练习。",
+    "confirmTitle": "离开这篇讲稿？",
+    "confirmBody": "继续操作会替换或清空当前页面的文字。如果还需要这篇讲稿，请先保留一份。",
+    "keep": "保留讲稿",
+    "replace": "继续操作",
+    "methodTitle": "先找到舒服的一遍",
+    "methodBody": "先用一个短段落试读。按实际讲话距离调整字号和行宽，再找到跟得上的滚动速度。遇到问题、补充例子或想停顿时点暂停，准备好再从原处继续。",
+    "limitTitle": "定速滚动，由你掌控",
+    "limitBody": "速度单位是屏幕像素／秒，不是每分钟字数；字号和行宽也会影响每屏内容量。本工具不收音、不录像、不随声音自动跟随，也不能悬浮在其他 App 上方。切到后台标签页时会自动暂停。",
+    "guidesTitle": "这次，你准备怎么讲？",
+    "youtube": "YouTube 视频",
+    "youtubeNote": "把讲稿拆成容易录制的短段落",
+    "presentations": "演讲与汇报",
+    "presentationsNote": "给翻页、停顿和问题留出空间",
+    "podcasts": "播客录制",
+    "podcastsNote": "用提纲记住顺序，留出倾听的余地",
+    "zoom": "Zoom 会议",
+    "zoomNote": "把提示放在摄像头附近",
+    "faqTitle": "开讲前，你可能想知道",
+    "nextTitle": "想让讲稿跟着声音走？",
+    "nextBody": "Oralo 的 iPhone、iPad 和 Mac 版提供语音跟随与各平台的小窗控制。先按上手指南完成设置，再用自己的录制或会议环境排练一次。",
+    "nextGuide": "语音跟随上手指南",
+    "nextFloating": "小窗提词上手指南",
+    "nextNote": "下载入口不会传递这篇讲稿，请自行复制到 App。",
+    "downloadLabel": "在 App Store 下载",
+    "otherTools": "开讲前也可以用",
+    "lengthLink": "估算讲稿时长",
+    "previewLink": "试听讲稿",
+    "sample": "今天想分享一个小改变，让录视频前的准备轻松一些。\n\n按下录制之前，我会先写下一个问题：看完这段视频，我希望对方记住什么？接着，把这个想法拆成几句平时真的会说出口的话。\n\n我把讲稿放在摄像头附近，调好字号，先练一遍开头。如果需要停下来想一想，就暂停滚动，不用追着文字跑。\n\n目标不是第一遍就毫无差错，而是把一个想法，用自己的声音讲清楚。\n\n下次录制时，可以先试一个短段落。调整速度，留出换气和停顿的时间，然后抬起头，让这句话真正被听见。",
+    "faqs": [
+      [
+        "在线提词器收费吗？",
+        "网页工具可直接使用，无需注册或下载安装。App Store 中的 Oralo App 是独立产品。"
+      ],
+      [
+        "它会跟着声音滚动，或者帮我录像吗？",
+        "不会。本工具按你选择的速度滚动，不申请麦克风或摄像头权限。录制请使用自己的相机或会议软件。"
+      ],
+      [
+        "手机、平板和电脑都能使用吗？",
+        "页面支持窄屏排版和触摸滚动。网页全屏会铺满当前标签页；系统全屏在浏览器支持时隐藏浏览器工具栏。正式使用前请在实际设备上排练。"
+      ],
+      [
+        "明天打开还能找到讲稿吗？",
+        "不能。文字仅存在于当前页面，不保存在浏览器存储中，也不上传。离开、刷新或切换语言前，请自行保存原稿。"
+      ],
+      [
+        "镜像适合什么情况？",
+        "镜像仅水平翻转讲稿，适合通过反射玻璃阅读的提词器，操作按钮不翻转。直接看屏幕时保持关闭。"
+      ],
+      [
+        "可以和 Zoom 一起用吗？",
+        "可以将浏览器独立窗口放在摄像头附近，保持可见；网页不是始终置顶的悬浮窗。共享时选择具体应用窗口，并检查观众预览，共享整个屏幕可能暴露讲稿。"
+      ]
+    ],
+    "openReader": "打开提词画面",
+    "ready": "讲稿已就绪，准备好后点开始。",
+    "alignment": "对齐方式",
+    "direction": "文字方向",
+    "normal": "正常",
+    "mirrored": "镜像",
+    "groups": [
+      {
+        "name": "speed",
+        "label": "滚动速度",
+        "icon": "speed",
+        "default": "35",
+        "unit": "像素/秒",
+        "choices": [
+          [
+            "15",
+            "1"
+          ],
+          [
+            "25",
+            "2"
+          ],
+          [
+            "35",
+            "3"
+          ],
+          [
+            "55",
+            "4"
+          ],
+          [
+            "80",
+            "5"
+          ]
+        ]
+      },
+      {
+        "name": "font",
+        "label": "字号",
+        "icon": "type",
+        "default": "36",
+        "unit": "px",
+        "choices": [
+          [
+            "28",
+            "小"
+          ],
+          [
+            "36",
+            "中"
+          ],
+          [
+            "48",
+            "大"
+          ]
+        ]
+      },
+      {
+        "name": "width",
+        "label": "行宽",
+        "icon": "width",
+        "default": "26",
+        "choices": [
+          [
+            "18",
+            "窄"
+          ],
+          [
+            "26",
+            "适中"
+          ],
+          [
+            "38",
+            "宽"
+          ]
+        ]
+      },
+      {
+        "name": "align",
+        "label": "对齐方式",
+        "icon": "align",
+        "default": "left",
+        "choices": [
+          [
+            "left",
+            "居左"
+          ],
+          [
+            "center",
+            "居中"
+          ],
+          [
+            "right",
+            "居右"
+          ]
+        ]
+      },
+      {
+        "name": "theme",
+        "label": "阅读配色",
+        "icon": "theme",
+        "default": "dark",
+        "choices": [
+          [
+            "dark",
+            "深色"
+          ],
+          [
+            "paper",
+            "纸色"
+          ],
+          [
+            "contrast",
+            "黄色"
+          ]
+        ]
+      },
+      {
+        "name": "delay",
+        "label": "开始倒计时",
+        "icon": "timer",
+        "default": "3",
+        "choices": [
+          [
+            "0",
+            "关闭"
+          ],
+          [
+            "3",
+            "3 秒"
+          ],
+          [
+            "5",
+            "5 秒"
+          ]
+        ]
+      },
+      {
+        "name": "mirror",
+        "label": "文字方向",
+        "icon": "mirror",
+        "default": "normal",
+        "choices": [
+          [
+            "normal",
+            "正常"
+          ],
+          [
+            "mirrored",
+            "镜像"
+          ]
+        ]
+      }
+    ],
+    "pageScreen": "网页全屏",
+    "exitPageScreen": "退出网页全屏",
+    "fullscreenUnavailable": "此浏览器不支持系统全屏，可使用网页全屏。",
+    "fullscreenError": "未能进入系统全屏，可以使用网页全屏。"
+  }
+}

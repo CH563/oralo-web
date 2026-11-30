@@ -17,7 +17,8 @@ const samples = JSON.parse(await read('src/content/guide-samples.json'));
 const downloads = JSON.parse(await read('src/content/download.json'));
 const tools = Object.fromEntries(await Promise.all(['zh', 'en'].map(async lang => [lang, JSON.parse(await read(`src/content/speech-length-${lang}.json`))])));
 const previews = Object.fromEntries(await Promise.all(['zh', 'en'].map(async lang => [lang, JSON.parse(await read(`src/content/speech-preview-${lang}.json`))])));
-const templates = Object.fromEntries(await Promise.all(['home', 'header', 'footer', 'floating', 'speech-length', 'speech-preview', 'device-tool'].map(async name => [name, await read(`src/templates/${name}.html`)])));
+const prompters = JSON.parse(await read('src/content/teleprompter.json'));
+const templates = Object.fromEntries(await Promise.all(['home', 'header', 'footer', 'floating', 'speech-length', 'speech-preview', 'device-tool', 'teleprompter'].map(async name => [name, await read(`src/templates/${name}.html`)])));
 const blogIndexCopy = JSON.parse(await read('src/content/blog-index.json'));
 const product = JSON.parse(await read('src/content/product.json'));
 const appStoreUrl = product.appStoreUrl;
@@ -32,7 +33,7 @@ function render(template, context) {
 function contextFor(lang, slug = '') {
   const suffix = slug ? `${slug}/` : '';
   return {...locales[lang], macStoreUrl: product.macStoreUrl, macPreviewUrl: product.macPreview.releaseUrl, imageSuffix: lang === 'en' ? '-en' : '', ipadWidth: lang === 'en' ? englishScreenshots.screenshots.ipad.width : 2420, ipadHeight: lang === 'en' ? englishScreenshots.screenshots.ipad.height : 1668, mirrorHeight: lang === 'en' ? 1566 : 960, desktopDownload: desktopDownload(lang), desktopDownloadJump: lang === 'en' ? 'Scan QR code or copy link' : '扫码或复制下载链接', appStoreUrl, developerName:product.developer.name, developerUrl:product.developer.url, slug, language:lang, htmlLang:lang === 'zh' ? 'zh-Hans' : 'en',
-    homePath:`/${lang}/`, voicePath:`/${lang}/voice-following/`, floatingPath:`/${lang}/floating-prompt/`, toolPath:`/${lang}/tools/speech-length/`, previewPath:`/${lang}/tools/speech-preview/`, micPath:`/${lang}/tools/microphone-test/`, cameraPath:`/${lang}/tools/camera-test/`, blogPath:`/${lang}/blog/`,
+    prompterPath:`/${lang}/tools/teleprompter/`, homePath:`/${lang}/`, voicePath:`/${lang}/voice-following/`, floatingPath:`/${lang}/floating-prompt/`, toolPath:`/${lang}/tools/speech-length/`, previewPath:`/${lang}/tools/speech-preview/`, micPath:`/${lang}/tools/microphone-test/`, cameraPath:`/${lang}/tools/camera-test/`, blogPath:`/${lang}/blog/`,
     enPath:`/en/${suffix}`, zhPath:`/zh/${suffix}`, enCurrent:lang === 'en' ? 'page' : 'false', zhCurrent:lang === 'zh' ? 'page' : 'false', enLinkAttrs:' hreflang="en"',
     canonical:`${origin}/${lang}/${suffix}`, ogLocale:lang === 'zh' ? 'zh_CN' : 'en_US', alternateLocale:lang === 'zh' ? 'en_US' : 'zh_CN'};
 }
@@ -72,7 +73,7 @@ ${ogLocales}
   ${structuredDataScript(schema)}
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png"><link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/download.css"><script type="module" src="/download.js"></script>${tool === 'device' ? '<link rel="stylesheet" href="/tools/speech-length.css"><link rel="stylesheet" href="/tools/device-tool.css">' : tool === 'blog' ? '<link rel="stylesheet" href="/guides.css"><link rel="stylesheet" href="/blog.css">' : tool ? '<link rel="stylesheet" href="/tools/speech-length.css">' : home ? '<link rel="stylesheet" href="/macos.css">' : '<link rel="stylesheet" href="/guides.css">'}
-  ${tool === 'preview' ? '<link rel="stylesheet" href="/tools/speech-preview.css"><script type="module" src="/tools/speech-preview.js"></script>' : tool === 'device' ? '<script type="module" src="/tools/device-tool.js"></script>' : tool === 'blog' ? '<script src="/navigation.js" defer></script>' : tool ? '<script type="module" src="/tools/speech-tool.js"></script>' : '<script src="/navigation.js" defer></script>'}
+  ${tool === 'prompter' ? '<link rel="stylesheet" href="/tools/teleprompter.css"><script type="module" src="/tools/teleprompter.js"></script>' : tool === 'preview' ? '<link rel="stylesheet" href="/tools/speech-preview.css"><script type="module" src="/tools/speech-preview.js"></script>' : tool === 'device' ? '<script type="module" src="/tools/device-tool.js"></script>' : tool === 'blog' ? '<script src="/navigation.js" defer></script>' : tool ? '<script type="module" src="/tools/speech-tool.js"></script>' : '<script src="/navigation.js" defer></script>'}
   ${home ? '<script src="/translations.js" defer></script><script src="/app.js" defer></script><script src="/mirror-demo.js" defer></script>' : ''}
 </head>
 <body>${body}</body>
@@ -186,6 +187,30 @@ for (const lang of ['zh', 'en']) {
   await writeFile(path.join(directory, 'index.html'), document(context, render(templates['speech-preview'], context), false, 'preview'));
   urls.push(c.canonical);
 }
+function prompterSettings(copy) {
+  const icons = {
+    speed: '<path d="M4 17a9 9 0 1 1 16 0M12 13l4-5"/><circle cx="12" cy="13" r="1"/>',
+    type: '<path d="M3 19 8 5l5 14M5 14h6M16 11c5-2 6 2 5 8m0-5c-8-2-6 7 0 3"/>',
+    width: '<path d="M4 5v14M20 5v14M7 12h10M9 9l-3 3 3 3M15 9l3 3-3 3"/>',
+    align: '<path d="M4 5h16M4 10h10M4 15h16M4 20h10"/>',
+    theme: '<circle cx="12" cy="12" r="8"/><path d="M12 4v16"/>',
+    timer: '<circle cx="12" cy="14" r="7"/><path d="M9 3h6M12 3v4M12 10v4l3 2"/>',
+    mirror: '<path d="M12 3v18M8 6H4v12h4zM16 6h4v12h-4z"/>'
+  };
+  return copy.groups.map(group => `<fieldset class="prompter-option-group"><legend>${escape(group.label)}${group.unit ? ` <output id="prompter-${group.name}-value">${escape(group.default)}</output> <span class="prompter-unit">${escape(group.unit)}</span>` : ''}</legend><div class="prompter-segment-row"><span class="prompter-setting-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${icons[group.icon]}</svg></span><div class="prompter-segments">${group.choices.map(([value,label]) => `<label class="prompter-choice"><input type="radio" name="prompter-${group.name}" data-setting="${group.name}" value="${escape(value)}"${value === group.default ? ' checked' : ''} aria-label="${escape(label)}${group.unit ? ` · ${escape(value)} ${escape(group.unit)}` : ''}"><span>${group.name === 'theme' ? `<i class="prompter-swatch swatch-${value}" aria-hidden="true"></i>` : ''}${escape(label)}</span></label>`).join('')}</div></div></fieldset>`).join('');
+}
+for (const lang of ['zh', 'en']) {
+  const base = contextFor(lang, 'tools/teleprompter');
+  const c = {...base, ...prompters[lang]};
+  const chrome = blogChrome(base);
+  const context = {...c, settingsHtml: prompterSettings(c), siteHeader: chrome(templates.header), siteFooter: chrome(templates.footer),
+    faqHtml: c.faqs.map(([q,a]) => `<details><summary>${escape(q)}</summary><p>${escape(a)}</p></details>`).join('\n'),
+    runtimeCopy: JSON.stringify(prompters[lang]).replace(/</g, '\\u003c')};
+  const directory = path.join(root, `public/${lang}/tools/teleprompter`);
+  await mkdir(directory, {recursive:true});
+  await writeFile(path.join(directory, 'index.html'), document(context, render(templates.teleprompter, context), false, 'prompter'));
+  urls.push(c.canonical);
+}
 await writeFile(path.join(root,'public/translations.js'),`// Generated by scripts/build-site.mjs from src/content/.\nconst translations = ${JSON.stringify(locales)};\n`);
 await writeFile(path.join(root,'public/index.html'),'<!doctype html>\n<html lang="zh-Hans"><head><meta charset="UTF-8"><meta http-equiv="refresh" content="0;url=/zh/"><title>Oralo</title><link rel="canonical" href="https://oralo.fun/zh/"></head><body><a href="/zh/">Oralo</a></body></html>\n');
 // These bilingual information pages are authored as static HTML. Replace only
@@ -253,6 +278,15 @@ function blogChrome(base) {
   return html => render(html, base).replace(/href="#(.*?)"/g, `href="${base.homePath}#$1"`);
 }
 function imageDimensions(buffer) {
+  if (buffer.toString('ascii', 0, 4) === 'RIFF' && buffer.toString('ascii', 8, 12) === 'WEBP') {
+    const kind = buffer.toString('ascii', 12, 16);
+    if (kind === 'VP8X') return {width: buffer.readUIntLE(24, 3) + 1, height: buffer.readUIntLE(27, 3) + 1};
+    if (kind === 'VP8 ') return {width: buffer.readUInt16LE(26) & 0x3fff, height: buffer.readUInt16LE(28) & 0x3fff};
+    if (kind === 'VP8L') {
+      const bits = buffer.readUInt32LE(21);
+      return {width: (bits & 0x3fff) + 1, height: ((bits >>> 14) & 0x3fff) + 1};
+    }
+  }
   if (buffer[0] === 0xFF && buffer[1] === 0xD8) {
     let offset = 2;
     while (offset < buffer.length - 8) {
@@ -330,11 +364,13 @@ ${chrome(templates.footer)}`;
     }
     const rendered = renderMarkdown(article.markdown, {
       resolveImage: filename => {
-        const imageFile = path.join(root, 'public', lang, 'blog', article.meta.slug, filename);
+        const shared = /^app-[a-z-]+-(?:en|zh)-\d+\.webp$/.test(filename);
+        const source = shared ? `/assets/${filename}` : `/${lang}/blog/${article.meta.slug}/${filename}`;
+        const imageFile = path.join(root, 'public', source);
         let buffer;
         try { buffer = readFileSync(imageFile); }
         catch { throw new Error(`${article.file} references missing image ${filename}`); }
-        return {src: `/${lang}/blog/${article.meta.slug}/${filename}`, ...imageDimensions(buffer)};
+        return {src: source, ...imageDimensions(buffer)};
       }
     });
     const articleChrome = blogChrome(articleBase);

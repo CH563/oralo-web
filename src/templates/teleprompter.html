@@ -1,0 +1,33 @@
+<a class="skip" href="#main">{{skip}}</a>
+{{{siteHeader}}}
+<main id="main" class="wrap speech-page prompter-page">
+  <nav class="tool-breadcrumb" aria-label="{{breadcrumbLabel}}"><a href="{{homePath}}">{{breadcrumbHome}}</a><span aria-hidden="true">›</span><span aria-current="page">{{pageName}}</span></nav>
+  <div class="tool-heading"><span class="kicker">{{kicker}}</span><h1>{{heading}}</h1><p class="tool-intro">{{intro}}</p><p class="tool-privacy">↳ {{privacy}}</p></div>
+  <noscript><p class="tool-nojs">{{noJs}}</p></noscript>
+  <div class="prompter-layout">
+    <div class="prompter-editor"><fieldset id="prompter-editor-controls" disabled><legend class="sr-only">{{scriptLabel}}</legend>
+      <div class="tool-field"><label for="prompter-script">{{scriptLabel}}</label><textarea id="prompter-script" rows="10" maxlength="30000" autocomplete="off" spellcheck="false" placeholder="{{placeholder}}" aria-describedby="prompter-lifecycle prompter-count"></textarea><p class="tool-help" id="prompter-lifecycle">{{lifecycle}}</p><p class="tool-help" id="prompter-count">0 / 30,000</p></div>
+      <button type="button" class="button prompter-open" id="prompter-open" disabled>{{openReader}} ↗</button><div class="prompter-editor-actions"><button type="button" class="tool-clear" id="prompter-sample">{{sampleButton}}</button><button type="button" class="tool-clear" id="prompter-clear">{{clear}}</button></div>
+    </fieldset></div>
+    <div><div id="prompter-mount"><section class="prompter-player is-empty" id="prompter-player" aria-label="{{readerLabel}}" data-state="idle" data-theme="dark">
+      <div class="prompter-player-top"><span>{{readerLabel}}</span><span>{{elapsedLabel}} <time id="prompter-time">00:00</time></span></div>
+      <div class="prompter-stage"><div id="prompter-viewport" class="prompter-viewport" tabindex="0" role="region" aria-label="{{viewportLabel}}"><div id="prompter-paper" class="prompter-paper"><p id="prompter-text" class="prompter-text">{{emptyPreview}}</p></div></div><span class="prompter-cue" aria-hidden="true">▸</span><div id="prompter-countdown" class="prompter-countdown" aria-hidden="true" hidden></div></div>
+      <progress id="prompter-progress" class="prompter-progress" value="0" max="100" aria-label="{{progressLabel}}"></progress>
+      <fieldset id="prompter-player-controls" disabled><legend class="sr-only">{{settings}}</legend>
+        <div class="prompter-toolbar"><button type="button" id="prompter-play" aria-pressed="false" disabled>{{start}}</button><button type="button" id="prompter-reset" disabled>{{reset}}</button><button type="button" id="prompter-expand">{{pageScreen}}</button><button type="button" id="prompter-fullscreen">{{fullscreen}}</button></div>
+        <details class="prompter-settings" open><summary>{{settings}}</summary><div class="prompter-settings-grid">
+          {{{settingsHtml}}}
+        </div></details>
+      </fieldset>
+    </section></div><p id="prompter-status" class="prompter-status" role="status" aria-live="polite">{{idle}}</p><p class="prompter-shortcuts">{{shortcuts}}</p></div>
+  </div>
+  <section class="prompter-next"><h2>{{nextTitle}}</h2><p>{{nextBody}}</p><a class="app-store-badge" href="{{appStoreUrl}}"><img src="/assets/app-store-badge.svg" alt="{{downloadLabel}}" width="120" height="40" loading="lazy"></a><div><a class="section-link" href="{{voicePath}}">{{nextGuide}} ↗</a><a class="section-link" href="{{floatingPath}}">{{nextFloating}} ↗</a></div><p class="tool-help">{{nextNote}}</p>{{{desktopDownload}}}</section>
+  <section class="tool-method"><div><h2>{{methodTitle}}</h2><p>{{methodBody}}</p></div><div><h2>{{limitTitle}}</h2><p>{{limitBody}}</p></div></section>
+  <section class="prompter-guides"><h2>{{guidesTitle}}</h2><div class="prompter-guide-grid"><a href="/{{language}}/blog/teleprompter-for-youtube/">{{youtube}} ↗<span>{{youtubeNote}}</span></a><a href="/{{language}}/blog/teleprompter-for-presentations/">{{presentations}} ↗<span>{{presentationsNote}}</span></a><a href="/{{language}}/blog/teleprompter-for-podcasts/">{{podcasts}} ↗<span>{{podcastsNote}}</span></a><a href="/{{language}}/blog/teleprompter-for-zoom/">{{zoom}} ↗<span>{{zoomNote}}</span></a></div></section>
+  <section class="tool-faq"><h2>{{faqTitle}}</h2><div class="faq-list">{{{faqHtml}}}</div></section>
+  <section class="tool-crosslink"><h2>{{otherTools}}</h2><a class="section-link" href="{{toolPath}}">{{lengthLink}} ↗</a><a class="section-link" href="{{previewPath}}">{{previewLink}} ↗</a></section>
+</main>
+{{{siteFooter}}}
+<dialog id="prompter-screen" aria-label="{{readerLabel}}"></dialog>
+<dialog id="prompter-confirm" aria-labelledby="prompter-confirm-title" aria-describedby="prompter-confirm-body"><h2 id="prompter-confirm-title">{{confirmTitle}}</h2><p id="prompter-confirm-body">{{confirmBody}}</p><div class="tool-dialog-actions"><button type="button" class="tool-clear" id="prompter-keep" autofocus>{{keep}}</button><button type="button" class="button" id="prompter-replace">{{replace}}</button></div></dialog>
+<script type="application/json" id="prompter-copy">{{{runtimeCopy}}}</script>

@@ -47,3 +47,5 @@
 @media(prefers-reduced-motion:reduce){.blog-toc button[aria-expanded=true]+.guide-contents{animation:none}}
 @media(max-width:700px){.blog-article p,.blog-article li{font-size:16px}.blog-card{padding:18px;border-radius:18px}.blog-article th,.blog-article td{padding:10px 8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.blog-figure img[src$=".webp"]{width:auto;max-height:600px;margin-inline:auto}

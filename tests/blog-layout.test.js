@@ -89,7 +89,11 @@ test('the shared blog index uses the site column and keeps the published card or
         '/zh/blog/from-slides-to-script/',
         '/zh/blog/on-camera-update/',
         '/zh/blog/one-minute-standup/',
-        '/zh/blog/start-a-short-presentation/'
+        '/zh/blog/start-a-short-presentation/',
+        '/zh/blog/teleprompter-for-podcasts/',
+        '/zh/blog/teleprompter-for-presentations/',
+        '/zh/blog/teleprompter-for-youtube/',
+        '/zh/blog/teleprompter-for-zoom/'
       ]);
     } else {
       assert.deepEqual(hrefs, [
@@ -98,7 +102,11 @@ test('the shared blog index uses the site column and keeps the published card or
         '/en/blog/from-slides-to-script/',
         '/en/blog/on-camera-update/',
         '/en/blog/one-minute-standup/',
-        '/en/blog/start-a-short-presentation/'
+        '/en/blog/start-a-short-presentation/',
+        '/en/blog/teleprompter-for-podcasts/',
+        '/en/blog/teleprompter-for-presentations/',
+        '/en/blog/teleprompter-for-youtube/',
+        '/en/blog/teleprompter-for-zoom/'
       ]);
     }
   }
