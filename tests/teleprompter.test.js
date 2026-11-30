@@ -34,13 +34,13 @@ test('a suspended frame does not jump through the script',()=>{
   const c=new PrompterClock();c.start(0);c.tick(60000,50,5000);assert.equal(c.position,5);
   assert.equal(formatElapsed(61000),'01:01');
 });
-test('the browser tool is script-local and its privacy response headers forbid connections and device access',()=>{
+test('the browser tool is script-local and its headers allow only GA connections and forbid device access',()=>{
   const js=read('public/tools/teleprompter.js');
   assert.doesNotMatch(js,/fetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|indexedDB|innerHTML|getUserMedia|SpeechRecognition/);
   assert.match(js,/text\.textContent/);
   const config=JSON.parse(read('vercel.json'));
   const headers=config.headers.find(e=>e.source==='/(zh|en)/tools/teleprompter(.*)').headers;
-  assert.match(headers.find(e=>e.key==='Content-Security-Policy').value,/connect-src 'none'/);
+  assert.match(headers.find(e=>e.key==='Content-Security-Policy').value,/connect-src https:\/\/www\.googletagmanager\.com https:\/\/\*\.google-analytics\.com;/);
   assert.match(config.headers[0].headers.find(e=>e.key==='Permissions-Policy').value,/camera=\(\), microphone=\(\)/);
 });
 test('both tools and all eight guides have reachable local links, language-matched images, metadata and sitemap entries',()=>{

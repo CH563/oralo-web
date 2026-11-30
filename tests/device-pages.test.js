@@ -28,7 +28,7 @@ test('microphone and camera pages are paired, indexable, and limited to one devi
       assert.match(html, /id="troubleshooting"/);
       assert.match(html, new RegExp(`href="/${lang}/#tools"`));
       assert.doesNotMatch(html, /macOS|Mac app|for Mac|适用于 Mac|通用购买/);
-      assert.deepEqual([...html.matchAll(/<script\b[^>]*src="([^"]+)"/g)].map(match => match[1]), ['/download.js', '/tools/device-tool.js']);
+      assert.deepEqual([...html.matchAll(/<script\b[^>]*src="([^"]+)"/g)].map(match => match[1]), ['/download.js', '/tools/device-tool.js', '/analytics.js']);
       const graph = JSON.parse(html.match(/<script id="site-structured-data" type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
       const crumbs = graph['@graph'].find(node => node['@type'] === 'BreadcrumbList');
       assert.equal(crumbs.itemListElement.length, 3);
@@ -52,7 +52,7 @@ test('microphone and camera pages are paired, indexable, and limited to one devi
   assert.equal(camera.headers.find(header => header.key === 'Permissions-Policy').value, 'camera=(self), microphone=(), geolocation=()');
   for (const route of [microphone, camera]) {
     const policy = route.headers.find(header => header.key === 'Content-Security-Policy').value;
-    assert.match(policy, /connect-src 'none'/);
+    assert.match(policy, /connect-src https:\/\/www\.googletagmanager\.com https:\/\/\*\.google-analytics\.com;/);
     assert.match(policy, /form-action 'none'/);
     assert.ok(route.headers.some(header => header.key === 'Cache-Control' && header.value === 'no-store'));
   }

@@ -37,6 +37,7 @@ function contextFor(lang, slug = '') {
     enPath:`/en/${suffix}`, zhPath:`/zh/${suffix}`, enCurrent:lang === 'en' ? 'page' : 'false', zhCurrent:lang === 'zh' ? 'page' : 'false', enLinkAttrs:' hreflang="en"',
     canonical:`${origin}/${lang}/${suffix}`, ogLocale:lang === 'zh' ? 'zh_CN' : 'en_US', alternateLocale:lang === 'zh' ? 'en_US' : 'zh_CN'};
 }
+const analyticsMarkup = '<link rel="stylesheet" href="/analytics.css"><script src="/analytics.js" defer></script>';
 function document(context, body, home, tool = false, extras = {}) {
   const schema = structuredData({
     canonical: context.canonical, title: context.pageTitle, description: context.pageDescription,
@@ -76,6 +77,7 @@ ${ogLocales}
   <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/download.css"><script type="module" src="/download.js"></script>${tool === 'device' ? '<link rel="stylesheet" href="/tools/speech-length.css"><link rel="stylesheet" href="/tools/device-tool.css">' : tool === 'blog' ? '<link rel="stylesheet" href="/guides.css"><link rel="stylesheet" href="/blog.css">' : tool ? '<link rel="stylesheet" href="/tools/speech-length.css">' : home ? '<link rel="stylesheet" href="/macos.css">' : '<link rel="stylesheet" href="/guides.css">'}
   ${tool === 'prompter' ? '<link rel="stylesheet" href="/tools/teleprompter.css"><script type="module" src="/tools/teleprompter.js"></script>' : tool === 'preview' ? '<link rel="stylesheet" href="/tools/speech-preview.css"><script type="module" src="/tools/speech-preview.js"></script>' : tool === 'device' ? '<script type="module" src="/tools/device-tool.js"></script>' : tool === 'blog' ? '<script src="/navigation.js" defer></script>' : tool ? '<script type="module" src="/tools/speech-tool.js"></script>' : '<script src="/navigation.js" defer></script>'}
   ${home ? '<script src="/translations.js" defer></script><script src="/app.js" defer></script><script src="/mirror-demo.js" defer></script>' : ''}
+  ${extras.robots?.includes('noindex') ? '' : analyticsMarkup}
 </head>
 <body>${body}</body>
 </html>
@@ -244,6 +246,7 @@ for (const slug of ['privacy', 'support']) {
   const headerMarkup = `<!-- shared-header -->${shared.map(item => item.header).join('')}<!-- /shared-header -->`;
   const footerMarkup = `<!-- shared-footer -->${shared.map(item => item.footer).join('')}<!-- /shared-footer -->`;
   const html = (await read(file))
+    .replace(/<link rel="stylesheet" href="\/analytics\.css"><script src="\/analytics\.js" defer><\/script>/g, '')
     .replace(/\n?<script id="site-structured-data" type="application\/ld\+json">[\s\S]*?<\/script>/g, '')
     .replace(/<!-- shared-header -->[\s\S]*?<!-- \/shared-header -->|<header class="header info-header[\s\S]*?<\/header>/, headerMarkup)
     .replace(/<!-- shared-footer -->[\s\S]*?<!-- \/shared-footer -->|<footer class="info-footer[\s\S]*?<\/footer>/, footerMarkup);
@@ -252,7 +255,7 @@ for (const slug of ['privacy', 'support']) {
   const alternateName = html.match(/data-zh-title="([^"]+)"/)[1];
   const schema = structuredData({canonical: `${origin}/${slug}/`, title, description,
     language: ['en', 'zh-Hans'], kind: slug, alternateName});
-  await writeFile(path.join(root, file), html.replace('</head>', `\n${structuredDataScript(schema)}</head>`));
+  await writeFile(path.join(root, file), html.replace('</head>', `\n${structuredDataScript(schema)}${analyticsMarkup}</head>`));
   urls.push(`${origin}/${slug}/`);
 }
 function parseFrontMatter(raw, name) {

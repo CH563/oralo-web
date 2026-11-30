@@ -28,10 +28,10 @@ test('both tool pages expose complete localized text and working links without J
   }
 });
 
-test('tool routes load only the tool and download scripts and prohibit outbound connections and form submission', () => {
+test('tool routes load local scripts, allow only GA endpoints and prohibit form submission', () => {
   for(const lang of ['zh','en']) {
     const html=read(`public/${lang}/tools/speech-length/index.html`);
-    assert.deepEqual([...html.matchAll(/<script\b[^>]*src="([^"]+)"/g)].map(x=>x[1]),['/download.js','/tools/speech-tool.js']);
+    assert.deepEqual([...html.matchAll(/<script\b[^>]*src="([^"]+)"/g)].map(x=>x[1]),['/download.js','/tools/speech-tool.js','/analytics.js']);
     assert.doesNotMatch(html,/<script(?![^>]*(?:src=|type="application\/(?:ld\+)?json"))[^>]*>/);
     assert.ok(html.includes('autocomplete="off"'));
     assert.doesNotMatch(html,/maxlength=/);
@@ -40,7 +40,7 @@ test('tool routes load only the tool and download scripts and prohibit outbound 
   const route=config.headers.find(entry=>entry.source==='/(zh|en)/tools/speech-length(.*)');
   assert.ok(route);
   const policy=route.headers.find(header=>header.key==='Content-Security-Policy').value;
-  assert.ok(policy.includes("connect-src 'none'"));assert.ok(policy.includes("form-action 'none'"));
+  assert.ok(policy.includes("connect-src https://www.googletagmanager.com https://*.google-analytics.com;"));assert.ok(policy.includes("form-action 'none'"));
   assert.ok(route.headers.some(header=>header.key==='Cache-Control'&&header.value==='no-store'));
   const runtime=read('public/tools/speech-tool.js')+read('public/tools/speech-math.js');
   assert.doesNotMatch(runtime,/\b(?:fetch|XMLHttpRequest|WebSocket|sendBeacon|localStorage|sessionStorage|indexedDB|serviceWorker|console|clipboard)\b|innerHTML|outerHTML|document\.write|eval\(/);
