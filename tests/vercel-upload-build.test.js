@@ -67,6 +67,8 @@ test('the Vercel upload keeps every file npm run build imports and still builds'
       'src/content/blog/on-camera-update.en.md',
       'src/content/blog/one-minute-standup.zh.md',
       'src/content/blog/one-minute-standup.en.md',
+      'src/content/blog/start-a-short-presentation.zh.md',
+      'src/content/blog/start-a-short-presentation.en.md',
       'public/zh/blog/dingtalk-window-casting-teleprompter/dingtalk-window-casting-redacted.jpg',
       'public/zh/blog/dingtalk-window-casting-teleprompter/dingtalk-window-guide.png',
       'public/zh/blog/from-slides-to-script/from-slides-to-script-demo-audience-display-and-mac-prompter.jpg',
@@ -107,7 +109,7 @@ test('the Vercel upload keeps every file npm run build imports and still builds'
     assert.match(second, /离稿发挥之后，怎样接回下一句/);
     assert.match(second, /虚构的内部分享教学示例/);
     const uploadedConfig = JSON.parse(readFileSync(path.join(directory, 'vercel.json'), 'utf8'));
-    assert.ok(uploadedConfig.headers.some(entry => entry.source === '/:lang(zh|en)/blog/:slug((?!(?:five-minute-work-update|get-back-on-script|dingtalk-window-casting-teleprompter|from-slides-to-script|on-camera-update|one-minute-standup)(?:/|$))[a-z0-9-]+)'));
+    assert.ok(uploadedConfig.headers.some(entry => entry.source === '/:lang(zh|en)/blog/:slug((?!(?:five-minute-work-update|get-back-on-script|dingtalk-window-casting-teleprompter|from-slides-to-script|on-camera-update|one-minute-standup|start-a-short-presentation)(?:/|$))[a-z0-9-]+)'));
     const dingtalk = readFileSync(path.join(directory, 'public/zh/blog/dingtalk-window-casting-teleprompter/index.html'), 'utf8');
     assert.doesNotMatch(dingtalk, /noindex, nofollow/);
     assert.match(dingtalk, /2026-11-24T19:22:47\+08:00/);
@@ -131,6 +133,13 @@ test('the Vercel upload keeps every file npm run build imports and still builds'
       assert.doesNotMatch(standup, /<figure class="blog-figure">/);
       if (lang === 'en') assert.doesNotMatch(standup, /dingtalk/);
       if (lang === 'zh') assert.match(standup, /\/zh\/blog\/dingtalk-window-casting-teleprompter\//);
+      const opening = readFileSync(path.join(directory, `public/${lang}/blog/start-a-short-presentation/index.html`), 'utf8');
+      assert.doesNotMatch(opening, /noindex, nofollow|blog-draft-banner|blog-byline|liwen-chen|LiWen Chen|<time\b|datePublished|已测试成功|\bnull\b|status: draft|platform=mac|platform=macos|\?mt=12/);
+      assert.match(opening, /data-content-status="published"/);
+      assert.match(opening, /data-drafted-at="2026-11-30"/);
+      assert.match(opening, /https:\/\/apps\.apple\.com\/app\/oralo-ai-teleprompter\/id6835449605/);
+      if (lang === 'en') assert.doesNotMatch(opening, /dingtalk/);
+      if (lang === 'zh') assert.match(opening, /那篇文章以当时的预览条件为准/);
     }
   } finally {
     rmSync(directory, {recursive: true, force: true});

@@ -15,7 +15,9 @@ const articles = [
   'public/zh/blog/on-camera-update/index.html',
   'public/en/blog/on-camera-update/index.html',
   'public/zh/blog/one-minute-standup/index.html',
-  'public/en/blog/one-minute-standup/index.html'
+  'public/en/blog/one-minute-standup/index.html',
+  'public/zh/blog/start-a-short-presentation/index.html',
+  'public/en/blog/start-a-short-presentation/index.html'
 ];
 
 test('blog pages use the shared site column instead of a narrower reading measure', () => {
@@ -86,7 +88,8 @@ test('the shared blog index uses the site column and keeps the published card or
         '/zh/blog/dingtalk-window-casting-teleprompter/',
         '/zh/blog/from-slides-to-script/',
         '/zh/blog/on-camera-update/',
-        '/zh/blog/one-minute-standup/'
+        '/zh/blog/one-minute-standup/',
+        '/zh/blog/start-a-short-presentation/'
       ]);
     } else {
       assert.deepEqual(hrefs, [
@@ -94,7 +97,8 @@ test('the shared blog index uses the site column and keeps the published card or
         '/en/blog/get-back-on-script/',
         '/en/blog/from-slides-to-script/',
         '/en/blog/on-camera-update/',
-        '/en/blog/one-minute-standup/'
+        '/en/blog/one-minute-standup/',
+        '/en/blog/start-a-short-presentation/'
       ]);
     }
   }
