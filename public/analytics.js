@@ -48,8 +48,9 @@
       window.gtag = gtag;
       gtag('consent', 'default', {analytics_storage:'denied', ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied'});
       gtag('consent', 'update', {analytics_storage:'granted'});
+      // Set privacy defaults before initialization, including the automatic page-view switch.
+      gtag('set', {...page, send_page_view:false, allow_google_signals:false, allow_ad_personalization_signals:false, cookie_expires:lifetime / 1000});
       gtag('js', new Date());
-      gtag('set', {...page, allow_google_signals:false, allow_ad_personalization_signals:false});
       gtag('config', id, {...page, send_page_view:false, allow_google_signals:false, allow_ad_personalization_signals:false, cookie_expires:lifetime / 1000});
       const script = document.createElement('script');
       script.async = true;

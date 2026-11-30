@@ -52,6 +52,9 @@ test('consent loads one tag and one page view with sanitized metadata and advert
   assert.equal(views.length,1);
   assert.equal(views[0][2].page_location,'https://oralo.fun/en/tools/teleprompter/');
   assert.equal(views[0][2].page_referrer,'https://example.com/');
+  const defaults=commands.find(c=>c[0]==='set');
+  assert.equal(defaults[1].send_page_view,false);
+  assert.ok(commands.indexOf(defaults)<commands.findIndex(c=>c[0]==='js'));
   const config=commands.find(c=>c[0]==='config')[2];
   assert.equal(config.send_page_view,false); assert.equal(config.allow_google_signals,false); assert.equal(config.allow_ad_personalization_signals,false);
   assert.doesNotMatch(JSON.stringify(commands),/PRIVATE|SECRET|fragment|email|script=/);
