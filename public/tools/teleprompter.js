@@ -12,6 +12,7 @@ let frame = 0;
 let previousState = '';
 let pendingAction = null;
 let settingsWereOpen = true;
+let pageViewProgress = 0;
 const settings = player.querySelector('.prompter-settings');
 const values = Object.fromEntries(copy.groups.map(group => [group.name, group.default]));
 const running = () => ['playing', 'countdown'].includes(clock.state);
@@ -95,13 +96,19 @@ player.addEventListener('change', e => {
   if (name === 'theme') player.dataset.theme = control.value;
   if (name === 'mirror') paper.classList.toggle('is-mirrored', control.value === 'mirrored');
 });
+function restoreReadingProgress(progress) {
+  clock.seek(progress * maxScroll(), maxScroll());
+  viewport.scrollTop = clock.position;
+  update();
+}
 $('prompter-expand').addEventListener('click', () => {
+  pageViewProgress = clock.position / Math.max(1, maxScroll());
   pause();
   if (screenDialog.open) { screenDialog.close(); return; }
   settingsWereOpen = settings.open; settings.open = false;
   screenDialog.append(player); screenDialog.showModal();
   $('prompter-expand').textContent = copy.exitPageScreen;
-  resize();
+  resize(); restoreReadingProgress(pageViewProgress);
 });
 $('prompter-fullscreen').disabled = !(player.requestFullscreen && document.fullscreenEnabled);
 if ($('prompter-fullscreen').disabled) $('prompter-fullscreen').title = copy.fullscreenUnavailable;
@@ -116,12 +123,13 @@ $('prompter-fullscreen').addEventListener('click', async () => {
   }
 });
 screenDialog.addEventListener('cancel', e => {
+  pageViewProgress = clock.position / Math.max(1, maxScroll());
   if (document.fullscreenElement) { e.preventDefault(); document.exitFullscreen(); }
 });
 screenDialog.addEventListener('close', () => {
   pause(); $('prompter-mount').append(player); settings.open = settingsWereOpen;
   $('prompter-expand').textContent = copy.pageScreen;
-  resize(); $('prompter-open').focus();
+  resize(); restoreReadingProgress(pageViewProgress); $('prompter-open').focus();
 });
 document.addEventListener('fullscreenchange', () => {
   if (!document.fullscreenElement && !screenDialog.open) settings.open = settingsWereOpen;
