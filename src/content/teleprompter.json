@@ -1,11 +1,11 @@
 {
   "en": {
-    "pageTitle": "Online Teleprompter — Scroll Your Script in the Browser · Oralo",
-    "pageDescription": "Paste a script and rehearse with adjustable scrolling, text size, reading width, mirror mode and full screen. No signup, microphone or script upload.",
+    "pageTitle": "Online Teleprompter — Mirror, Pinyin & Voice Rehearsal | Oralo",
+    "pageDescription": "Use Oralo’s online teleprompter to scroll scripts, mirror text and rehearse aloud. Custom colors, Chinese pinyin, English IPA and full screen. No signup.",
     "pageName": "Online teleprompter",
     "kicker": "ONLINE TOOLS",
     "heading": "Online teleprompter",
-    "intro": "Paste a script, find a comfortable speed, and start speaking. An online teleprompter for your next video, presentation or rehearsal.",
+    "intro": "Read your script on camera or rehearse a presentation in your browser. Set your pace, choose comfortable colors, and use pronunciation guides or a spoken rehearsal before your next take.",
     "privacy": "No account. No microphone. Your script stays in this page and is cleared when you leave or reload.",
     "noJs": "Enable JavaScript to use the teleprompter. Your script is not sent to a server.",
     "scriptLabel": "Your script",
@@ -15,7 +15,7 @@
     "clear": "Clear script",
     "readerLabel": "READING VIEW",
     "viewportLabel": "Script reading area. Space to play or pause; arrow keys to move.",
-    "elapsedLabel": "Scrolling time",
+    "elapsedLabel": "Scroll time",
     "progressLabel": "Scroll progress",
     "start": "Start",
     "pause": "Pause",
@@ -97,6 +97,18 @@
       [
         "Can I use this beside Zoom?",
         "Keep the tool visible in its own browser window, near your camera. It is not an always-on-top overlay. Share a specific application window and check the audience preview; sharing the whole screen can expose your notes."
+      ],
+      [
+        "Can I annotate only certain words?",
+        "Yes. Select the word or short phrase in the editor, then add a pinyin or US English IPA reference, or enter your own reading. Only the selected occurrence gets a hint; the rest of the script stays unchanged."
+      ],
+      [
+        "Does voice rehearsal use my microphone?",
+        "No. It reads your script with a device voice and does not listen or record. Only voices the browser reports as local are listed. If none are available, regular scrolling still works."
+      ],
+      [
+        "How is voice rehearsal different from voice following?",
+        "Voice rehearsal reads the script with synthesized speech so you can hear its rhythm. Voice following tracks your own spoken position. This web tool does not provide microphone-based voice following; see the Oralo app guide for that feature."
       ]
     ],
     "openReader": "Open reading view",
@@ -197,26 +209,6 @@
         ]
       },
       {
-        "name": "theme",
-        "label": "Reading colors",
-        "icon": "theme",
-        "default": "dark",
-        "choices": [
-          [
-            "dark",
-            "Dark"
-          ],
-          [
-            "paper",
-            "Paper"
-          ],
-          [
-            "contrast",
-            "Yellow"
-          ]
-        ]
-      },
-      {
         "name": "delay",
         "label": "Start countdown",
         "icon": "timer",
@@ -256,15 +248,143 @@
     "pageScreen": "Page full screen",
     "exitPageScreen": "Exit page view",
     "fullscreenUnavailable": "System full screen is unavailable in this browser. Use Page full screen.",
-    "fullscreenError": "Could not enter system full screen. Try Page full screen instead."
+    "fullscreenError": "Could not enter system full screen. Try Page full screen instead.",
+    "colors": "Colors",
+    "pronunciation": "Pronunciation",
+    "rehearsal": "Voice rehearsal",
+    "backgroundColor": "Background",
+    "textColor": "Text",
+    "highlightColor": "Highlight",
+    "customColors": "Custom colors",
+    "colorHelp": "Choose a palette or open a swatch to fine-tune each color.",
+    "lowContrast": "These colors may be hard to read. Try a stronger contrast.",
+    "pronunciationHelp": "Add hints only where you need them. Select text to get a Chinese pinyin or US English IPA reference, review or edit it, then save. Check names and alternative readings. Editing marked text removes its hint.",
+    "pronunciationLoading": "Preparing pronunciation…",
+    "pronunciationReady": "Pronunciation is ready.",
+    "pronunciationError": "The reference could not load. You can still type your own pinyin or IPA.",
+    "speechLanguage": "Script language",
+    "speechVoice": "Device voice",
+    "speechRate": "Speaking rate",
+    "listen": "Start voice rehearsal",
+    "stopListening": "Stop voice rehearsal",
+    "reloadVoices": "Refresh voices",
+    "voiceHelp": "Choose a voice, then listen from the beginning. The reading view moves with the spoken text; word-by-word positioning depends on the voice. Stopping ends the take; starting again begins at the top.",
+    "voicePrivacy": "Only voices the browser reports as local are listed. Availability and processing depend on your device and browser. Oralo does not upload your script. One language per take; this is synthesized speech, not voice following or a recording.",
+    "voiceChoose": "Choose a device voice below.",
+    "voiceSelected": "Voice selected. Start a rehearsal when you are ready.",
+    "speechPlaying": "Rehearsing aloud",
+    "speechFinished": "Rehearsal complete.",
+    "speechStopped": "Rehearsal stopped. Start again for a new take.",
+    "speechUnavailable": "No matching local voice is available. Install a device voice, then refresh this list.",
+    "speechLoading": "Looking for device voices…",
+    "speechUnsupported": "Voice rehearsal is unavailable in this browser. You can still scroll and read your script.",
+    "speechError": "The device could not play this voice. Choose another voice or refresh the list.",
+    "speechEmpty": "Add a script before starting a rehearsal.",
+    "speechMixed": "This take uses one voice. For a mixed-language script, rehearse each language separately.",
+    "featuresTitle": "A browser teleprompter for your next take",
+    "stepsTitle": "How to use the online teleprompter",
+    "referenceCredits": "Pronunciation dictionary credits",
+    "definitionTitle": "What is an online teleprompter?",
+    "definitionBody": "An online teleprompter, also called an autocue, scrolls a prepared script on screen so you can keep speaking without searching through notes. Place the reading window close to your camera, use short sentences, and pause whenever you need room to explain.",
+    "focusHelp": "The current reading line brightens gently, with softer text above and below. The arrow marks the center of the reading view.",
+    "palettes": [
+      [
+        "dark",
+        "Night"
+      ],
+      [
+        "paper",
+        "Paper"
+      ],
+      [
+        "forest",
+        "Forest"
+      ],
+      [
+        "contrast",
+        "Amber"
+      ]
+    ],
+    "speechLanguages": [
+      [
+        "zh",
+        "Chinese"
+      ],
+      [
+        "en",
+        "English"
+      ]
+    ],
+    "features": [
+      [
+        "A comfortable reading view",
+        "Adjust size, line width, alignment, countdown and mirror mode. Page full screen stays in the tab; system full screen depends on browser support."
+      ],
+      [
+        "Colors and a gentle reading focus",
+        "Choose four palettes or customize background, text and highlight colors, with soft transitions around the center line."
+      ],
+      [
+        "Pinyin and English IPA",
+        "Select a word or short phrase to add pinyin or US English IPA. Review, edit or remove each hint. Only the chosen occurrence is annotated; the original script stays unchanged."
+      ],
+      [
+        "A spoken practice take",
+        "Choose a device voice and speaking rate to hear the rhythm of your script. Reading-position updates depend on the selected voice."
+      ]
+    ],
+    "steps": [
+      [
+        "Paste a script or try the sample",
+        "Add your script to the editor or load the English sample. Keep a copy elsewhere; the page holds up to 30,000 characters."
+      ],
+      [
+        "Set up the reading view",
+        "Choose a size, line width, speed and palette. Enable mirror mode for reflective glass. Open page full screen and check the view at your speaking distance."
+      ],
+      [
+        "Add pronunciation or listen first",
+        "Select a word in the script editor, choose Annotate selection, then review and save its reading. For voice rehearsal, choose a script language, device voice and speaking rate, then listen from the start."
+      ],
+      [
+        "Start scrolling and pause when needed",
+        "Press Start for fixed-speed scrolling. With the reading area focused, Space pauses or resumes and arrow keys move the script. Touch or manual scrolling also pauses."
+      ]
+    ],
+    "schemaFeatures": [
+      "A comfortable reading view",
+      "Colors and a gentle reading focus",
+      "Pinyin and English IPA",
+      "A spoken practice take",
+      "Mirror mode",
+      "Page full screen",
+      "Fixed-speed scrolling",
+      "No signup"
+    ],
+    "socialImage": "/assets/online-teleprompter-en-v1.jpg",
+    "socialAlt": "Oralo online teleprompter: the real reading view with selected English IPA hints, color and voice rehearsal controls.",
+    "annotateSelection": "Annotate selection",
+    "annotationTitle": "Add a pronunciation hint",
+    "annotationReading": "Pinyin or IPA (editable)",
+    "annotationSave": "Save hint",
+    "annotationCancel": "Cancel",
+    "annotationRemove": "Remove hint",
+    "annotationEdit": "Edit hint",
+    "annotationReference": "Get a pronunciation reference",
+    "annotationEmpty": "No hints yet. Select a word or short phrase in the script editor, then choose Annotate selection.",
+    "annotationSelectHelp": "Select a word or short phrase in the script editor first (up to 40 characters).",
+    "annotationMissing": "No dictionary reading was found. Enter your own hint.",
+    "annotationReview": "Review or edit the reading. Saving adds a hint only to this selected occurrence.",
+    "annotationSaved": "Hint saved. The original script is unchanged.",
+    "annotationLimit": "You can keep up to 100 hints. Remove an unused hint first."
   },
   "zh": {
-    "pageTitle": "在线提词器：浏览器滚动提词、镜像与全屏 · Oralo",
-    "pageDescription": "粘贴讲稿即可在线提词，调整滚动速度、字号、行宽和颜色，支持镜像与全屏。无需注册，不使用麦克风，不上传讲稿。",
+    "pageTitle": "在线提词器：滚动提词、镜像、拼音注音与有声演练 | Oralo",
+    "pageDescription": "Oralo 在线提词器支持滚动提词、网页与系统全屏、镜像、自定义配色、中文拼音和英文音标，以及有声模拟演讲。打开浏览器即可使用，无需注册。",
     "pageName": "在线提词器",
     "kicker": "在线工具",
     "heading": "在线提词，按你的节奏讲。",
-    "intro": "粘贴讲稿，调好速度，开始说。为下一条视频、一次演讲，或一轮排练准备的在线提词器。",
+    "intro": "在浏览器里为视频口播、演讲或汇报排练。调好速度和配色，用拼音、音标或有声演练，准备好下一遍开讲。",
     "privacy": "无需账号，不用麦克风。讲稿仅留在当前页面，离开或刷新后清空。",
     "noJs": "请启用 JavaScript 使用在线提词器。讲稿不会发送到服务器。",
     "scriptLabel": "你的讲稿",
@@ -356,6 +476,18 @@
       [
         "可以和 Zoom 一起用吗？",
         "可以将浏览器独立窗口放在摄像头附近，保持可见；网页不是始终置顶的悬浮窗。共享时选择具体应用窗口，并检查观众预览，共享整个屏幕可能暴露讲稿。"
+      ],
+      [
+        "可以只给个别字词注音吗？",
+        "可以。在编辑区选中需要提示的字词，再添加拼音或美式英文音标参考；也可手动修改读音。只有选中的这一处显示标注，其他文字保持原样。"
+      ],
+      [
+        "有声模拟演讲会使用麦克风吗？",
+        "不会。它用设备语音朗读讲稿，不听取你的声音，也不录音。仅列出浏览器标记为本机的语音；没有可用语音时仍可使用普通提词。"
+      ],
+      [
+        "有声演练和语音跟随有什么区别？",
+        "有声演练是用合成语音读出讲稿，方便试听节奏；语音跟随是根据你说话的位置调整提词。本网页不提供麦克风语音跟随，相关功能见 Oralo App 指南。"
       ]
     ],
     "openReader": "打开提词画面",
@@ -456,26 +588,6 @@
         ]
       },
       {
-        "name": "theme",
-        "label": "阅读配色",
-        "icon": "theme",
-        "default": "dark",
-        "choices": [
-          [
-            "dark",
-            "深色"
-          ],
-          [
-            "paper",
-            "纸色"
-          ],
-          [
-            "contrast",
-            "黄色"
-          ]
-        ]
-      },
-      {
         "name": "delay",
         "label": "开始倒计时",
         "icon": "timer",
@@ -515,6 +627,134 @@
     "pageScreen": "网页全屏",
     "exitPageScreen": "退出网页全屏",
     "fullscreenUnavailable": "此浏览器不支持系统全屏，可使用网页全屏。",
-    "fullscreenError": "未能进入系统全屏，可以使用网页全屏。"
+    "fullscreenError": "未能进入系统全屏，可以使用网页全屏。",
+    "colors": "阅读配色",
+    "pronunciation": "注音与音标",
+    "rehearsal": "有声演练",
+    "backgroundColor": "底色",
+    "textColor": "文字色",
+    "highlightColor": "高亮色",
+    "customColors": "自定义配色",
+    "colorHelp": "选择推荐组合，或点击色块打开调色面板，分别调整三种颜色。",
+    "lowContrast": "当前配色可能不易辨认，建议增加文字与底色的对比。",
+    "pronunciationHelp": "只标注你需要提示的字词。选中文字后可获取中文拼音或美式英文音标参考，核对、修改并保存。姓名、多音字和英文的不同读法请自行确认；修改被标注的文字会移除对应标注。",
+    "pronunciationLoading": "正在准备注音……",
+    "pronunciationReady": "注音已准备好。",
+    "pronunciationError": "读音参考加载失败，可以直接填写拼音或音标。",
+    "speechLanguage": "讲稿语言",
+    "speechVoice": "设备语音",
+    "speechRate": "朗读语速",
+    "listen": "开始有声演练",
+    "stopListening": "停止有声演练",
+    "reloadVoices": "刷新语音列表",
+    "voiceHelp": "选择语音，从讲稿开头试听。提词画面随朗读定位，能否逐词定位取决于所选语音。停止即结束本遍，再次开始会从头朗读。",
+    "voicePrivacy": "仅列出浏览器标记为本机的语音；可用性与处理方式取决于设备和浏览器。Oralo 不上传讲稿。每遍使用一种语言；这是合成语音试听，不是语音跟随或录音。",
+    "voiceChoose": "请在下方选择一个设备语音。",
+    "voiceSelected": "语音已选好，可以开始有声演练。",
+    "speechPlaying": "正在有声演练",
+    "speechFinished": "本遍有声演练已完成。",
+    "speechStopped": "有声演练已停止，再次开始将从头朗读。",
+    "speechUnavailable": "当前没有匹配的本机语音。可在设备中安装语音后刷新列表。",
+    "speechLoading": "正在查找设备语音……",
+    "speechUnsupported": "当前浏览器无法使用有声演练，仍可使用滚动提词。",
+    "speechError": "设备未能播放这个语音，请更换语音或刷新列表。",
+    "speechEmpty": "请先输入讲稿，再开始有声演练。",
+    "speechMixed": "每遍只使用一种语音，混合语言的讲稿建议分开排练。",
+    "featuresTitle": "为下一遍开讲，准备好提词画面",
+    "stepsTitle": "如何使用在线提词器",
+    "referenceCredits": "注音词典来源",
+    "definitionTitle": "什么是在线提词器？",
+    "definitionBody": "在线提词器把准备好的讲稿显示在屏幕上，按设定速度滚动，帮助你在口播、演讲或汇报时保持思路。把阅读窗口放在摄像头附近，用短句组织讲稿，需要补充解释时随时暂停。",
+    "focusHelp": "阅读中心的文字柔和高亮，上下文字渐渐减弱，左侧箭头标出当前阅读位置。",
+    "palettes": [
+      [
+        "dark",
+        "夜读"
+      ],
+      [
+        "paper",
+        "纸张"
+      ],
+      [
+        "forest",
+        "森林"
+      ],
+      [
+        "contrast",
+        "黑金"
+      ]
+    ],
+    "speechLanguages": [
+      [
+        "zh",
+        "中文"
+      ],
+      [
+        "en",
+        "英文"
+      ]
+    ],
+    "features": [
+      [
+        "舒适的阅读画面",
+        "字号、行宽、对齐、倒计时和镜像都能调整；网页全屏保留浏览器标签页，系统全屏取决于浏览器支持。"
+      ],
+      [
+        "配色与渐变高亮",
+        "四组推荐配色，可分别调整底色、文字色和高亮色，阅读中心有柔和的上下过渡。"
+      ],
+      [
+        "拼音与英文音标",
+        "选中需要提示的字词，再添加拼音或美式英文音标，可核对、修改或删除。只标注选中的这一处，原稿不被改写。"
+      ],
+      [
+        "有声模拟演讲",
+        "选择本机语音与朗读速度，听一遍表达节奏；朗读定位取决于设备语音提供的事件。"
+      ]
+    ],
+    "steps": [
+      [
+        "粘贴讲稿或试用示例",
+        "把讲稿粘贴到编辑区，或使用中文示例。原稿请另存，本页最多容纳 30,000 个字符。"
+      ],
+      [
+        "调整阅读画面",
+        "选择字号、行宽、速度和配色；反射式提词设备可开启镜像。打开网页全屏，确认实际观看距离下是否清楚。"
+      ],
+      [
+        "按需加注音或试听",
+        "在讲稿编辑区选中字词，点「标注选中文字」，核对并保存读音；在有声演练面板选择讲稿语言、本机语音和语速，从头听一遍。"
+      ],
+      [
+        "开始提词，随时暂停",
+        "点开始进行定速滚动。聚焦阅读区后用空格暂停或继续，用方向键找位置；触摸或手动滚动也会暂停。"
+      ]
+    ],
+    "schemaFeatures": [
+      "舒适的阅读画面",
+      "配色与渐变高亮",
+      "拼音与英文音标",
+      "有声模拟演讲",
+      "镜像提词",
+      "网页全屏",
+      "定速滚动",
+      "无需注册"
+    ],
+    "socialImage": "/assets/online-teleprompter-zh-v1.jpg",
+    "socialAlt": "Oralo 在线提词器：真实阅读界面，按需标注的中文拼音，配色与有声演练工具。",
+    "annotateSelection": "标注选中文字",
+    "annotationTitle": "为选中字词添加读音",
+    "annotationReading": "拼音或音标（可修改）",
+    "annotationSave": "保存标注",
+    "annotationCancel": "取消",
+    "annotationRemove": "删除标注",
+    "annotationEdit": "修改标注",
+    "annotationReference": "获取读音参考",
+    "annotationEmpty": "还没有标注。在讲稿编辑区选中需要提示的字词，再点「标注选中文字」。",
+    "annotationSelectHelp": "请先在讲稿编辑区选中需要标注的字词，最多 40 个字符。",
+    "annotationMissing": "未找到词典读音，请手动填写。",
+    "annotationReview": "请核对读音，也可以直接修改。保存后只标注选中的这一处。",
+    "annotationSaved": "标注已保存，原稿没有改写。",
+    "annotationLimit": "最多保留 100 条标注，请先删除不需要的标注。"
   }
 }

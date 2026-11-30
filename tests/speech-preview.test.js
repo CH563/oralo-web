@@ -163,3 +163,21 @@ test('an engine ending before start is an error, never a successful preview',()=
  assert.equal(ctx.c.playState,'error');assert.equal(ctx.c.message,'genericError');assert.equal(ctx.c.run,null);
  assert.ok(!ctx.announcements.includes('finished'));
 });
+
+test('teleprompter rehearsal preserves offsets for long Unicode scripts without changing preview limits',()=>{
+  const positions=[];const ctx=setup([voice()],{segmentation:{limit:30000,allowMarkup:true,segmentLimit:200},onPosition:p=>positions.push(p)});choose(ctx);
+  const text='Hello 👩🏽‍🚀. <3 你好！\n'.repeat(400);
+  assert.equal(segmentScript(text).error,'tooLong');assert.ok(play(ctx,text).ok);
+  const old=[];let offset=0;
+  while(ctx.c.run){
+    const u=ctx.synth.spoken.at(-1);assert.equal(text.slice(offset,offset+u.text.length),u.text);
+    u.onstart();assert.equal(positions.at(-1).offset,offset);
+    u.onboundary({charIndex:6,charLength:7});assert.equal(positions.at(-1).offset,offset+6);
+    const count=positions.length;u.onboundary({charIndex:-1});u.onboundary({charIndex:u.text.length});assert.equal(positions.length,count);
+    old.push(u.onboundary);offset+=u.text.length;u.onend();
+  }
+  assert.equal(offset,text.length);assert.equal(ctx.c.playState,'finished');
+  const count=positions.length;for(const boundary of old)boundary({charIndex:0});assert.equal(positions.length,count);
+  assert.ok(play(ctx,'Hello again.').ok);const u=ctx.synth.spoken.at(-1);u.onstart();const stale=u.onboundary;ctx.c.stop();const stopped=positions.length;stale({charIndex:2});assert.equal(positions.length,stopped);assert.equal(u.onboundary,null);
+  ctx.c.dispose();
+});

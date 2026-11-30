@@ -1,5 +1,6 @@
 <a class="skip" href="#main">{{skip}}</a>
 {{{siteHeader}}}
+{{{iconsHtml}}}
 <main id="main" class="wrap speech-page prompter-page">
   <nav class="tool-breadcrumb" aria-label="{{breadcrumbLabel}}"><a href="{{homePath}}">{{breadcrumbHome}}</a><span aria-hidden="true">›</span><span aria-current="page">{{pageName}}</span></nav>
   <div class="tool-heading"><span class="kicker">{{kicker}}</span><h1>{{heading}}</h1><p class="tool-intro">{{intro}}</p><p class="tool-privacy">↳ {{privacy}}</p></div>
@@ -7,21 +8,56 @@
   <div class="prompter-layout">
     <div class="prompter-editor"><fieldset id="prompter-editor-controls" disabled><legend class="sr-only">{{scriptLabel}}</legend>
       <div class="tool-field"><label for="prompter-script">{{scriptLabel}}</label><textarea id="prompter-script" rows="10" maxlength="30000" autocomplete="off" spellcheck="false" placeholder="{{placeholder}}" aria-describedby="prompter-lifecycle prompter-count"></textarea><p class="tool-help" id="prompter-lifecycle">{{lifecycle}}</p><p class="tool-help" id="prompter-count">0 / 30,000</p></div>
-      <button type="button" class="button prompter-open" id="prompter-open" disabled>{{openReader}} ↗</button><div class="prompter-editor-actions"><button type="button" class="tool-clear" id="prompter-sample">{{sampleButton}}</button><button type="button" class="tool-clear" id="prompter-clear">{{clear}}</button></div>
+      <button type="button" class="button prompter-open" id="prompter-open" disabled>{{openReader}} ↗</button><button type="button" class="prompter-annotate-selection" id="prompter-annotate">{{annotateSelection}}</button><p class="tool-help" id="prompter-selection-help" role="status"></p><div class="prompter-editor-actions"><button type="button" class="tool-clear" id="prompter-sample">{{sampleButton}}</button><button type="button" class="tool-clear" id="prompter-clear">{{clear}}</button></div>
     </fieldset></div>
     <div><div id="prompter-mount"><section class="prompter-player is-empty" id="prompter-player" aria-label="{{readerLabel}}" data-state="idle" data-theme="dark">
       <div class="prompter-player-top"><span>{{readerLabel}}</span><span>{{elapsedLabel}} <time id="prompter-time">00:00</time></span></div>
       <div class="prompter-stage"><div id="prompter-viewport" class="prompter-viewport" tabindex="0" role="region" aria-label="{{viewportLabel}}"><div id="prompter-paper" class="prompter-paper"><p id="prompter-text" class="prompter-text">{{emptyPreview}}</p></div></div><span class="prompter-cue" aria-hidden="true">▸</span><div id="prompter-countdown" class="prompter-countdown" aria-hidden="true" hidden></div></div>
       <progress id="prompter-progress" class="prompter-progress" value="0" max="100" aria-label="{{progressLabel}}"></progress>
       <fieldset id="prompter-player-controls" disabled><legend class="sr-only">{{settings}}</legend>
-        <div class="prompter-toolbar"><button type="button" id="prompter-play" aria-pressed="false" disabled>{{start}}</button><button type="button" id="prompter-reset" disabled>{{reset}}</button><button type="button" id="prompter-expand">{{pageScreen}}</button><button type="button" id="prompter-fullscreen">{{fullscreen}}</button></div>
-        <details class="prompter-settings" open><summary>{{settings}}</summary><div class="prompter-settings-grid">
+        <div class="prompter-toolbar">
+          <button type="button" id="prompter-play" aria-pressed="false" disabled>{{start}}</button>
+          <button type="button" id="prompter-reset" disabled>{{reset}}</button>
+          <div class="prompter-toolbar-spacer"></div>
+          <button type="button" id="prompter-audio-toggle" aria-controls="prompter-audio-panel" aria-expanded="false">{{rehearsal}}</button>
+          <button type="button" id="prompter-annotation-toggle" aria-controls="prompter-annotation-panel" aria-expanded="false">{{pronunciation}}</button>
+          <button type="button" id="prompter-color-toggle" aria-controls="prompter-color-panel" aria-expanded="false">{{colors}}</button>
+          <button type="button" id="prompter-expand">{{pageScreen}}</button><button type="button" id="prompter-fullscreen">{{fullscreen}}</button>
+        </div>
+        <details class="prompter-settings"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#prompter-icon-settings"></use></svg>{{settings}}</summary><div class="prompter-settings-grid">
           {{{settingsHtml}}}
+          <details id="prompter-color-panel" class="prompter-panel"><summary>{{colors}}</summary>
+            <p>{{colorHelp}}</p><fieldset class="prompter-palette-list"><legend class="sr-only">{{colors}}</legend>{{{paletteHtml}}}</fieldset>
+            <div class="prompter-color-fields">{{{colorHtml}}}</div><p id="prompter-color-status" role="status"></p><p>{{focusHelp}}</p>
+          </details>
+          <details id="prompter-annotation-panel" class="prompter-panel"><summary>{{pronunciation}}</summary>
+            <div id="prompter-marks" class="prompter-marks"></div><p id="prompter-marks-empty">{{annotationEmpty}}</p>
+            <p>{{pronunciationHelp}} <a href="/vendor/ipa-dict/CREDITS.txt" target="_blank" rel="noopener">{{referenceCredits}} ↗</a></p><p id="prompter-annotation-status" role="status" aria-live="polite"></p>
+          </details>
+          <details id="prompter-audio-panel" class="prompter-panel"><summary>{{rehearsal}}</summary>
+            <p>{{voiceHelp}}</p>
+            <fieldset><legend>{{speechLanguage}}</legend><div class="prompter-segments">{{{speechLanguageHtml}}}</div></fieldset>
+            <div class="prompter-voice-heading"><span id="prompter-voice-label">{{speechVoice}}</span><button type="button" id="prompter-voice-reload">{{reloadVoices}}</button></div>
+            <div id="prompter-voices" class="prompter-voice-list" role="group" aria-labelledby="prompter-voice-label"></div>
+            <fieldset><legend>{{speechRate}}</legend><div class="prompter-segments">{{{speechRateHtml}}}</div></fieldset>
+            <div class="prompter-speech-actions"><button type="button" id="prompter-speak" disabled>{{listen}}</button><p id="prompter-speech-status" role="status" aria-live="polite"></p></div>
+            <p id="prompter-mixed" hidden>{{speechMixed}}</p><p class="prompter-voice-privacy">{{voicePrivacy}}</p>
+          </details>
         </div></details>
+        <div id="prompter-audio-dock" hidden><span>{{speechPlaying}}</span><button type="button" id="prompter-speech-stop">{{stopListening}}</button></div>
       </fieldset>
+      <dialog id="prompter-annotation-dialog" aria-labelledby="prompter-annotation-title"><form id="prompter-annotation-form">
+        <h2 id="prompter-annotation-title">{{annotationTitle}}</h2><p id="prompter-annotation-term"></p>
+        <label for="prompter-reading">{{annotationReading}}</label><input id="prompter-reading" type="text" maxlength="120" autocomplete="off" spellcheck="false" required>
+        <p id="prompter-reference-status" role="status" aria-live="polite"></p><p>{{annotationReview}}</p>
+        <button type="button" id="prompter-reference">{{annotationReference}}</button><div class="tool-dialog-actions"><button type="button" id="prompter-annotation-cancel">{{annotationCancel}}</button><button type="submit" id="prompter-annotation-save">{{annotationSave}}</button></div>
+      </form></dialog>
     </section></div><p id="prompter-status" class="prompter-status" role="status" aria-live="polite">{{idle}}</p><p class="prompter-shortcuts">{{shortcuts}}</p></div>
   </div>
   <section class="prompter-next"><h2>{{nextTitle}}</h2><p>{{nextBody}}</p><a class="app-store-badge" href="{{appStoreUrl}}"><img src="/assets/app-store-badge.svg" alt="{{downloadLabel}}" width="120" height="40" loading="lazy"></a><div><a class="section-link" href="{{voicePath}}">{{nextGuide}} ↗</a><a class="section-link" href="{{floatingPath}}">{{nextFloating}} ↗</a></div><p class="tool-help">{{nextNote}}</p>{{{desktopDownload}}}</section>
+  <section class="prompter-explainer"><h2>{{definitionTitle}}</h2><p>{{definitionBody}}</p></section>
+  <section class="prompter-features"><h2>{{featuresTitle}}</h2><div>{{{featuresHtml}}}</div></section>
+  <section class="prompter-steps"><h2>{{stepsTitle}}</h2><ol>{{{stepsHtml}}}</ol></section>
   <section class="tool-method"><div><h2>{{methodTitle}}</h2><p>{{methodBody}}</p></div><div><h2>{{limitTitle}}</h2><p>{{limitBody}}</p></div></section>
   <section class="prompter-guides"><h2>{{guidesTitle}}</h2><div class="prompter-guide-grid"><a href="/{{language}}/blog/teleprompter-for-youtube/">{{youtube}} ↗<span>{{youtubeNote}}</span></a><a href="/{{language}}/blog/teleprompter-for-presentations/">{{presentations}} ↗<span>{{presentationsNote}}</span></a><a href="/{{language}}/blog/teleprompter-for-podcasts/">{{podcasts}} ↗<span>{{podcastsNote}}</span></a><a href="/{{language}}/blog/teleprompter-for-zoom/">{{zoom}} ↗<span>{{zoomNote}}</span></a></div></section>
   <section class="tool-faq"><h2>{{faqTitle}}</h2><div class="faq-list">{{{faqHtml}}}</div></section>

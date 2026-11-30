@@ -1,0 +1,2 @@
+pinyin-pro 3.29.5 · https://github.com/zh-lx/pinyin-pro · MIT
+dist/esm from the pinned npm package; line endings and trailing whitespace normalized, logic unchanged.

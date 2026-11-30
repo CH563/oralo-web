@@ -73,3 +73,76 @@ test('both tools and all eight guides have reachable local links, language-match
   }
  }
 });
+
+test('pronunciation preserves script offsets, markup, unknown words and polyphonic phrases',async()=>{
+  const {annotateScript,scriptTokens,tokenAtOffset}=await import('../public/tools/teleprompter-pronunciation.js');
+  const source='你好，重庆银行。 Hello world. Zzqvzx!\n<img onerror="bad"> 👩🏽‍🚀';
+  const tokens=await annotateScript(source,'both');
+  assert.equal(tokens.map(token=>token.text).join(''),source);
+  assert.equal(tokens.find(token=>token.text==='重').reading,'chóng');
+  assert.equal(tokens.find(token=>token.text==='行').reading,'háng');
+  assert.match(tokens.find(token=>token.text==='Hello').reading,/^\/.*\/$/);
+  assert.equal(tokens.find(token=>token.text==='Zzqvzx').reading,'');
+  assert.ok((await annotateScript(source,'off')).every(token=>token.reading===''));
+  assert.ok((await annotateScript('Hello','pinyin')).every(token=>token.reading===''));
+  for(const token of tokens)assert.equal(source.slice(token.start,token.end),token.text);
+  for(let i=0;i<source.length;i++){const token=tokens[tokenAtOffset(tokens,i)];assert.ok(token.start<=i&&token.end>i);}
+  assert.equal(tokenAtOffset(tokens,source.length),-1);
+  const long='讲稿 Hello 👨‍👩‍👧‍👦\n'.repeat(1000);assert.equal(scriptTokens(long).map(t=>t.text).join(''),long);
+});
+test('recommended palettes keep readable body and highlight contrast ',async()=>{
+  const {PALETTES,contrastRatio}=await import('../public/tools/teleprompter-colors.js');
+  for(const p of Object.values(PALETTES)){
+    assert.ok(contrastRatio(p.background,p.text)>=4.5);
+    assert.ok(contrastRatio(p.background,p.highlight)>=4.5);
+  }
+});
+test('teleprompter search data describes the web tool and matches visible bilingual content',()=>{
+  const content=JSON.parse(read('src/content/teleprompter.json'));
+  for(const lang of ['en','zh']){
+    const html=read(`public/${lang}/tools/teleprompter/index.html`),c=content[lang];
+    const data=JSON.parse(html.match(/id="site-structured-data" type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    const graph=data['@graph'];const app=graph.find(n=>n['@type']==='WebApplication');
+    assert.equal(app.url,`https://oralo.fun/${lang}/tools/teleprompter/`);
+    assert.equal(app.offers.price,'0');assert.equal(app.isAccessibleForFree,true);assert.equal(app.installUrl,undefined);
+    assert.equal(app.image,`https://oralo.fun${c.socialImage}`);
+    assert.ok(html.includes(`property="og:image" content="${app.image}"`));
+    assert.ok(html.includes(`name="twitter:image" content="${app.image}"`));
+    assert.ok(html.includes('name="twitter:card" content="summary_large_image"'));
+    assert.ok(html.includes('property="og:image:width" content="1200"'));
+    assert.ok(html.includes('property="og:image:height" content="630"'));
+    assert.ok(existsSync(new URL('../public'+c.socialImage,import.meta.url)));
+    assert.equal(app.aggregateRating,undefined);assert.deepEqual(app.featureList,c.schemaFeatures);
+    assert.deepEqual(graph.find(n=>n['@type']==='FAQPage').mainEntity.map(q=>[q.name,q.acceptedAnswer.text]),c.faqs);
+    const steps=graph.find(n=>n['@type']==='HowTo').step;
+    assert.deepEqual(steps.map(s=>[s.name,s.text]),c.steps);
+    for(const step of steps)assert.ok(html.includes(`id="step-${step.position}"`));
+    assert.equal((html.match(/<h1>/g)||[]).length,1);assert.doesNotMatch(html,/<select|noindex/);
+    assert.ok(html.includes(`hreflang="${lang==='en'?'zh-Hans':'en'}"`));
+    assert.ok(html.includes(`<title>${c.pageTitle.replaceAll("&","&amp;")}</title>`));
+  }
+});
+test('the bilingual homepage links directly to its online tool beside the native download badges',()=>{
+ for(const lang of ['zh','en']){
+  const home=read(`public/${lang}/index.html`);
+  const hero=home.slice(home.indexOf('<section class="hero '),home.indexOf('<section id="macos"'));
+  const actions=hero.match(/<div class="download-actions hero-download-actions">([\s\S]*?)<\/div>/)[1];
+  assert.match(actions,new RegExp(`class="hero-online-link" href="/${lang}/tools/teleprompter/"`));
+  assert.match(actions,/app-store-badge/);assert.match(actions,/mac-store-badge/);
+ }
+});
+
+test('hints are opt-in per occurrence; edits shift intact hints and remove changed words',async()=>{
+ const {tokensWithAnnotations,reconcileAnnotations,upsertAnnotation}=await import('../public/tools/teleprompter-marks.js');
+ const source='Hello world. Hello again. 中文讲稿';
+ let marks=[{id:1,start:0,end:5,text:'Hello',reading:'/həˈloʊ/'}];
+ let tokens=tokensWithAnnotations(source,marks);assert.equal(tokens.filter(t=>t.reading).length,1);
+ assert.equal(tokens.find(t=>t.start===13).reading,'');assert.equal(tokens.map(t=>t.text).join(''),source);
+ const shifted=reconcileAnnotations(source,'Hi! '+source,marks);assert.equal(shifted[0].start,4);assert.equal(shifted[0].end,9);
+ assert.equal(reconcileAnnotations(source,source.replace('Hello','Hallo'),marks).length,0);
+ assert.equal(reconcileAnnotations(source,source+'!',marks).length,1);
+ const replacement={id:2,start:0,end:11,text:'Hello world',reading:'custom hint'};
+ marks=upsertAnnotation(marks,replacement);assert.deepEqual(marks,[replacement]);
+ assert.equal(tokensWithAnnotations(source,[]).filter(t=>t.reading).length,0);
+ const malformed=[{id:3,start:0,end:5,text:'Other',reading:'incorrect'}];assert.equal(tokensWithAnnotations(source,malformed).filter(t=>t.reading).length,0);
+});

@@ -42,3 +42,81 @@ html:has(#prompter-screen[open]),html:has(.prompter-player:fullscreen){overflow:
 #prompter-screen{overflow:hidden}
 .prompter-player{color-scheme:dark}
 .prompter-player[data-theme=paper] .prompter-viewport{color-scheme:light}
+
+/* Compact controls keep their full accessible names and native hover tooltips. */
+.prompter-symbols{position:absolute;width:0;height:0;overflow:hidden}
+.prompter-player button{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.prompter-player svg{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.prompter-player .prompter-icon-button{width:44px;min-width:44px;padding:10px}
+.prompter-toolbar{align-items:center;gap:6px;padding:12px}
+.prompter-toolbar-spacer{flex:1;min-width:0}
+.prompter-player button[aria-expanded=true]{background:#4c455f;border-color:#b8a5f4}
+.prompter-settings>summary{display:flex;align-items:center;gap:8px;color:#d7d4e2;list-style:none}
+.prompter-settings>summary::-webkit-details-marker{display:none}
+.prompter-settings>summary::after{content:'+';margin-left:auto;font-size:20px}
+.prompter-settings[open]>summary::after{content:'−'}
+.prompter-panel{grid-column:1/-1;border-top:1px solid #43414d;padding-top:6px}
+.prompter-panel>summary{font-weight:550;color:#ece8f7}
+.prompter-panel p{font-size:12px;line-height:1.7;color:#bdb8cb;margin:10px 0}
+.prompter-panel p:empty{display:none}.prompter-panel a{color:#d4c4ff;text-underline-offset:3px}
+.prompter-panel fieldset>legend{font-size:12px;color:#cbc6d6;padding:8px 0}
+.prompter-palette-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.prompter-palette{position:relative;min-width:0;cursor:pointer}
+.prompter-palette input{position:absolute;inset:0;width:100%;height:100%;opacity:0;z-index:1;cursor:pointer}
+.prompter-palette>span{display:flex;flex-direction:column;align-items:center;gap:8px;border:1px solid #595662;border-radius:12px;padding:10px 4px;font-size:12px}
+.prompter-palette b{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;font-size:20px;font-weight:500;line-height:1.6}
+.prompter-palette i{font-style:normal}.palette-dark>span{background:#17171c;color:#dddce4}.palette-dark i{color:#c9bcff}.palette-paper>span{background:#faf7ee;color:#39372f}.palette-paper i{color:#6441ad}.palette-forest>span{background:#102a26;color:#d1e4d9}.palette-forest i{color:#f4db8e}.palette-contrast>span{background:#111;color:#ffe581}.palette-contrast i{color:#fff}
+.prompter-palette input:checked+span{outline:2px solid #b9a3f0;outline-offset:2px}.prompter-palette input:focus-visible+span{outline:3px solid white;outline-offset:2px}
+.prompter-color-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.prompter-color-field{display:grid;grid-template-columns:1fr;gap:6px;font-size:12px;color:#cac5d6}
+.prompter-color-field input{display:block;appearance:none;width:100%;height:44px;padding:3px;border:1px solid #66616f;border-radius:9px;background:#34313e;cursor:pointer}
+.prompter-color-field input::-webkit-color-swatch-wrapper{padding:0}.prompter-color-field input::-webkit-color-swatch{border:0;border-radius:5px}.prompter-color-field input::-moz-color-swatch{border:0;border-radius:5px}
+.prompter-color-field output{font:11px ui-monospace,monospace;color:#bdb8cb}
+.prompter-voice-heading{display:flex;align-items:center;justify-content:space-between;font-size:12px;margin:12px 0 6px;color:#cbc6d6}
+.prompter-voice-list{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-height:180px;overflow:auto;scrollbar-width:thin;scrollbar-color:#696775 transparent}
+.prompter-voice-choice{position:relative;min-width:0;display:flex;align-items:center;gap:9px;padding:10px;background:#34313e;border:1px solid #534b60;border-radius:9px;cursor:pointer;font-size:12px;line-height:1.5}
+.prompter-voice-choice input{accent-color:#cdb7ff;flex-shrink:0}.prompter-voice-choice:has(input:checked){border-color:#ceb4ff;background:#49405a}.prompter-voice-choice span{overflow-wrap:anywhere}
+.prompter-speech-actions{display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.prompter-player #prompter-speak{background:#d9cef0;color:#292237;border-color:#d9cef0}
+#prompter-audio-dock{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;background:#393047;border-top:1px solid #625074;font-size:12px}
+.prompter-player:fullscreen .prompter-settings[open],#prompter-screen .prompter-settings[open]{max-height:44dvh}
+.prompter-cue{top:50%;transform:translateY(-50%);color:var(--prompt-highlight)}
+.prompter-stage::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(to bottom,transparent calc(50% - 80px),color-mix(in srgb,var(--prompt-highlight) 9%,transparent) 50%,transparent calc(50% + 80px));transition:opacity .3s}
+.prompter-player.is-focused .prompter-stage::before{opacity:1}
+.prompter-player.is-focused .prompter-text{color:transparent;background:linear-gradient(to bottom,var(--prompt-ink) calc(var(--focus-y,0px) - 90px),var(--prompt-highlight) calc(var(--focus-y,0px) - 24px),var(--prompt-highlight) calc(var(--focus-y,0px) + 24px),var(--prompt-ink) calc(var(--focus-y,0px) + 90px));background-clip:text;-webkit-background-clip:text}
+.prompter-player.is-focused .prompter-viewport{mask-image:linear-gradient(to bottom,#0007 0%,#000c 25%,#000 40%,#000 60%,#000c 75%,#0007 100%)}
+.prompter-text ruby{ruby-align:center;ruby-position:over;white-space:normal}.prompter-text rt{font-size:.36em;line-height:1.5;font-weight:400;letter-spacing:.025em;user-select:none}
+.prompter-text:has(ruby){line-height:2.1}
+.prompter-explainer,.prompter-features,.prompter-steps{margin:44px 0}
+.prompter-page :is(.prompter-explainer,.prompter-features,.prompter-steps) h2,html[lang=en] .prompter-page :is(.prompter-explainer,.prompter-features,.prompter-steps) h2{font-size:28px;line-height:1.35;margin-bottom:20px}
+.prompter-page :is(.prompter-features,.prompter-steps) h3{font-size:17px;line-height:1.5;margin:0 0 10px}
+.prompter-page :is(.prompter-explainer,.prompter-features,.prompter-steps) p{font-size:14px;line-height:1.9;color:var(--muted)}
+.prompter-features>div{display:grid;grid-template-columns:1fr 1fr;gap:16px}.prompter-features article{padding:24px;border:1px solid var(--line);border-radius:14px;background:#fffefb}
+.prompter-steps ol{display:grid;grid-template-columns:1fr 1fr;gap:26px 40px;padding-left:24px}.prompter-steps li{padding-left:6px}.prompter-steps li::marker{font-size:20px;font-weight:650;color:#7d68b0}
+@media(max-width:540px){.prompter-toolbar{gap:4px;padding:8px}.prompter-player .prompter-icon-button{width:40px;min-width:40px;padding:8px}.prompter-toolbar-spacer{display:none}.prompter-player #prompter-play{flex:1;min-width:78px}.prompter-voice-list{grid-template-columns:1fr}.prompter-palette-list{gap:6px}.prompter-color-fields{gap:8px}.prompter-features>div,.prompter-steps ol{grid-template-columns:1fr}.prompter-panel .prompter-choice>span{font-size:12px}.prompter-player-top{padding:12px;font-size:10px}}
+@media(prefers-reduced-motion:reduce){.prompter-stage::before{transition:none}}
+/* Keep global marketing-page ruby/details styles out of the reading controls. */
+.prompter-text ruby{white-space:nowrap;overflow-wrap:normal;word-break:normal}
+.prompter-text ruby rt{color:inherit;font-family:system-ui,sans-serif}
+.prompter-player details{border-bottom:0}.prompter-panel p{padding:0}
+.prompter-settings summary::after{position:static;transform:none;top:auto;line-height:1;margin-left:auto;color:#c9bed9;font-size:20px}
+.prompter-settings summary{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.prompter-settings>summary{justify-content:flex-start}
+.prompter-player .prompter-panel>summary::after{content:'+'}.prompter-player .prompter-panel[open]>summary::after{content:'−'}
+.prompter-panel[open]{order:-1;border-top:0;border-bottom:1px solid #43414d;padding-bottom:14px}
+@media(max-width:540px){.prompter-toolbar{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}.prompter-toolbar #prompter-play{grid-column:span 2;min-width:0;gap:4px;padding:8px 5px}.prompter-toolbar .prompter-icon-button{width:100%;min-width:0;padding:8px 3px}.prompter-toolbar svg{width:18px;height:18px}.prompter-toolbar-spacer{display:none}}
+@media(max-width:360px){.prompter-toolbar #prompter-play span{position:absolute;width:1px;height:1px;clip:rect(0,0,0,0);overflow:hidden}}
+.prompter-annotate-selection{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:44px;margin-top:14px;border:1px solid #cec6df;background:#f0ebf8;color:#514365;border-radius:10px;font-size:13px;font-weight:550;cursor:pointer}.prompter-annotate-selection svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.prompter-editor-actions{margin-top:14px}.prompter-marks{display:grid;gap:8px;margin-top:12px;max-height:240px;overflow:auto;scrollbar-width:thin}
+.prompter-mark{display:flex;gap:8px;align-items:center}.prompter-player .prompter-mark-edit{flex:1;min-width:0;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;overflow-wrap:anywhere}.prompter-mark-edit strong{font-size:14px;font-weight:500}.prompter-mark-edit small{font-size:12px;color:#d2c2ef}
+#prompter-annotation-dialog{width:min(460px,calc(100vw - 32px));max-height:85dvh;overflow:auto;border:1px solid #65576e;border-radius:18px;padding:26px;background:#28232f;color:#f5f1fa}
+#prompter-annotation-dialog::backdrop{background:#17121fb3}
+#prompter-annotation-dialog h2,html[lang=en] #prompter-annotation-dialog h2{font-size:23px;line-height:1.3;letter-spacing:-.02em}
+#prompter-annotation-dialog p{font-size:12px;color:#c7bfd0;line-height:1.7;margin:12px 0}
+#prompter-annotation-dialog #prompter-annotation-term{font-size:20px;color:#e4d6ff;overflow-wrap:anywhere}
+#prompter-annotation-dialog label{display:block;font-size:13px;margin:18px 0 8px}
+#prompter-reading{display:block;width:100%;min-width:0;background:#3c3445;color:#fff;border:1px solid #776785;border-radius:9px;padding:12px;font:16px system-ui,sans-serif}
+#prompter-annotation-save{background:#dfcdef;color:#2e2239}
+.prompter-text ruby{display:inline-flex;flex-direction:column-reverse;vertical-align:baseline;align-items:center;max-width:100%;white-space:normal}
+.prompter-text ruby>span{display:block;max-width:100%;overflow-wrap:anywhere;line-height:1.6}
+.prompter-text ruby rt{display:block;max-width:100%;overflow-wrap:anywhere;white-space:normal;text-align:center;line-height:1.4}

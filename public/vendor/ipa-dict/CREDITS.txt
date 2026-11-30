@@ -1,0 +1,5 @@
+English IPA: https://github.com/open-dict-data/ipa-dict
+Revision: 972cd67dd5f96bc5660e28070cde26e3928abcd7
+Source: data/en_US.txt (same dictionary bundled in Oralo).
+Converted to alphabetic ES modules. First listed US pronunciation retained per word; alternatives and contextual distinctions are not represented.
+Upstream: cmudict-ipa (lingz, MIT), CMU Pronouncing Dictionary (BSD), syllabify (Kyle Gorman). See accompanying licenses.

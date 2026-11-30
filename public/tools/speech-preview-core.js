@@ -2,11 +2,11 @@ export const PREVIEW_LIMIT = 5000;
 export const SEGMENT_LIMIT = 300;
 export const PREVIEW_RATES = [0.75, 1, 1.25, 1.5];
 
-export function segmentScript(original, Segmenter = globalThis.Intl?.Segmenter) {
+export function segmentScript(original, Segmenter = globalThis.Intl?.Segmenter, {limit=PREVIEW_LIMIT, allowMarkup=false, segmentLimit=SEGMENT_LIMIT}={}) {
   let length = 0;
-  for (const point of original) if (++length > PREVIEW_LIMIT) return {error:'tooLong'};
+  for (const point of original) if (++length > limit) return {error:'tooLong'};
   if (!original.trim()) return {error:'empty'};
-  if (/[<>]/.test(original)) return {error:'markup'};
+  if (!allowMarkup && /[<>]/.test(original)) return {error:'markup'};
   if (typeof Segmenter !== 'function') return {error:'unsupported'};
   const text = original.replace(/\r\n?/g, '\n');
   const normalizedPoints = Array.from(text);
@@ -14,20 +14,20 @@ export function segmentScript(original, Segmenter = globalThis.Intl?.Segmenter) 
   let offset = 0;
   for (const {segment} of new Segmenter(undefined, {granularity:'grapheme'}).segment(text)) {
     const size = Array.from(segment).length;
-    if (size > SEGMENT_LIMIT) return {error:'cluster'};
+    if (size > segmentLimit) return {error:'cluster'};
     clusters.push({text:segment, size, start:offset}); offset += size;
   }
   const segments = [];
   for (let start = 0; start < clusters.length;) {
     let end = start, size = 0;
-    while (end < clusters.length && size + clusters[end].size <= SEGMENT_LIMIT) size += clusters[end++].size;
+    while (end < clusters.length && size + clusters[end].size <= segmentLimit) size += clusters[end++].size;
     let cut = end;
     if (end < clusters.length) {
       const candidates = {paragraph:0, sentence:0, space:0};
       let length = 0;
       for (let i = start; i < end; i++) {
         const cluster = clusters[i]; length += cluster.size;
-        if (length < 150) continue;
+        if (length < segmentLimit / 2) continue;
         if (cluster.text.includes('\n')) candidates.paragraph = i + 1;
         else if (/[。！？!?；;]/u.test(cluster.text)) candidates.sentence = i + 1;
         else if (cluster.text === '.') {
@@ -63,8 +63,9 @@ const ERROR_CODES = {
 };
 
 export class SpeechPreviewController {
-  constructor({synth, Utterance, language='en', onChange=()=>{}, isVisible=()=>true, clock=globalThis, Segmenter=globalThis.Intl?.Segmenter}) {
+  constructor({synth, Utterance, language='en', onChange=()=>{}, isVisible=()=>true, clock=globalThis, Segmenter=globalThis.Intl?.Segmenter, segmentation={}, onPosition=()=>{}}) {
     this.synth=synth; this.Utterance=Utterance; this.language=language;
+    this.segmentation=segmentation; this.onPosition=onPosition;
     this.onChange=onChange; this.isVisible=isVisible; this.clock=clock; this.Segmenter=Segmenter;
     this.supported=!!synth && typeof Utterance==='function' && typeof Segmenter==='function' &&
       ['getVoices','speak','cancel','resume','addEventListener','removeEventListener'].every(key=>typeof synth[key]==='function');
@@ -171,7 +172,7 @@ export class SpeechPreviewController {
     }
   }
   releaseUtterance() {
-    if (this.utterance) this.utterance.onstart=this.utterance.onend=this.utterance.onerror=null;
+    if (this.utterance) this.utterance.onstart=this.utterance.onend=this.utterance.onerror=this.utterance.onboundary=null;
     this.utterance=null;
   }
   cancelSession() {
@@ -213,7 +214,7 @@ export class SpeechPreviewController {
     if (this.run) return {ignored:true};
     const errors={};
     let prepared;
-    try { prepared=segmentScript(text,this.Segmenter); } catch { prepared={error:'genericError'}; }
+    try { prepared=segmentScript(text,this.Segmenter,this.segmentation); } catch { prepared={error:'genericError'}; }
     if (prepared.error) errors.script=prepared.error;
     if (!this.supported) errors.voice='unsupported';
     else if (this.blocked) errors.voice='stopFailure';
@@ -226,7 +227,9 @@ export class SpeechPreviewController {
     if (!this.cancelSession()) { this.fail('stopFailure'); return {errors:{voice:'stopFailure'}}; }
     try { if (this.synth.paused) this.synth.resume(); }
     catch { this.fail('genericError'); return {errors:{voice:'genericError'}}; }
-    this.run={id:this.session, segments:prepared.segments.filter(segment=>segment.trim()), rate,
+    let offset=0; const offsets=[];
+    const segments=prepared.segments.filter(segment=>{const start=offset;offset+=segment.length;if(!segment.trim())return false;offsets.push(start);return true;});
+    this.run={id:this.session, segments, offsets, rate,
       voiceKey:this.selected.key, index:0, startedOnce:false, segmentStarted:false};
     this.playState='preparing'; this.message='preparing'; this.emit('preparing');
     this.submitSegment();
@@ -257,6 +260,11 @@ export class SpeechPreviewController {
       const first=!this.run.startedOnce; this.run.startedOnce=true;
       this.endTimer=this.clock.setTimeout(()=>{if(this.current(id,index,utterance))this.fail('endTimeout');},180000);
       this.emit(first?'started':undefined);
+      if (this.current(id,index,utterance)) this.onPosition({offset:this.run.offsets[index], length:utterance.text.length});
+    };
+    utterance.onboundary=event=>{
+      if (!this.current(id,index,utterance) || !this.run.segmentStarted || !Number.isInteger(event.charIndex) || event.charIndex<0 || event.charIndex>=utterance.text.length) return;
+      this.onPosition({offset:this.run.offsets[index]+event.charIndex, length:Math.max(1,Number(event.charLength)||1)});
     };
     utterance.onend=()=>{
       if (!this.current(id,index,utterance)) return;

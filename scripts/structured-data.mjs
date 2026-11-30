@@ -34,6 +34,27 @@ export function structuredData({canonical, title, description, language, kind, p
       author: {'@id': developerId}
     }, {'@type': 'Person', '@id': developerId, name: product.developer.name, url: product.developer.url});
   }
+  if (kind === 'tool' && copy.schemaFeatures) {
+    const toolId = `${canonical}#tool`, faqId = `${canonical}#faq`, howToId = `${canonical}#how-to`;
+    page.mainEntity = {'@id': toolId};
+    page.hasPart = [{'@id': faqId}, {'@id': howToId}];
+    graph.push({
+      '@type': 'WebApplication', '@id': toolId,
+      name: `Oralo · ${copy.pageName}`, url: canonical, description,
+      inLanguage: language, applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'Web browser', browserRequirements: 'JavaScript enabled',
+      isAccessibleForFree: true, offers: {'@type':'Offer', price:'0', priceCurrency:'USD'},
+      featureList: copy.schemaFeatures, image:`${origin}${copy.socialImage}`, mainEntityOfPage: {'@id': page['@id']},
+      provider: {'@type':'Organization', name:'Oralo', url:origin}
+    }, {
+      '@type':'FAQPage', '@id':faqId, inLanguage:language, isPartOf:{'@id':page['@id']},
+      mainEntity:copy.faqs.map(([question,answer])=>({'@type':'Question',name:question,acceptedAnswer:{'@type':'Answer',text:answer}}))
+    }, {
+      '@type':'HowTo', '@id':howToId, name:copy.stepsTitle, inLanguage:language,
+      isPartOf:{'@id':page['@id']},
+      step:copy.steps.map(([name,text],index)=>({'@type':'HowToStep',position:index+1,name,text,url:`${canonical}#step-${index+1}`}))
+    });
+  }
   if (article) {
     const posting = {
       '@type': 'BlogPosting', '@id': `${canonical}#article`,

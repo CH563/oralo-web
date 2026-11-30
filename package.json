@@ -18,5 +18,8 @@
   },
   "engines": {
     "node": "24.x"
+  },
+  "devDependencies": {
+    "pinyin-pro": "3.29.5"
   }
 }

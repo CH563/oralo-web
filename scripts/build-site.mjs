@@ -47,6 +47,7 @@ function document(context, body, home, tool = false, extras = {}) {
     ])
   });
   const ogTitle = escape(extras.ogTitle || context.pageTitle);
+  const socialImage = escape(`${origin}${context.socialImage || "/assets/oralo-social-v1.jpg?v=20261122-badges"}`);
   const c = Object.fromEntries(Object.entries(context).map(([k,v])=>[k,escape(v)]));
   const hreflang = context.monolingual === 'zh'
     ? `  <link rel="alternate" hreflang="zh-Hans" href="${origin}${c.zhPath}">\n  <link rel="alternate" hreflang="x-default" href="${origin}${c.zhPath}">`
@@ -66,10 +67,10 @@ ${hreflang}
   <meta property="og:type" content="website"><meta property="og:site_name" content="Oralo">
 ${ogLocales}
   <meta property="og:title" content="${ogTitle}"><meta property="og:description" content="${c.pageDescription}">
-  <meta property="og:image" content="${origin}/assets/oralo-social-v1.jpg?v=20261122-badges"><meta property="og:image:secure_url" content="${origin}/assets/oralo-social-v1.jpg?v=20261122-badges">
+  <meta property="og:image" content="${socialImage}"><meta property="og:image:secure_url" content="${socialImage}">
   <meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${c.socialAlt}">
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${ogTitle}"><meta name="twitter:description" content="${c.pageDescription}">
-  <meta name="twitter:image" content="${origin}/assets/oralo-social-v1.jpg?v=20261122-badges"><meta name="twitter:image:alt" content="${c.socialAlt}">
+  <meta name="twitter:image" content="${socialImage}"><meta name="twitter:image:alt" content="${c.socialAlt}">
   ${structuredDataScript(schema)}
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png"><link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/download.css"><script type="module" src="/download.js"></script>${tool === 'device' ? '<link rel="stylesheet" href="/tools/speech-length.css"><link rel="stylesheet" href="/tools/device-tool.css">' : tool === 'blog' ? '<link rel="stylesheet" href="/guides.css"><link rel="stylesheet" href="/blog.css">' : tool ? '<link rel="stylesheet" href="/tools/speech-length.css">' : home ? '<link rel="stylesheet" href="/macos.css">' : '<link rel="stylesheet" href="/guides.css">'}
@@ -187,6 +188,15 @@ for (const lang of ['zh', 'en']) {
   await writeFile(path.join(directory, 'index.html'), document(context, render(templates['speech-preview'], context), false, 'preview'));
   urls.push(c.canonical);
 }
+const prompterIcons = {
+ play:'M8 5v14l11-7z',pause:'M8 5v14M16 5v14',reset:'M4 10a8 8 0 1 1 1 8M4 4v6h6',
+ page:'M3 7h18v14H3zM3 3h18',close:'M6 6l12 12M18 6 6 18',fullscreen:'M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5',
+ audio:'M4 14v-3a8 8 0 0 1 16 0v3M4 12H2v7h4v-7zM20 12h2v7h-4v-7z',stop:'M6 6h12v12H6z',
+ annotation:'M3 20 8 7l5 13M5 15h6M16 8h5M18 8v12M5 3h6',colors:'M12 3a9 9 0 1 0 0 18h2a2 2 0 0 0 0-4h-1a2 2 0 0 1 0-4h4a4 4 0 0 0 4-4c0-4-5-6-9-6M7 9h.01M11 6h.01M16 7h.01M6 14h.01',
+ settings:'M4 7h4M12 7h8M4 17h8M16 17h4M8 4v6M16 14v6',refresh:'M20 7a8 8 0 1 0 1 9M20 3v5h-5'
+};
+const prompterSymbols = '<svg class="prompter-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>'+Object.entries(prompterIcons).map(([name,d])=>`<symbol id="prompter-icon-${name}" viewBox="0 0 24 24"><path d="${d}"/></symbol>`).join('')+'</defs></svg>';
+function prompterChoices(name,choices,selected) {return choices.map(([value,label])=>`<label class="prompter-choice"><input type="radio" name="prompter-${name}" value="${escape(value)}"${value===selected?' checked':''}><span>${escape(label)}</span></label>`).join('');}
 function prompterSettings(copy) {
   const icons = {
     speed: '<path d="M4 17a9 9 0 1 1 16 0M12 13l4-5"/><circle cx="12" cy="13" r="1"/>',
@@ -203,12 +213,18 @@ for (const lang of ['zh', 'en']) {
   const base = contextFor(lang, 'tools/teleprompter');
   const c = {...base, ...prompters[lang]};
   const chrome = blogChrome(base);
-  const context = {...c, settingsHtml: prompterSettings(c), siteHeader: chrome(templates.header), siteFooter: chrome(templates.footer),
+  const context = {...c, settingsHtml: prompterSettings(c), iconsHtml:prompterSymbols,
+    paletteHtml:c.palettes.map(([value,label])=>`<label class="prompter-palette palette-${value}"><input type="radio" name="prompter-palette" value="${value}"${value==='dark'?' checked':''}><span><b aria-hidden="true">Aa <i>▰</i></b>${escape(label)}</span></label>`).join(''),
+    colorHtml:[['background',c.backgroundColor],['text',c.textColor],['highlight',c.highlightColor]].map(([name,label])=>`<label class="prompter-color-field"><span>${escape(label)}</span><input type="color" id="prompter-color-${name}" aria-label="${escape(label)}"><output id="prompter-hex-${name}"></output></label>`).join(''),
+    speechLanguageHtml:prompterChoices('speech-language',c.speechLanguages,lang),
+    speechRateHtml:prompterChoices('speech-rate',[['0.75','0.75×'],['1','1×'],['1.25','1.25×'],['1.5','1.5×']],'1'),
+    featuresHtml:c.features.map(([title,body])=>`<article><h3>${escape(title)}</h3><p>${escape(body)}</p></article>`).join(''),
+    stepsHtml:c.steps.map(([title,body],index)=>`<li id="step-${index+1}"><h3>${escape(title)}</h3><p>${escape(body)}</p></li>`).join(''), siteHeader: chrome(templates.header), siteFooter: chrome(templates.footer),
     faqHtml: c.faqs.map(([q,a]) => `<details><summary>${escape(q)}</summary><p>${escape(a)}</p></details>`).join('\n'),
     runtimeCopy: JSON.stringify(prompters[lang]).replace(/</g, '\\u003c')};
   const directory = path.join(root, `public/${lang}/tools/teleprompter`);
   await mkdir(directory, {recursive:true});
-  await writeFile(path.join(directory, 'index.html'), document(context, render(templates.teleprompter, context), false, 'prompter'));
+  await writeFile(path.join(directory, 'index.html'), document(context, render(templates.teleprompter, context), false, 'prompter', {robots:'index, follow, max-image-preview:large'}));
   urls.push(c.canonical);
 }
 await writeFile(path.join(root,'public/translations.js'),`// Generated by scripts/build-site.mjs from src/content/.\nconst translations = ${JSON.stringify(locales)};\n`);
