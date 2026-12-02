@@ -3,7 +3,7 @@ contentId: end-a-short-presentation
 locale: en
 slug: end-a-short-presentation
 status: published
-reviewStatus: pending-editorial-review
+reviewStatus: approved
 title: "How to end a short presentation without just saying thank you"
 seoTitle: "How to end a short presentation: close with the decision · Oralo"
 description: "In a three-to-ten-minute talk, the last few sentences often collapse into thanks or “any questions?” Write the judgment, the request, and the next step, keep the close to about twenty or thirty seconds, and time it in your own voice. A fictional example contrasts an empty ending with three lines that actually close the talk."
@@ -11,8 +11,8 @@ excerpt: "A close is not a longer thank-you. Let people hear your judgment again
 canonical: https://oralo.fun/en/blog/end-a-short-presentation/
 translationUrl: https://oralo.fun/zh/blog/end-a-short-presentation/
 draftedAt: 2026-12-02
-datePublished: null
-dateModified: null
+datePublished: 2026-12-02T10:30:56+08:00
+dateModified: 2026-12-02T10:30:56+08:00
 author: null
 publisher: Oralo
 heroImage: null

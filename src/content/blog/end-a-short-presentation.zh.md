@@ -3,7 +3,7 @@ contentId: end-a-short-presentation
 locale: zh-Hans
 slug: end-a-short-presentation
 status: published
-reviewStatus: pending-editorial-review
+reviewStatus: approved
 title: "短分享怎样收尾，让人听清结论和下一步"
 seoTitle: "短分享怎样收尾：先说出结论和请求 · Oralo"
 description: "三到十分钟的分享，最后几句很容易被一句谢谢或「大家有什么问题吗」替掉。先写清判断、请求和下一步，把收尾压到大约二三十秒，再用自己的声音计时说完。用一段虚构短稿对照空泛结束和能收住的三句话。"
@@ -11,8 +11,8 @@ excerpt: "收尾不是再补一段感谢。先让人再听见你的判断、今�
 canonical: https://oralo.fun/zh/blog/end-a-short-presentation/
 translationUrl: https://oralo.fun/en/blog/end-a-short-presentation/
 draftedAt: 2026-12-02
-datePublished: null
-dateModified: null
+datePublished: 2026-12-02T10:30:56+08:00
+dateModified: 2026-12-02T10:30:56+08:00
 author: null
 publisher: Oralo
 heroImage: null

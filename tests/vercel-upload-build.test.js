@@ -147,11 +147,13 @@ test('the Vercel upload keeps every file npm run build imports and still builds'
       if (lang === 'en') assert.doesNotMatch(opening, /dingtalk/);
       if (lang === 'zh') assert.match(opening, /那篇文章以当时的预览条件为准/);
       const closing = readFileSync(path.join(directory, `public/${lang}/blog/end-a-short-presentation/index.html`), 'utf8');
-      assert.doesNotMatch(closing, /noindex, nofollow|blog-draft-banner|blog-byline|liwen-chen|LiWen Chen|<time\b|datePublished|已测试成功|\bnull\b|status: draft|platform=mac|platform=macos|\?mt=12/);
+      assert.doesNotMatch(closing, /noindex, nofollow|blog-draft-banner|已测试成功|\bnull\b|status: draft|platform=mac|platform=macos|\?mt=12/);
+      assert.ok(closing.includes('2026-12-02T10:30:56+08:00'));
+      assert.match(closing, /LiWen Chen/);
+      assert.ok(closing.includes('<time datetime="2026-12-02T10:30:56+08:00">'));
       assert.match(closing, /data-content-status="published"/);
-      assert.match(closing, /data-review-status="pending-editorial-review"/);
+      assert.match(closing, /data-review-status="approved"/);
       assert.match(closing, /data-drafted-at="2026-12-02"/);
-      assert.equal((closing.match(/2026-12-02/g) || []).length, 1);
       assert.match(closing, /https:\/\/apps\.apple\.com\/app\/oralo-ai-teleprompter\/id6835449605/);
       if (lang === 'en') assert.doesNotMatch(closing, /dingtalk/);
       if (lang === 'zh') assert.match(closing, /文章里的操作以当时的预览条件为准/);
