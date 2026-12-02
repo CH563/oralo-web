@@ -19,7 +19,8 @@ const localized = ['zh', 'en'].flatMap(lang => [
   ['blog', `/${lang}/blog/from-slides-to-script/`],
   ['blog', `/${lang}/blog/on-camera-update/`],
   ['blog', `/${lang}/blog/one-minute-standup/`],
-  ['blog', `/${lang}/blog/start-a-short-presentation/`]
+  ['blog', `/${lang}/blog/start-a-short-presentation/`],
+  ['blog', `/${lang}/blog/end-a-short-presentation/`]
 ]);
 
 function chrome(html, lang) {

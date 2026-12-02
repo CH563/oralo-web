@@ -21,8 +21,8 @@ const standupPublishedAt = '2026-11-27T10:19:31+08:00';
 const standupPublishedPattern = standupPublishedAt.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const openingPublishedAt = '2026-11-30T11:08:45+08:00';
 const openingPublishedPattern = openingPublishedAt.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const publishedSlugs = ['five-minute-work-update', 'get-back-on-script', 'dingtalk-window-casting-teleprompter', 'from-slides-to-script', 'on-camera-update', 'one-minute-standup', 'start-a-short-presentation', 'teleprompter-for-podcasts', 'teleprompter-for-presentations', 'teleprompter-for-youtube', 'teleprompter-for-zoom'];
-const draftSlugHeader = '/:lang(zh|en)/blog/:slug((?!(?:five-minute-work-update|get-back-on-script|dingtalk-window-casting-teleprompter|from-slides-to-script|on-camera-update|one-minute-standup|start-a-short-presentation|teleprompter-for-youtube|teleprompter-for-presentations|teleprompter-for-podcasts|teleprompter-for-zoom)(?:/|$))[a-z0-9-]+)';
+const publishedSlugs = ['five-minute-work-update', 'get-back-on-script', 'dingtalk-window-casting-teleprompter', 'from-slides-to-script', 'on-camera-update', 'one-minute-standup', 'start-a-short-presentation', 'teleprompter-for-podcasts', 'teleprompter-for-presentations', 'teleprompter-for-youtube', 'teleprompter-for-zoom', 'end-a-short-presentation'];
+const draftSlugHeader = '/:lang(zh|en)/blog/:slug((?!(?:five-minute-work-update|get-back-on-script|dingtalk-window-casting-teleprompter|from-slides-to-script|on-camera-update|one-minute-standup|start-a-short-presentation|teleprompter-for-youtube|teleprompter-for-presentations|teleprompter-for-podcasts|teleprompter-for-zoom|end-a-short-presentation)(?:/|$))[a-z0-9-]+)';
 
 const visibleTime = {
   zh: {
@@ -153,6 +153,7 @@ test('the reviewed blog indexes and first article are public, and other blog URL
   const names = readdirSync(new URL('../src/content/blog', import.meta.url));
   assert.deepEqual(names.filter(name => name.endsWith('.md')).sort(), [
     'dingtalk-window-casting-teleprompter.zh.md',
+    'end-a-short-presentation.en.md', 'end-a-short-presentation.zh.md',
     'five-minute-work-update.en.md', 'five-minute-work-update.zh.md',
     'from-slides-to-script.en.md', 'from-slides-to-script.zh.md',
     'get-back-on-script.en.md', 'get-back-on-script.zh.md',
@@ -174,6 +175,7 @@ test('the reviewed second article is published in both languages without draft m
   const blogLocs = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]).filter(url => url.includes('/blog/'));
   assert.deepEqual(blogLocs.sort(), [
     `${origin}/en/blog/`,
+    `${origin}/en/blog/end-a-short-presentation/`,
     `${origin}/en/blog/five-minute-work-update/`,
     `${origin}/en/blog/from-slides-to-script/`,
     `${origin}/en/blog/get-back-on-script/`,
@@ -186,6 +188,7 @@ test('the reviewed second article is published in both languages without draft m
     `${origin}/en/blog/teleprompter-for-zoom/`,
     `${origin}/zh/blog/`,
     `${origin}/zh/blog/dingtalk-window-casting-teleprompter/`,
+    `${origin}/zh/blog/end-a-short-presentation/`,
     `${origin}/zh/blog/five-minute-work-update/`,
     `${origin}/zh/blog/from-slides-to-script/`,
     `${origin}/zh/blog/get-back-on-script/`,
@@ -288,7 +291,7 @@ test('the reviewed second article is published in both languages without draft m
     assert.ok(graph['@graph'].every(node => node['@type'] !== 'Person'));
     const index = read(`public/${lang}/blog/index.html`);
     const cards = [...index.matchAll(/<article class="blog-card">([\s\S]*?)<\/article>/g)].map(match => match[1]);
-    assert.equal(cards.length, lang === 'zh' ? 11 : 10);
+    assert.equal(cards.length, lang === 'zh' ? 12 : 11);
     assert.match(cards[0], new RegExp(`href="/${lang}/blog/five-minute-work-update/"`));
     assert.match(cards[0], new RegExp(`<time datetime="${publishedPattern}">`));
     assert.match(cards[1], new RegExp(`href="/${lang}/blog/get-back-on-script/"`));
@@ -367,7 +370,7 @@ test('the approved DingTalk article is Chinese only, published, and keeps both s
   const zhIndex = read('public/zh/blog/index.html');
   const enIndex = read('public/en/blog/index.html');
   const zhCards = [...zhIndex.matchAll(/<article class="blog-card">([\s\S]*?)<\/article>/g)].map(match => match[1]);
-  assert.equal(zhCards.length, 11);
+  assert.equal(zhCards.length, 12);
   assert.match(zhCards[2], new RegExp(`href="${route}"`));
   assert.match(zhCards[2], /钉钉投屏时，怎样让观众看汇报、自己看提词/);
   assert.match(zhCards[2], new RegExp(`<time datetime="${thirdPublishedPattern}">`));
@@ -785,7 +788,7 @@ test('the approved one-minute standup article is published in both languages wit
     assert.ok(graph['@graph'].every(node => node['@type'] !== 'Person'));
     const index = read(`public/${lang}/blog/index.html`);
     const cards = [...index.matchAll(/<article class="blog-card">([\s\S]*?)<\/article>/g)].map(match => match[1]);
-    assert.equal(cards.length, lang === 'zh' ? 11 : 10);
+    assert.equal(cards.length, lang === 'zh' ? 12 : 11);
     const card = cards.find(item => item.includes(`href="${route}"`));
     assert.ok(card, lang);
     assert.match(card, new RegExp(copy[lang].title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
@@ -957,7 +960,7 @@ test('the short-presentation article is published with its Shanghai time and the
     assert.ok(graph['@graph'].every(node => node['@type'] !== 'Person'));
     const index = read(`public/${lang}/blog/index.html`);
     const cards = [...index.matchAll(/<article class="blog-card">([\s\S]*?)<\/article>/g)].map(match => match[1]);
-    assert.equal(cards.length, lang === 'zh' ? 11 : 10);
+    assert.equal(cards.length, lang === 'zh' ? 12 : 11);
     const card = cards.find(item => item.includes(`href="${route}"`));
     assert.match(card, new RegExp(`href="${route}"`));
     assert.match(card, new RegExp(copy[lang].title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
@@ -967,6 +970,176 @@ test('the short-presentation article is published with its Shanghai time and the
     assert.ok(cards.findIndex(item => item.includes("one-minute-standup")) < cards.findIndex(item => item.includes(`href="${route}"`)));
     assert.match(read('public/sitemap.xml'), new RegExp(`<loc>${origin}${route}</loc><lastmod>${openingPublishedPattern}</lastmod>`));
     assert.doesNotMatch(read('public/sitemap.xml'), /<lastmod>2026-11-30<\/lastmod>|status: draft|noindex/);
+  }
+  assert.ok(read('public/sitemap.xml').includes(`<loc>${origin}/zh/blog/</loc><lastmod>${read('src/content/blog/teleprompter-for-youtube.zh.md').match(/^datePublished: (.+)$/m)[1]}</lastmod>`));
+  assert.ok(read('public/sitemap.xml').includes(`<loc>${origin}/en/blog/</loc><lastmod>${read('src/content/blog/teleprompter-for-youtube.en.md').match(/^datePublished: (.+)$/m)[1]}</lastmod>`));
+  assert.equal(existsSync(new URL('../public/en/blog/dingtalk-window-casting-teleprompter/index.html', import.meta.url)), false);
+});
+
+test('the authorized closing article is listed without a publication time, byline, or invented author', () => {
+  const slug = 'end-a-short-presentation';
+  const store = 'https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605';
+  const copy = {
+    zh: {
+      hash: 'c24dba2697862fa0e15abd535de6879032ba92cd6018c73bf6b80b7dfc3649cb',
+      title: '短分享怎样收尾，让人听清结论和下一步',
+      seoTitle: '短分享怎样收尾：先说出结论和请求 · Oralo',
+      excerpt: '收尾不是再补一段感谢。先让人再听见你的判断、今天要决定什么，以及接下来谁在什么时候跟进，再用自己的声音把这几句计时说完。',
+      limits: [
+        '收尾要准备的，不是一段更完整的感谢，而是能在大约二三十秒里说完的几句话：再点明判断、说出今天的请求，并交代下一步。',
+        '婚礼致辞、毕业发言、典礼司仪这类场合，收尾的任务不同，本稿不覆盖。',
+        '下面是虚构的教学示例，不代表真实团队、客户或排期',
+        '「首次响应」和「周五下午」只属于这个示例',
+        '估算结果不是你开口后的真实时长。',
+        '如果只估收尾，不要默认加上该工具示例里为整场换页预留的 30 秒。',
+        '只是可调整的算例，不是标准语速',
+        '若按上述中文算例、额外预留为 0，三十秒的字数预算是 100 个汉字。',
+        '合成声音读完用了多久，不等于你会讲多久。',
+        '不要把保密内容粘贴进网页工具。',
+        '文章里的操作以当时的预览条件为准，不等同于已经完成某个版本的兼容性实测。',
+        'Oralo 已在 App Store 可用地区提供 iPhone、iPad 与 Mac 版。暂未在中国大陆 App Store 提供，原因是尚未完成备案。',
+        '不保证能跳到任意较远的段落',
+        '系统相机拍照预览已在 iPhone 15 Pro／iOS 18.1 验证',
+        '本稿没有新的录屏或真机测试，不把已公布范围写成所有会议软件都可用。',
+        '这是普通的下载链接，不会把文章或网页工具里的讲稿传到 App。',
+        '同一 Apple 账户下的一次获取可用于这三种设备（以商店「通用购买」说明为准）'
+      ],
+      links: [
+        'https://oralo.fun/zh/blog/five-minute-work-update/',
+        'https://oralo.fun/zh/blog/start-a-short-presentation/',
+        'https://oralo.fun/zh/blog/from-slides-to-script/',
+        'https://oralo.fun/zh/blog/teleprompter-for-presentations/',
+        'https://oralo.fun/zh/blog/one-minute-standup/',
+        'https://oralo.fun/zh/blog/get-back-on-script/',
+        'https://oralo.fun/zh/tools/speech-length/',
+        'https://oralo.fun/zh/tools/speech-preview/',
+        'https://oralo.fun/zh/blog/dingtalk-window-casting-teleprompter/',
+        'https://oralo.fun/zh/blog/teleprompter-for-zoom/',
+        'https://oralo.fun/zh/voice-following/',
+        'https://oralo.fun/zh/floating-prompt/',
+        'https://oralo.fun/zh/blog/on-camera-update/',
+        'https://oralo.fun/zh/tools/camera-test/',
+        'https://oralo.fun/zh/tools/microphone-test/',
+        store
+      ]
+    },
+    en: {
+      hash: '8d99e617f951bc4511d61e7f5e64847de29c0df70eaad3ff70573b5a0ca7e65c',
+      title: 'How to end a short presentation without just saying thank you',
+      seoTitle: 'How to end a short presentation: close with the decision · Oralo',
+      excerpt: 'A close is not a longer thank-you. Let people hear your judgment again, what you need today, and who will follow up, then time those lines in your own voice.',
+      limits: [
+        'What you should prepare for the close is not a fuller expression of thanks.',
+        'Wedding remarks, graduation speeches, and ceremonial toasts have a different job at the end, and are outside the scope of this article.',
+        'The example below is a fictional teaching sample. It does not describe a real team, customer, or schedule.',
+        '“First response” and “Friday afternoon” belong only to this example.',
+        'The estimate is not your actual speaking time.',
+        'do not add the 30-second slide allowance used in that tool’s examples for a full talk.',
+        'adjustable examples, not a standard pace',
+        'a thirty-second budget is 65 words.',
+        'How long the synthetic voice takes is not how long you will take.',
+        'Do not paste confidential material into a website tool.',
+        'The steps in that article follow the product’s preview at the time it was written; they are not a compatibility test of a particular Zoom version.',
+        'Oralo is on the App Store for iPhone, iPad, and Mac where available. It is not currently available on the App Store in mainland China, because the required filing has not been completed.',
+        'A jump to a distant paragraph is not guaranteed.',
+        'System Camera photo preview was checked on iPhone 15 Pro / iOS 18.1.',
+        'This article does not include a new screen recording or device test, and it does not treat the published scope as proof that every meeting app works.',
+        'This is an ordinary download link; it does not carry the article or a script from a web tool into the app.',
+        'according to the store’s universal-purchase terms'
+      ],
+      links: [
+        'https://oralo.fun/en/blog/five-minute-work-update/',
+        'https://oralo.fun/en/blog/start-a-short-presentation/',
+        'https://oralo.fun/en/blog/from-slides-to-script/',
+        'https://oralo.fun/en/blog/teleprompter-for-presentations/',
+        'https://oralo.fun/en/blog/one-minute-standup/',
+        'https://oralo.fun/en/tools/speech-length/',
+        'https://oralo.fun/en/tools/speech-preview/',
+        'https://oralo.fun/en/blog/get-back-on-script/',
+        'https://oralo.fun/en/blog/teleprompter-for-zoom/',
+        'https://oralo.fun/en/voice-following/',
+        'https://oralo.fun/en/floating-prompt/',
+        'https://oralo.fun/en/blog/on-camera-update/',
+        'https://oralo.fun/en/tools/camera-test/',
+        'https://oralo.fun/en/tools/microphone-test/',
+        store
+      ]
+    }
+  };
+  for (const lang of ['zh', 'en']) {
+    const source = read(`src/content/blog/${slug}.${lang}.md`);
+    const body = source.replace(/^---\n[\s\S]*?\n---\n/, '').replace(/^\n/, '');
+    assert.equal(createHash('sha256').update(body).digest('hex'), copy[lang].hash);
+    assert.match(source, /^status: published$/m);
+    assert.match(source, /^reviewStatus: pending-editorial-review$/m);
+    assert.match(source, /^draftedAt: 2026-12-02$/m);
+    assert.match(source, /^datePublished: null$/m);
+    assert.match(source, /^dateModified: null$/m);
+    assert.match(source, /^author: null$/m);
+    assert.match(source, /^heroImage: null$/m);
+    assert.doesNotMatch(source, /^author: (?!null$)/m);
+    assert.doesNotMatch(source, /^datePublished: (?!null$)/m);
+    assert.doesNotMatch(source, /^dateModified: (?!null$)/m);
+    assert.doesNotMatch(source, /<!--|zh-article-|en-article-|内部交付说明|内部编辑说明|!\[/);
+    const route = `/${lang}/blog/${slug}/`;
+    const html = read(`public${route}index.html`);
+    const visible = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '');
+    const article = visible.match(/<article class="blog-article">([\s\S]*?)<\/article>/)[1];
+    assert.equal((visible.match(/<h1\b/g) || []).length, 1);
+    assert.match(visible, new RegExp(`<title>${copy[lang].seoTitle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</title>`));
+    assert.match(visible, new RegExp(`<h1>${copy[lang].title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</h1>`));
+    assert.match(article, new RegExp(copy[lang].excerpt.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+    assert.equal((article.match(/<h2\b/g) || []).length, 6);
+    assert.equal((article.match(/<h3\b/g) || []).length, 4);
+    assert.equal((article.match(/<figure\b/g) || []).length, 0);
+    assert.equal((article.match(/<img\b/g) || []).length, 0);
+    assert.doesNotMatch(article, /blog-byline|liwen-chen|LiWen Chen|<time\b|blog-dates/);
+    assert.doesNotMatch(html, /<time\b|blog-byline|liwen-chen|LiWen Chen|datePublished|dateModified/);
+    assert.equal((html.match(/2026-12-02/g) || []).length, 1);
+    for (const sentence of copy[lang].limits) assert.ok(article.includes(sentence), sentence);
+    for (const link of copy[lang].links) assert.match(article, new RegExp(`href="${link.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`));
+    assert.deepEqual([...article.matchAll(/href="(https:\/\/apps\.apple\.com[^"]*)"/g)].map(match => match[1]), [store]);
+    assert.doesNotMatch(article, /\?platform=|\?mt=12|platform=macos|visionOS|Apple Vision|badge-download|macos-v0|mac-store-badge|限免|价格|已测试成功|github\.com\/CH563\/oralo\/releases/);
+    if (lang === 'en') assert.doesNotMatch(html, /dingtalk-window-casting-teleprompter|钉钉/);
+    if (lang === 'zh') {
+      assert.match(article, /href="https:\/\/oralo\.fun\/zh\/blog\/dingtalk-window-casting-teleprompter\/"/);
+      assert.match(article, /以当时的预览条件为准/);
+      assert.doesNotMatch(html, /\/en\/blog\/dingtalk-window-casting-teleprompter/);
+    }
+    assert.doesNotMatch(article, /内部交付说明|内部编辑说明|editorial-notes|contentId|reviewStatus|pending-editorial|datePublished:|heroImage|status: draft|author:|seoTitle:|```|:\s*null\b|\bnull\b|zh-article-|en-article-|Search Console|free_credit/);
+    assert.doesNotMatch(html, /<meta name="robots" content="noindex, nofollow">|blog-draft-banner|编辑预览，尚未发布|Editorial preview\. Not published/);
+    assert.match(html, /data-content-status="published"/);
+    assert.match(html, /data-review-status="pending-editorial-review"/);
+    assert.match(html, /data-drafted-at="2026-12-02"/);
+    assert.doesNotMatch(visible.replace(/data-drafted-at="2026-12-02"/g, ''), /2026-12-02/);
+    assert.match(html, new RegExp(`<link rel="canonical" href="${origin}${route}">`));
+    assert.match(html, new RegExp(`hreflang="zh-Hans" href="${origin}/zh/blog/${slug}/"`));
+    assert.match(html, new RegExp(`hreflang="en" href="${origin}/en/blog/${slug}/"`));
+    assert.match(html, new RegExp(`hreflang="x-default" href="${origin}/en/blog/${slug}/"`));
+    assert.match(html, new RegExp(`href="/zh/blog/${slug}/"[^>]*data-language-link="zh"`));
+    assert.match(html, new RegExp(`href="/en/blog/${slug}/"[^>]*data-language-link="en"`));
+    const graph = JSON.parse(html.match(/<script id="site-structured-data" type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    const posting = graph['@graph'].find(node => node['@type'] === 'BlogPosting');
+    assert.equal(posting.headline, copy[lang].title);
+    assert.equal(posting.description, html.match(/<meta name="description" content="([^"]+)"/)[1]);
+    assert.equal(posting.datePublished, undefined);
+    assert.equal(posting.dateModified, undefined);
+    assert.equal(posting.author, undefined);
+    assert.equal(posting.url, `${origin}${route}`);
+    assert.equal(posting.image, undefined);
+    assert.equal(posting.publisher.name, 'Oralo');
+    assert.ok(graph['@graph'].every(node => node['@type'] !== 'Person'));
+    const index = read(`public/${lang}/blog/index.html`);
+    const cards = [...index.matchAll(/<article class="blog-card">([\s\S]*?)<\/article>/g)].map(match => match[1]);
+    assert.equal(cards.length, lang === 'zh' ? 12 : 11);
+    assert.match(cards.at(-1), new RegExp(`href="${route}"`));
+    assert.match(cards.at(-1), new RegExp(copy[lang].title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+    assert.match(cards.at(-1), new RegExp(copy[lang].excerpt.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+    assert.doesNotMatch(cards.at(-1), /<time\b|blog-dates|blog-draft-banner|blog-byline|2026-12-02/);
+    assert.match(cards.at(-2), /teleprompter-for-zoom/);
+    assert.match(read('public/sitemap.xml'), new RegExp(`<loc>${origin}${route}</loc></url>`));
+    assert.doesNotMatch(read('public/sitemap.xml'), new RegExp(`${slug}/</loc><lastmod>`));
+    assert.doesNotMatch(read('public/sitemap.xml'), /<lastmod>2026-12-02|status: draft|noindex/);
   }
   assert.ok(read('public/sitemap.xml').includes(`<loc>${origin}/zh/blog/</loc><lastmod>${read('src/content/blog/teleprompter-for-youtube.zh.md').match(/^datePublished: (.+)$/m)[1]}</lastmod>`));
   assert.ok(read('public/sitemap.xml').includes(`<loc>${origin}/en/blog/</loc><lastmod>${read('src/content/blog/teleprompter-for-youtube.en.md').match(/^datePublished: (.+)$/m)[1]}</lastmod>`));

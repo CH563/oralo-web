@@ -103,3 +103,27 @@ test('the short-presentation pages name LiWen Chen and show the Shanghai publica
     assert.ok(graph['@graph'].every(node => node['@type'] !== 'Person'));
   }
 });
+
+test('the undated closing pages do not add a publisher row or a publication time', () => {
+  for (const [lang, title] of [
+    ['zh', '短分享怎样收尾，让人听清结论和下一步'],
+    ['en', 'How to end a short presentation without just saying thank you']
+  ]) {
+    const html = read(`public/${lang}/blog/end-a-short-presentation/index.html`).toString();
+    const visible = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '');
+    assert.equal(visible.includes('blog-byline'), false, lang);
+    assert.equal(visible.includes('liwen-chen'), false, lang);
+    assert.equal(visible.includes('LiWen Chen'), false, lang);
+    assert.equal(visible.includes('<time'), false, lang);
+    assert.equal(visible.replace(/data-drafted-at="2026-12-02"/g, '').includes('2026-12-02'), false, lang);
+    assert.equal(visible.includes(title), true, lang);
+    assert.match(html, /data-drafted-at="2026-12-02"/);
+    const graph = JSON.parse(html.match(/<script id="site-structured-data" type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    const posting = graph['@graph'].find(node => node['@type'] === 'BlogPosting');
+    assert.equal(posting.headline, title);
+    assert.equal(posting.datePublished, undefined);
+    assert.equal(posting.dateModified, undefined);
+    assert.equal(posting.author, undefined);
+    assert.ok(graph['@graph'].every(node => node['@type'] !== 'Person'));
+  }
+});

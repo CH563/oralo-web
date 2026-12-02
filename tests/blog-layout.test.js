@@ -17,7 +17,9 @@ const articles = [
   'public/zh/blog/one-minute-standup/index.html',
   'public/en/blog/one-minute-standup/index.html',
   'public/zh/blog/start-a-short-presentation/index.html',
-  'public/en/blog/start-a-short-presentation/index.html'
+  'public/en/blog/start-a-short-presentation/index.html',
+  'public/zh/blog/end-a-short-presentation/index.html',
+  'public/en/blog/end-a-short-presentation/index.html'
 ];
 
 test('blog pages use the shared site column instead of a narrower reading measure', () => {
@@ -93,7 +95,8 @@ test('the shared blog index uses the site column and keeps the published card or
         '/zh/blog/teleprompter-for-podcasts/',
         '/zh/blog/teleprompter-for-presentations/',
         '/zh/blog/teleprompter-for-youtube/',
-        '/zh/blog/teleprompter-for-zoom/'
+        '/zh/blog/teleprompter-for-zoom/',
+        '/zh/blog/end-a-short-presentation/'
       ]);
     } else {
       assert.deepEqual(hrefs, [
@@ -106,7 +109,8 @@ test('the shared blog index uses the site column and keeps the published card or
         '/en/blog/teleprompter-for-podcasts/',
         '/en/blog/teleprompter-for-presentations/',
         '/en/blog/teleprompter-for-youtube/',
-        '/en/blog/teleprompter-for-zoom/'
+        '/en/blog/teleprompter-for-zoom/',
+        '/en/blog/end-a-short-presentation/'
       ]);
     }
   }
