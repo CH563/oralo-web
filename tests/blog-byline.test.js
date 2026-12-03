@@ -135,3 +135,27 @@ test('the closing pages name LiWen Chen and show the Shanghai publication time',
     assert.ok(graph['@graph'].every(node => node['@type'] !== 'Person'));
   }
 });
+
+test('the undated cutting pages do not add a publisher row or a publication time', () => {
+  for (const [lang, title] of [
+    ['zh', '时间不够时，怎样把讲稿删到能讲完'],
+    ['en', 'How to cut a talk so it fits the time you have']
+  ]) {
+    const html = read(`public/${lang}/blog/cut-a-speech-to-time/index.html`).toString();
+    const visible = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '');
+    assert.equal(visible.includes('blog-byline'), false, lang);
+    assert.equal(visible.includes('liwen-chen'), false, lang);
+    assert.equal(visible.includes('LiWen Chen'), false, lang);
+    assert.equal(visible.includes('<time'), false, lang);
+    assert.equal(visible.replace(/data-drafted-at="2026-12-03"/g, '').includes('2026-12-03'), false, lang);
+    assert.equal(visible.includes(title), true, lang);
+    assert.match(html, /data-drafted-at="2026-12-03"/);
+    const graph = JSON.parse(html.match(/<script id="site-structured-data" type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    const posting = graph['@graph'].find(node => node['@type'] === 'BlogPosting');
+    assert.equal(posting.headline, title);
+    assert.equal(posting.datePublished, undefined);
+    assert.equal(posting.dateModified, undefined);
+    assert.equal(posting.author, undefined);
+    assert.ok(graph['@graph'].every(node => node['@type'] !== 'Person'));
+  }
+});
