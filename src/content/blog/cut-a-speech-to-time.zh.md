@@ -3,7 +3,7 @@ contentId: cut-a-speech-to-time
 locale: zh-Hans
 slug: cut-a-speech-to-time
 status: published
-reviewStatus: pending-editorial-review
+reviewStatus: approved
 title: "时间不够时，怎样把讲稿删到能讲完"
 seoTitle: "讲稿超时了怎么办：先删重复，再自己计时 · Oralo"
 description: "完整讲稿常常比时限长。先写清时限和必须被记住的一句判断，再按顺序删掉重复总结、已知背景和只适合放在片子上的清单，最后用自己的声音计时。用一段虚构的五分钟说明，对照删前和删后的稿。"
@@ -11,8 +11,8 @@ excerpt: "不要靠加快语速把超时的稿塞进时限。先保护判断和�
 canonical: https://oralo.fun/zh/blog/cut-a-speech-to-time/
 translationUrl: https://oralo.fun/en/blog/cut-a-speech-to-time/
 draftedAt: 2026-12-03
-datePublished: null
-dateModified: null
+datePublished: 2026-12-03T10:25:56+08:00
+dateModified: 2026-12-03T10:25:56+08:00
 author: null
 publisher: Oralo
 heroImage: null

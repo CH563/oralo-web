@@ -160,11 +160,15 @@ test('the Vercel upload keeps every file npm run build imports and still builds'
       if (lang === 'en') assert.doesNotMatch(closing, /dingtalk/);
       if (lang === 'zh') assert.match(closing, /文章里的操作以当时的预览条件为准/);
       const cutting = readFileSync(path.join(directory, `public/${lang}/blog/cut-a-speech-to-time/index.html`), 'utf8');
-      assert.doesNotMatch(cutting, /noindex, nofollow|blog-draft-banner|blog-byline|liwen-chen|LiWen Chen|<time\b|datePublished|已测试成功|\bnull\b|status: draft|platform=mac|platform=macos|\?mt=12/);
+      assert.doesNotMatch(cutting, /noindex, nofollow|blog-draft-banner|已测试成功|\bnull\b|status: draft|platform=mac|platform=macos|\?mt=12/);
+      assert.ok(cutting.includes('2026-12-03T10:25:56+08:00'));
+      assert.match(cutting, /LiWen Chen/);
+      assert.ok(cutting.includes('<time datetime="2026-12-03T10:25:56+08:00">'));
+      assert.match(cutting, /src="\/assets\/liwen-chen.jpg"/);
       assert.match(cutting, /data-content-status="published"/);
-      assert.match(cutting, /data-review-status="pending-editorial-review"/);
+      assert.match(cutting, /data-review-status="approved"/);
       assert.match(cutting, /data-drafted-at="2026-12-03"/);
-      assert.equal((cutting.match(/2026-12-03/g) || []).length, 1);
+      assert.doesNotMatch(cutting, /<time datetime="2026-12-03">/);
       assert.match(cutting, /https:\/\/apps\.apple\.com\/app\/oralo-ai-teleprompter\/id6835449605/);
       if (lang === 'en') assert.doesNotMatch(cutting, /dingtalk/);
       if (lang === 'zh') assert.match(cutting, /文章里的操作以当时的预览条件为准/);

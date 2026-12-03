@@ -3,7 +3,7 @@ contentId: cut-a-speech-to-time
 locale: en
 slug: cut-a-speech-to-time
 status: published
-reviewStatus: pending-editorial-review
+reviewStatus: approved
 title: "How to cut a talk so it fits the time you have"
 seoTitle: "How to cut a talk that runs too long · Oralo"
 description: "A full draft is often longer than the slot you actually have. Write down the time limit and the one judgment people must take away, cut repeated summaries, familiar background, and lists that belong on a slide, then time the result in your own voice. A fictional briefing contrasts a long draft with a cut version."
@@ -11,8 +11,8 @@ excerpt: "Do not rely on talking faster to fit a long draft into a short slot. P
 canonical: https://oralo.fun/en/blog/cut-a-speech-to-time/
 translationUrl: https://oralo.fun/zh/blog/cut-a-speech-to-time/
 draftedAt: 2026-12-03
-datePublished: null
-dateModified: null
+datePublished: 2026-12-03T10:25:56+08:00
+dateModified: 2026-12-03T10:25:56+08:00
 author: null
 publisher: Oralo
 heroImage: null
