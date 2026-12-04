@@ -61,7 +61,7 @@
   "otherToolBody": "去演讲时长估算器，按汉字或英文单词和自己的语速计算。切换工具不带稿，请自行保留并手工粘贴。",
   "otherToolButton": "打开演讲时长估算器",
   "ctaTitle": "听过一遍，再用自己的声音讲。",
-  "ctaBody": "在 iPhone 与 iPad 上用 Oralo 备稿和提词，让讲稿跟随你的声音，用小窗把下一句留在眼前，把读音提示一起带上。",
+  "ctaBody": "在 App Store 可用的地区，可用 Oralo 在 iPhone、iPad 或 Mac 上备稿和提词。让讲稿跟随你的声音，用小窗把下一句留在眼前，把读音提示一起带上。暂未在中国大陆 App Store 提供，原因是尚未完成备案。",
   "ctaButton": "在 App Store 下载",
   "relatedLinks": "语音跟随如何工作；小窗提词如何使用",
   "faqs": [
@@ -119,7 +119,7 @@
   "toPreviewBody": "使用浏览器报告为本地的声音试听讲稿。工具之间不会传递稿件，请自行保留副本并手工粘贴。",
   "toPreviewButton": "打开演讲稿试听",
   "nextStepTitle": "听过一遍，接着自己讲。",
-  "nextStepBody": "在 iPhone 或 iPad 上，用 Oralo 排练与提词，让语音跟随和小窗讲稿陪你开讲。",
+  "nextStepBody": "在 App Store 可用的地区，可用 Oralo 在 iPhone、iPad 或 Mac 上排练与提词。暂未在中国大陆 App Store 提供，原因是尚未完成备案。",
   "nextStepDownload": "在 App Store 下载",
   "nextStepGuide": "了解语音跟随",
   "nextStepNote": "离开前请保留讲稿副本，网页内容不会自动传入 App。",

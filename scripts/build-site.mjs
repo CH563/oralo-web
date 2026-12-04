@@ -102,9 +102,11 @@ function guideSection(section, lang) {
 }
 function desktopDownload(lang, {home = false} = {}) {
   const copy = downloads[lang];
-  const scan = home ? copy.homeScan : copy.scan;
+  const scan = home
+    ? escape(copy.homeScan)
+    : `${escape(copy.scan)}<br>${escape(copy.macLead)}<a class="download-mac-link" href="${escape(product.macStoreUrl)}">${escape(product.macStoreUrl)}</a>`;
   return `<section id="download-transfer" class="desktop-download" aria-labelledby="download-transfer-title" data-download>
-    <div class="download-scan"><a href="${escape(appStoreUrl)}"><img src="/assets/app-store-qr.png" width="164" height="164" loading="lazy" alt="${escape(copy.alt)}"></a><div><h3 id="download-transfer-title">${escape(copy.title)}</h3><p>${escape(scan)}</p></div></div>
+    <div class="download-scan"><a href="${escape(appStoreUrl)}"><img src="/assets/app-store-qr.png" width="164" height="164" loading="lazy" alt="${escape(copy.alt)}"></a><div><h3 id="download-transfer-title">${escape(copy.title)}</h3><p>${scan}</p></div></div>
     <label for="app-store-link">${escape(copy.linkLabel)}</label><div class="download-copy-row"><input id="app-store-link" data-download-link type="url" value="${escape(appStoreUrl)}" readonly spellcheck="false" autocomplete="off"><button type="button" data-copy-download data-copied="${escape(copy.copied)}" data-fallback="${escape(copy.fallback)}" hidden>${escape(copy.copy)}</button></div>
     <p class="download-copy-status" data-copy-status role="status" aria-live="polite" aria-atomic="true"></p><p class="download-transfer-note">${escape(copy.note)}</p>
   </section>`;
@@ -155,7 +157,7 @@ for (const lang of ['zh','en']) {
   await writeFile(path.join(root,`public/${lang}/index.html`),document(c,render(templates.home,{...c, desktopDownload:desktopDownload(lang,{home:true}), siteHeader:homeChrome.header, siteFooter:homeChrome.footer}),true));
   urls.push(c.canonical);
   for (const slug of ['voice-following','floating-prompt']) {
-    const context={...contextFor(lang,slug),pageTitle:guides[slug][lang].fields.title,pageDescription:guides[slug][lang].fields.description};
+    const context={...contextFor(lang,slug),pageTitle:guides[slug][lang].fields.title,pageDescription:guides[slug][lang].fields.description,guideCtaNote:downloads[lang].guideNote};
     await mkdir(path.join(root,`public/${lang}/${slug}`),{recursive:true});
     await writeFile(path.join(root,`public/${lang}/${slug}/index.html`),document(context,guideBody(lang,slug,context),false));
     urls.push(context.canonical);
