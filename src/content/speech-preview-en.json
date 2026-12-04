@@ -61,7 +61,7 @@
   "otherToolBody": "Use the speech length estimator with Chinese character or English word counts and your own pace. Scripts do not transfer between tools. Keep your own copy and paste it manually.",
   "otherToolButton": "Open speech length estimator",
   "ctaTitle": "Hear the preview. Then speak in your own voice.",
-  "ctaBody": "Prepare and present with Oralo on iPhone and iPad. Follow your voice, keep your script close in a floating window, and carry your pronunciation hints into every talk.",
+  "ctaBody": "Where the App Store listing is available, prepare and present with Oralo on iPhone, iPad, or Mac. Follow your voice, keep your script close in a floating window, and carry your pronunciation hints into every talk. The app is not currently available on the App Store in mainland China, because the required filing has not been completed.",
   "ctaButton": "Download on the App Store",
   "relatedLinks": "How voice following works; How the floating prompt works",
   "faqs": [
@@ -119,7 +119,7 @@
   "toPreviewBody": "Try the speech script preview with a browser-reported local voice. Your script does not transfer between tools. Keep your own copy and paste it manually.",
   "toPreviewButton": "Open speech script preview",
   "nextStepTitle": "Ready to speak it yourself?",
-  "nextStepBody": "Rehearse and present with Oralo on iPhone and iPad, with voice following and a floating script.",
+  "nextStepBody": "Where the App Store listing is available, you can use Oralo to rehearse and follow a script on iPhone, iPad, or Mac. The app is not currently available on the App Store in mainland China, because the required filing has not been completed.",
   "nextStepDownload": "Download on the App Store",
   "nextStepGuide": "See how voice following works",
   "nextStepNote": "Keep a copy before leaving. Your script is not transferred to the app.",

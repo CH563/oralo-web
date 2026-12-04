@@ -38,6 +38,72 @@ test('denied or unavailable clipboard offers focused manual selection and allows
     assert.equal(ui.status.textContent,'Copy manually');
   }
 });
+test('tool and guide download areas name iPhone, iPad, and Mac, plus the mainland filing limit', () => {
+  const store = 'https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605';
+  const mac = `${store}?platform=mac`;
+  const qrRoutes = ['voice-following/', 'floating-prompt/', 'tools/speech-length/', 'tools/speech-preview/', 'tools/teleprompter/'];
+  const copy = {
+    zh: {
+      scan: '用相机扫码，前往 App Store。请以所在地区商店显示的可用性和价格为准。暂未在中国大陆 App Store 提供，原因是尚未完成备案。',
+      macLead: 'Mac 请使用 Mac App Store 链接：',
+      filing: '暂未在中国大陆 App Store 提供，原因是尚未完成备案。',
+      guide: '在 App Store 可用的地区，iPhone 与 iPad 需 iOS 18 及以上，下载后即可使用全部功能，无订阅。Mac 需 macOS 15 及以上，无订阅、无 App 内购买。'
+    },
+    en: {
+      scan: 'Scan with your camera to open the App Store. Availability and pricing are those shown in your local store. The app is not currently available on the App Store in mainland China, because the required filing has not been completed.',
+      macLead: 'On a Mac, use this Mac App Store link: ',
+      filing: 'The app is not currently available on the App Store in mainland China, because the required filing has not been completed.',
+      guide: 'Where the App Store listing is available, Oralo supports iPhone and iPad on iOS 18 or later. One download, all features. No subscriptions. Mac requires macOS 15 or later, with no subscriptions or in-app purchases.'
+    }
+  };
+  for (const lang of ['zh', 'en']) {
+    const home = read(`public/${lang}/index.html`);
+    assert.equal((home.match(/id="download-transfer"/g) || []).length, 1);
+    const homeTransfer = home.match(/<section id="download-transfer"[\s\S]*?<\/section>/)[0];
+    assert.ok(homeTransfer.includes(lang === 'zh'
+      ? '用相机扫码，前往 App Store 下载 iPhone 或 iPad 版。Mac 请使用上方的 Mac 商店链接。'
+      : 'Scan with your camera to open the App Store for iPhone or iPad. On a Mac, use the Mac App Store link above.'));
+    assert.doesNotMatch(homeTransfer, /download-mac-link|请以所在地区商店显示的可用性和价格为准|Availability and pricing are those shown in your local store/);
+    for (const slug of qrRoutes) {
+      const html = read(`public/${lang}/${slug}index.html`);
+      const transfer = html.match(/<section id="download-transfer"[\s\S]*?<\/section>/)[0];
+      assert.ok(transfer.includes(copy[lang].scan), slug);
+      assert.ok(transfer.includes(copy[lang].macLead), slug);
+      assert.equal((transfer.match(new RegExp(`<a class="download-mac-link" href="${mac.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}">${mac.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</a>`, 'g')) || []).length, 1, slug);
+      assert.equal((transfer.match(/href="https:\/\/apps\.apple\.com\/app\/oralo-ai-teleprompter\/id6835449605"/g) || []).length, 1, slug);
+      assert.ok(transfer.includes(`value="${store}"`), slug);
+      assert.doesNotMatch(transfer, /platform=macos|\?mt=12|mac-store-badge/);
+      assert.doesNotMatch(html, /platform=macos|\?mt=12/);
+      if (slug === 'tools/speech-length/' || slug === 'tools/speech-preview/') {
+        assert.ok(html.includes(lang === 'zh'
+          ? '在 App Store 可用的地区，可用 Oralo 在 iPhone、iPad 或 Mac 上排练与提词。暂未在中国大陆 App Store 提供，原因是尚未完成备案。'
+          : 'Where the App Store listing is available, you can use Oralo to rehearse and follow a script on iPhone, iPad, or Mac. The app is not currently available on the App Store in mainland China, because the required filing has not been completed.'), slug);
+        assert.ok(html.includes(copy[lang].filing), slug);
+      }
+      if (slug === 'tools/teleprompter/') {
+        assert.ok(html.includes(lang === 'zh'
+          ? 'Oralo 的 iPhone、iPad 和 Mac 版提供语音跟随与各平台的小窗控制。'
+          : 'Oralo for iPhone, iPad and Mac adds voice following and app-specific floating prompt controls.'));
+      }
+      if (slug === 'voice-following/' || slug === 'floating-prompt/') {
+        assert.ok(html.includes(copy[lang].guide), slug);
+        assert.ok(html.includes(lang === 'zh' ? '在 iPhone 或 iPad 上打开 Oralo' : 'Take Oralo to your iPhone or iPad'), slug);
+      }
+    }
+    for (const kind of ['microphone-test', 'camera-test']) {
+      const html = read(`public/${lang}/tools/${kind}/index.html`);
+      assert.ok(html.includes(copy[lang].filing));
+      assert.ok(html.includes(lang === 'zh'
+        ? '在 App Store 可用的地区，支持 iPhone、iPad 与 Mac。暂未在中国大陆 App Store 提供，原因是尚未完成备案。价格与可用性以所在地区商店显示为准。'
+        : 'Where the App Store listing is available, Oralo supports iPhone, iPad, and Mac. The app is not currently available on the App Store in mainland China, because the required filing has not been completed. Availability and pricing are those shown in your local store.'));
+      assert.ok(html.includes(lang === 'zh'
+        ? '网页测试不验证 App 内权限或语音跟随效果，使用前仍需在 App 内排练。'
+        : 'This web test does not verify in-app permissions or voice-following performance. Rehearse in the app before presenting.'));
+      assert.doesNotMatch(html, /id="download-transfer"|platform=mac|platform=macos|\?mt=12|mac-store-badge/);
+      assert.ok(html.includes(`href="${store}"`));
+    }
+  }
+});
 test('download component has no clipboard-reading, script-input, storage or network path', () => {
   assert.doesNotMatch(source,/readText|navigator\.clipboard\.read\b|textarea|fetch\(|XMLHttpRequest|WebSocket|sendBeacon|localStorage|sessionStorage|indexedDB|innerHTML|eval\(/);
 });
