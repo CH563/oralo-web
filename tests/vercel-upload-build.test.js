@@ -73,6 +73,8 @@ test('the Vercel upload keeps every file npm run build imports and still builds'
       'src/content/blog/end-a-short-presentation.en.md',
       'src/content/blog/cut-a-speech-to-time.zh.md',
       'src/content/blog/cut-a-speech-to-time.en.md',
+      'src/content/blog/speak-from-notes.zh.md',
+      'src/content/blog/speak-from-notes.en.md',
       'public/zh/blog/dingtalk-window-casting-teleprompter/dingtalk-window-casting-redacted.jpg',
       'public/zh/blog/dingtalk-window-casting-teleprompter/dingtalk-window-guide.png',
       'public/zh/blog/from-slides-to-script/from-slides-to-script-demo-audience-display-and-mac-prompter.jpg',
@@ -113,7 +115,7 @@ test('the Vercel upload keeps every file npm run build imports and still builds'
     assert.match(second, /离稿发挥之后，怎样接回下一句/);
     assert.match(second, /虚构的内部分享教学示例/);
     const uploadedConfig = JSON.parse(readFileSync(path.join(directory, 'vercel.json'), 'utf8'));
-    assert.ok(uploadedConfig.headers.some(entry => entry.source === '/:lang(zh|en)/blog/:slug((?!(?:five-minute-work-update|get-back-on-script|dingtalk-window-casting-teleprompter|from-slides-to-script|on-camera-update|one-minute-standup|start-a-short-presentation|teleprompter-for-youtube|teleprompter-for-presentations|teleprompter-for-podcasts|teleprompter-for-zoom|end-a-short-presentation|cut-a-speech-to-time)(?:/|$))[a-z0-9-]+)'));
+    assert.ok(uploadedConfig.headers.some(entry => entry.source === '/:lang(zh|en)/blog/:slug((?!(?:five-minute-work-update|get-back-on-script|dingtalk-window-casting-teleprompter|from-slides-to-script|on-camera-update|one-minute-standup|start-a-short-presentation|teleprompter-for-youtube|teleprompter-for-presentations|teleprompter-for-podcasts|teleprompter-for-zoom|end-a-short-presentation|cut-a-speech-to-time|speak-from-notes)(?:/|$))[a-z0-9-]+)'));
     const dingtalk = readFileSync(path.join(directory, 'public/zh/blog/dingtalk-window-casting-teleprompter/index.html'), 'utf8');
     assert.doesNotMatch(dingtalk, /noindex, nofollow/);
     assert.match(dingtalk, /2026-11-24T19:22:47\+08:00/);
@@ -172,6 +174,14 @@ test('the Vercel upload keeps every file npm run build imports and still builds'
       assert.match(cutting, /https:\/\/apps\.apple\.com\/app\/oralo-ai-teleprompter\/id6835449605/);
       if (lang === 'en') assert.doesNotMatch(cutting, /dingtalk/);
       if (lang === 'zh') assert.match(cutting, /文章里的操作以当时的预览条件为准/);
+      const notes = readFileSync(path.join(directory, `public/${lang}/blog/speak-from-notes/index.html`), 'utf8');
+      assert.doesNotMatch(notes, /noindex, nofollow|blog-draft-banner|blog-byline|liwen-chen|LiWen Chen|<time\b|datePublished|dateModified|已测试成功|\bnull\b|status: draft|platform=mac|platform=macos|\?mt=12|talk-slower|dingtalk/);
+      assert.match(notes, /data-content-status="published"/);
+      assert.match(notes, /data-review-status="pending-editorial-review"/);
+      assert.match(notes, /data-drafted-at="2026-12-07"/);
+      assert.equal((notes.match(/2026-12-07/g) || []).length, 1);
+      assert.match(notes, /https:\/\/apps\.apple\.com\/app\/oralo-ai-teleprompter\/id6835449605/);
+      assert.doesNotMatch(notes, /apps\.apple\.com[^"']*\?/);
     }
   } finally {
     rmSync(directory, {recursive: true, force: true});
