@@ -3,7 +3,7 @@ contentId: speak-from-notes
 locale: zh-Hans
 slug: speak-from-notes
 status: published
-reviewStatus: pending-editorial-review
+reviewStatus: approved
 title: "怎样按要点讲，而不是把稿子念完"
 seoTitle: "按要点讲，不把整篇稿念完：把判断、数字和请求写成能扫一眼的提示 · Oralo"
 description: "完整写好的稿，一到现场容易变成低头往下念。先确认内容能讲完，再把判断、必须读准的数字和请求收成能扫一眼的要点，然后只看着要点，用自己的声音把同一段完整讲完。用一段虚构说明对照完整稿和要点。"
@@ -11,8 +11,8 @@ excerpt: "不要把完整稿直接拿去现场宣读。先把判断、数字和�
 canonical: https://oralo.fun/zh/blog/speak-from-notes/
 translationUrl: https://oralo.fun/en/blog/speak-from-notes/
 draftedAt: 2026-12-07
-datePublished: null
-dateModified: null
+datePublished: 2026-12-07T10:35:42+08:00
+dateModified: 2026-12-07T10:35:42+08:00
 author: null
 publisher: Oralo
 heroImage: null

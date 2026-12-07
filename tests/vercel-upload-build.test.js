@@ -175,11 +175,18 @@ test('the Vercel upload keeps every file npm run build imports and still builds'
       if (lang === 'en') assert.doesNotMatch(cutting, /dingtalk/);
       if (lang === 'zh') assert.match(cutting, /文章里的操作以当时的预览条件为准/);
       const notes = readFileSync(path.join(directory, `public/${lang}/blog/speak-from-notes/index.html`), 'utf8');
-      assert.doesNotMatch(notes, /noindex, nofollow|blog-draft-banner|blog-byline|liwen-chen|LiWen Chen|<time\b|datePublished|dateModified|已测试成功|\bnull\b|status: draft|platform=mac|platform=macos|\?mt=12|talk-slower|dingtalk/);
+      assert.doesNotMatch(notes, /noindex, nofollow|blog-draft-banner|已测试成功|\bnull\b|status: draft|platform=mac|platform=macos|\?mt=12|talk-slower|dingtalk/);
+      assert.ok(notes.includes('2026-12-07T10:35:42+08:00'));
+      assert.match(notes, /LiWen Chen/);
+      assert.ok(notes.includes('<time datetime="2026-12-07T10:35:42+08:00">'));
+      assert.match(notes, /src="\/assets\/liwen-chen.jpg"/);
+      assert.doesNotMatch(notes, /avatar-liwen/);
+      assert.match(notes, /https:\/\/x\.com\/LiWen563/);
+      assert.match(notes, /https:\/\/github\.com\/CH563"/);
       assert.match(notes, /data-content-status="published"/);
-      assert.match(notes, /data-review-status="pending-editorial-review"/);
+      assert.match(notes, /data-review-status="approved"/);
       assert.match(notes, /data-drafted-at="2026-12-07"/);
-      assert.equal((notes.match(/2026-12-07/g) || []).length, 1);
+      assert.doesNotMatch(notes, /<time datetime="2026-12-07">/);
       assert.match(notes, /https:\/\/apps\.apple\.com\/app\/oralo-ai-teleprompter\/id6835449605/);
       assert.doesNotMatch(notes, /apps\.apple\.com[^"']*\?/);
     }

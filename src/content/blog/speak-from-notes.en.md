@@ -3,7 +3,7 @@ contentId: speak-from-notes
 locale: en
 slug: speak-from-notes
 status: published
-reviewStatus: pending-editorial-review
+reviewStatus: approved
 title: "How to speak from notes instead of reading the script"
 seoTitle: "How to speak from notes in a work update · Oralo"
 description: "A finished script is easy to read aloud once you are in the room. Confirm the content fits the time, reduce it to notes you can glance at—the judgment, the numbers you must get right, and the request—then deliver the same section from those notes in your own voice. A fictional briefing contrasts a full script with speaking notes."
@@ -11,8 +11,8 @@ excerpt: "Do not take a full script into the room and read it end to end. Reduce
 canonical: https://oralo.fun/en/blog/speak-from-notes/
 translationUrl: https://oralo.fun/zh/blog/speak-from-notes/
 draftedAt: 2026-12-07
-datePublished: null
-dateModified: null
+datePublished: 2026-12-07T10:35:42+08:00
+dateModified: 2026-12-07T10:35:42+08:00
 author: null
 publisher: Oralo
 heroImage: null
