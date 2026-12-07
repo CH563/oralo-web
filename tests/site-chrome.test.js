@@ -21,7 +21,8 @@ const localized = ['zh', 'en'].flatMap(lang => [
   ['blog', `/${lang}/blog/one-minute-standup/`],
   ['blog', `/${lang}/blog/start-a-short-presentation/`],
   ['blog', `/${lang}/blog/end-a-short-presentation/`],
-  ['blog', `/${lang}/blog/cut-a-speech-to-time/`]
+  ['blog', `/${lang}/blog/cut-a-speech-to-time/`],
+  ['blog', `/${lang}/blog/speak-from-notes/`]
 ]);
 
 function chrome(html, lang) {

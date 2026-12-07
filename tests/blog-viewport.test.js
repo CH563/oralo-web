@@ -155,7 +155,7 @@ async function setViewport(page, width, height) {
 
 test('published guide pages keep the reading column inside 390px and open the 1700px contents list beside it', {timeout: 300000, skip: !chromePath ? 'Linux Chrome is unavailable; validate these viewports with the project browser workflow on macOS.' : false}, async () => {
   assert.ok(chromePath, 'Chrome is required for the viewport check');
-  const articles = ['on-camera-update', 'one-minute-standup', 'start-a-short-presentation', 'end-a-short-presentation', 'cut-a-speech-to-time'];
+  const articles = ['on-camera-update', 'one-minute-standup', 'start-a-short-presentation', 'end-a-short-presentation', 'cut-a-speech-to-time', 'speak-from-notes'];
   const server = await startServer();
   const profile = mkdtempSync(path.join(tmpdir(), 'oralo-chrome-'));
   const port = await freePort();
