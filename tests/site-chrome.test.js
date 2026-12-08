@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync, readdirSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 
 const read = file => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
@@ -111,6 +111,46 @@ test('shared navigation and footer use the current language, include Blog, and l
       assert.match(footer, new RegExp(`href="/${lang}/blog/"`));
       assert.match(footer, new RegExp(`href="/support/\\?lang=${lang}"`));
       assert.match(footer, new RegExp(`href="/privacy/\\?lang=${lang}"`));
+      assert.doesNotMatch(footer, /maczone\.app|Featured on MacZone/);
     }
+  }
+});
+
+const maczoneBadge = '<a href="https://maczone.app/apps/oralo?ref=badge" target="_blank" rel="noopener"><img src="https://maczone.app/badge.svg?theme=light" alt="Featured on MacZone" width="200" height="54" /></a>';
+
+test('MacZone badge is only in the Chinese and English homepage footers', () => {
+  const homes = new Set(['public/zh/index.html', 'public/en/index.html']);
+  const files = readdirSync(new URL('../public', import.meta.url), {recursive: true})
+    .map(name => `public/${String(name).split(/[\\/]/).join('/')}`)
+    .filter(file => file.endsWith('.html'));
+  assert.ok(files.includes('public/zh/index.html'));
+  assert.ok(files.includes('public/en/index.html'));
+  assert.ok(files.includes('public/index.html'));
+  assert.ok(files.some(file => file.includes('/blog/')));
+  assert.ok(files.includes('public/support/index.html'));
+  assert.ok(files.includes('public/privacy/index.html'));
+  for (const file of files) {
+    const html = read(file);
+    const footers = [...html.matchAll(/<footer class="footer[\s\S]*?<\/footer>/g)].map(match => match[0]);
+    const outside = footers.reduce((page, footer) => page.replace(footer, ''), html);
+    if (homes.has(file)) {
+      assert.equal(footers.length, 1, file);
+      assert.equal(footers[0].includes(maczoneBadge), true, file);
+      assert.equal(footers[0].split(maczoneBadge).length - 1, 1, file);
+      assert.equal(outside.includes('maczone.app'), false, file);
+    } else {
+      assert.equal(html.includes('maczone.app'), false, file);
+      assert.equal(html.includes('Featured on MacZone'), false, file);
+    }
+  }
+
+  const policies = JSON.parse(read('vercel.json')).headers.filter(entry => entry.headers.some(header => header.key === 'Content-Security-Policy'));
+  const homepage = policies.find(entry => entry.source === '/:lang(zh|en)(/)?');
+  assert.ok(homepage);
+  const homepagePolicy = homepage.headers.find(header => header.key === 'Content-Security-Policy').value;
+  assert.match(homepagePolicy, /img-src 'self' data: https:\/\/www\.googletagmanager\.com https:\/\/\*\.google-analytics\.com https:\/\/maczone\.app;/);
+  for (const entry of policies) {
+    if (entry === homepage) continue;
+    assert.equal(entry.headers.find(header => header.key === 'Content-Security-Policy').value.includes('maczone.app'), false, entry.source);
   }
 });
