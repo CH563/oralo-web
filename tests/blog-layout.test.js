@@ -23,7 +23,9 @@ const articles = [
   'public/zh/blog/cut-a-speech-to-time/index.html',
   'public/en/blog/cut-a-speech-to-time/index.html',
   'public/zh/blog/speak-from-notes/index.html',
-  'public/en/blog/speak-from-notes/index.html'
+  'public/en/blog/speak-from-notes/index.html',
+  'public/zh/blog/replace-um-with-a-pause/index.html',
+  'public/en/blog/replace-um-with-a-pause/index.html'
 ];
 
 test('blog pages use the shared site column instead of a narrower reading measure', () => {
@@ -102,7 +104,8 @@ test('the shared blog index uses the site column and keeps the published card or
         '/zh/blog/teleprompter-for-zoom/',
         '/zh/blog/end-a-short-presentation/',
         '/zh/blog/cut-a-speech-to-time/',
-        '/zh/blog/speak-from-notes/'
+        '/zh/blog/speak-from-notes/',
+        '/zh/blog/replace-um-with-a-pause/'
       ]);
     } else {
       assert.deepEqual(hrefs, [
@@ -118,7 +121,8 @@ test('the shared blog index uses the site column and keeps the published card or
         '/en/blog/teleprompter-for-zoom/',
         '/en/blog/end-a-short-presentation/',
         '/en/blog/cut-a-speech-to-time/',
-        '/en/blog/speak-from-notes/'
+        '/en/blog/speak-from-notes/',
+        '/en/blog/replace-um-with-a-pause/'
       ]);
     }
   }
