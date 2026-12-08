@@ -28,6 +28,15 @@
       ]
     },
     {
+      "source": "/:lang(zh|en)(/)?",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://maczone.app; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+        }
+      ]
+    },
+    {
       "source": "/(zh|en)/tools/speech-length(.*)",
       "headers": [
         {

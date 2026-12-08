@@ -107,7 +107,7 @@ test('all published routes load exactly one local analytics entry point; drafts 
 });
 test('CSP allows only tag and collection hosts alongside existing local resources',()=>{
   const rules=JSON.parse(read('vercel.json')).headers.flatMap(r=>r.headers).filter(h=>h.key==='Content-Security-Policy');
-  assert.equal(rules.length,6);
+  assert.equal(rules.length,7);
   for(const {value} of rules){
     const directives=Object.fromEntries(value.split(';').filter(s=>s.trim()).map(s=>{const [name,...sources]=s.trim().split(/\s+/);return [name,sources];}));
     assert.deepEqual(directives['script-src'],["'self'",'https://www.googletagmanager.com']);
