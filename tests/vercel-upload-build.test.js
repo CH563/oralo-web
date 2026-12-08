@@ -192,9 +192,15 @@ test('the Vercel upload keeps every file npm run build imports and still builds'
       assert.match(notes, /https:\/\/apps\.apple\.com\/app\/oralo-ai-teleprompter\/id6835449605/);
       assert.doesNotMatch(notes, /apps\.apple\.com[^"']*\?/);
       const pause = readFileSync(path.join(directory, `public/${lang}/blog/replace-um-with-a-pause/index.html`), 'utf8');
-      assert.doesNotMatch(pause, /noindex, nofollow|blog-draft-banner|已测试成功|\bnull\b|status: draft|platform=mac|platform=macos|\?mt=12|talk-slower|dingtalk|<time\b|datePublished|dateModified|blog-byline|LiWen Chen/);
+      assert.doesNotMatch(pause, /noindex, nofollow|blog-draft-banner|已测试成功|\bnull\b|status: draft|platform=mac|platform=macos|\?mt=12|talk-slower|dingtalk/);
+      assert.ok(pause.includes('2026-12-08T11:38:09+08:00'));
+      assert.match(pause, /LiWen Chen/);
+      assert.ok(pause.includes('<time datetime="2026-12-08T11:38:09+08:00">'));
+      assert.match(pause, /src="\/assets\/liwen-chen.jpg"/);
+      assert.match(pause, /https:\/\/x\.com\/LiWen563/);
+      assert.match(pause, /https:\/\/github\.com\/CH563"/);
       assert.match(pause, /data-content-status="published"/);
-      assert.match(pause, /data-review-status="pending-editorial-review"/);
+      assert.match(pause, /data-review-status="approved"/);
       assert.match(pause, /data-drafted-at="2026-12-08"/);
       assert.doesNotMatch(pause, /<time datetime="2026-12-08">/);
       assert.match(pause, /https:\/\/apps\.apple\.com\/app\/oralo-ai-teleprompter\/id6835449605/);

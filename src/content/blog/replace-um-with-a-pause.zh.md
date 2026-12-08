@@ -3,7 +3,7 @@ contentId: replace-um-with-a-pause
 locale: zh-Hans
 slug: replace-um-with-a-pause
 status: published
-reviewStatus: pending-editorial-review
+reviewStatus: approved
 title: "汇报时嘴里的「嗯」「那个」，怎样换成停顿"
 seoTitle: "汇报时总说「嗯」「那个」：先标出空隙，再把下一句的开头写在眼前 · Oralo"
 description: "「嗯」「那个」常常出现在上一句已经说完、下一句还没找到的空隙里。先出声讲一遍，标出这些声音出现的位置，再在那里写下下一句的开头，并把空隙留成不发声的停顿。用一段虚构说明对照改前和改后的稿。"
@@ -11,8 +11,8 @@ excerpt: "不要靠临场提醒自己「别嗯」。先标出「嗯」「那个�
 canonical: https://oralo.fun/zh/blog/replace-um-with-a-pause/
 translationUrl: https://oralo.fun/en/blog/replace-um-with-a-pause/
 draftedAt: 2026-12-08
-datePublished: null
-dateModified: null
+datePublished: 2026-12-08T11:38:09+08:00
+dateModified: 2026-12-08T11:38:09+08:00
 author: null
 publisher: Oralo
 heroImage: null

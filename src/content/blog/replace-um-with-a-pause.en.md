@@ -3,7 +3,7 @@ contentId: replace-um-with-a-pause
 locale: en
 slug: replace-um-with-a-pause
 status: published
-reviewStatus: pending-editorial-review
+reviewStatus: approved
 title: "How to replace “um” with a pause in a work update"
 seoTitle: "How to stop saying “um” in a presentation: mark the gap and keep the next line in view · Oralo"
 description: "“Um” often fills the gap after one sentence ends and before the next one is ready. Speak the section once, mark those gaps, write the opening words of the next line there, and leave the gap silent. A fictional briefing contrasts a draft with fillers and the same draft with marked pauses."
@@ -11,8 +11,8 @@ excerpt: "Do not rely on telling yourself not to say “um.” Mark the gap wher
 canonical: https://oralo.fun/en/blog/replace-um-with-a-pause/
 translationUrl: https://oralo.fun/zh/blog/replace-um-with-a-pause/
 draftedAt: 2026-12-08
-datePublished: null
-dateModified: null
+datePublished: 2026-12-08T11:38:09+08:00
+dateModified: 2026-12-08T11:38:09+08:00
 author: null
 publisher: Oralo
 heroImage: null

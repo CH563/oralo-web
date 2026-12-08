@@ -200,25 +200,35 @@ test('the speak-from-notes pages name LiWen Chen and show the Shanghai publicati
   }
 });
 
-test('the replace-um-with-a-pause pages stay undated and unnamed until editorial review', () => {
+test('the replace-um-with-a-pause pages name LiWen Chen and show the Shanghai publication time', () => {
+  const iso = '2026-12-08T11:38:09+08:00';
   for (const [lang, title] of [
     ['zh', '汇报时嘴里的「嗯」「那个」，怎样换成停顿'],
     ['en', 'How to replace “um” with a pause in a work update']
   ]) {
     const html = read(`public/${lang}/blog/replace-um-with-a-pause/index.html`).toString();
     const visible = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '');
+    const label = publicationLabel(iso, lang);
+    assert.ok(visible.includes(publisherMarkup(lang)), lang);
     assert.ok(visible.includes(title), lang);
-    assert.equal(visible.includes(publisherMarkup(lang)), false, lang);
-    assert.doesNotMatch(visible, /<time\b|blog-byline|blog-dates|LiWen Chen|liwen-chen/, lang);
+    const times = [...visible.matchAll(/<time datetime="([^"]+)">([^<]+)<\/time>/g)];
+    assert.deepEqual(times.map(match => [match[1], match[2]]), [[iso, label], [iso, label]], lang);
+    for (const match of times) assert.doesNotMatch(match[2], /\+08:00|CST|UTC|GMT|时区/);
     assert.match(html, /data-drafted-at="2026-12-08"/);
-    assert.match(html, /data-review-status="pending-editorial-review"/);
-    assert.doesNotMatch(html, /<time datetime="2026-12-08">|datePublished|dateModified/);
+    assert.match(html, /data-review-status="approved"/);
+    assert.doesNotMatch(html, /<time datetime="2026-12-08">/);
     const graph = JSON.parse(html.match(/<script id="site-structured-data" type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
     const posting = graph['@graph'].find(node => node['@type'] === 'BlogPosting');
     assert.equal(posting.headline, title);
-    assert.equal(posting.datePublished, undefined);
-    assert.equal(posting.dateModified, undefined);
-    assert.equal(posting.author, undefined);
+    assert.equal(posting.datePublished, iso);
+    assert.equal(posting.dateModified, iso);
+    assert.deepEqual(posting.author, {
+      '@type': 'Person',
+      name: 'LiWen Chen',
+      url: 'https://x.com/LiWen563',
+      image: 'https://oralo.fun/assets/liwen-chen.jpg',
+      sameAs: ['https://x.com/LiWen563', 'https://github.com/CH563']
+    });
     assert.ok(graph['@graph'].every(node => node['@type'] !== 'Person'));
   }
 });
