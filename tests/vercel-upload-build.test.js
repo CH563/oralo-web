@@ -77,6 +77,8 @@ test('the Vercel upload keeps every file npm run build imports and still builds'
       'src/content/blog/speak-from-notes.en.md',
       'src/content/blog/replace-um-with-a-pause.zh.md',
       'src/content/blog/replace-um-with-a-pause.en.md',
+      'src/content/blog/remember-a-speech-without-memorizing.zh.md',
+      'src/content/blog/remember-a-speech-without-memorizing.en.md',
       'public/zh/blog/dingtalk-window-casting-teleprompter/dingtalk-window-casting-redacted.jpg',
       'public/zh/blog/dingtalk-window-casting-teleprompter/dingtalk-window-guide.png',
       'public/zh/blog/from-slides-to-script/from-slides-to-script-demo-audience-display-and-mac-prompter.jpg',
@@ -117,7 +119,7 @@ test('the Vercel upload keeps every file npm run build imports and still builds'
     assert.match(second, /离稿发挥之后，怎样接回下一句/);
     assert.match(second, /虚构的内部分享教学示例/);
     const uploadedConfig = JSON.parse(readFileSync(path.join(directory, 'vercel.json'), 'utf8'));
-    assert.ok(uploadedConfig.headers.some(entry => entry.source === '/:lang(zh|en)/blog/:slug((?!(?:five-minute-work-update|get-back-on-script|dingtalk-window-casting-teleprompter|from-slides-to-script|on-camera-update|one-minute-standup|start-a-short-presentation|teleprompter-for-youtube|teleprompter-for-presentations|teleprompter-for-podcasts|teleprompter-for-zoom|end-a-short-presentation|cut-a-speech-to-time|speak-from-notes|replace-um-with-a-pause)(?:/|$))[a-z0-9-]+)'));
+    assert.ok(uploadedConfig.headers.some(entry => entry.source === '/:lang(zh|en)/blog/:slug((?!(?:five-minute-work-update|get-back-on-script|dingtalk-window-casting-teleprompter|from-slides-to-script|on-camera-update|one-minute-standup|start-a-short-presentation|teleprompter-for-youtube|teleprompter-for-presentations|teleprompter-for-podcasts|teleprompter-for-zoom|end-a-short-presentation|cut-a-speech-to-time|speak-from-notes|replace-um-with-a-pause|remember-a-speech-without-memorizing)(?:/|$))[a-z0-9-]+)'));
     const dingtalk = readFileSync(path.join(directory, 'public/zh/blog/dingtalk-window-casting-teleprompter/index.html'), 'utf8');
     assert.doesNotMatch(dingtalk, /noindex, nofollow/);
     assert.match(dingtalk, /2026-11-24T19:22:47\+08:00/);
@@ -207,6 +209,22 @@ test('the Vercel upload keeps every file npm run build imports and still builds'
       assert.doesNotMatch(pause, /apps\.apple\.com[^"']*\?/);
       if (lang === 'zh') assert.match(pause, /汇报时嘴里的「嗯」「那个」，怎样换成停顿/);
       if (lang === 'en') assert.match(pause, /How to replace “um” with a pause in a work update/);
+      const recall = readFileSync(path.join(directory, `public/${lang}/blog/remember-a-speech-without-memorizing/index.html`), 'utf8');
+      assert.doesNotMatch(recall, /noindex, nofollow|blog-draft-banner|已测试成功|\bnull\b|status: draft|platform=mac|platform=macos|\?mt=12|talk-slower|dingtalk/);
+      assert.ok(recall.includes('2026-12-09T10:39:08+08:00'));
+      assert.match(recall, /LiWen Chen/);
+      assert.ok(recall.includes('<time datetime="2026-12-09T10:39:08+08:00">'));
+      assert.match(recall, /src="\/assets\/liwen-chen.jpg"/);
+      assert.match(recall, /https:\/\/x\.com\/LiWen563/);
+      assert.match(recall, /https:\/\/github\.com\/CH563"/);
+      assert.match(recall, /data-content-status="published"/);
+      assert.match(recall, /data-review-status="approved"/);
+      assert.match(recall, /data-drafted-at="2026-12-09"/);
+      assert.doesNotMatch(recall, /<time datetime="2026-12-09">/);
+      assert.match(recall, /https:\/\/apps\.apple\.com\/app\/oralo-ai-teleprompter\/id6835449605/);
+      assert.doesNotMatch(recall, /apps\.apple\.com[^"']*\?/);
+      if (lang === 'zh') assert.match(recall, /演讲前想把稿子背下来，不如先记住顺序：用回忆卡和遮稿回想来排练/);
+      if (lang === 'en') assert.match(recall, /How to remember a speech without memorizing every line: recall cards and covered-script practice/);
     }
   } finally {
     rmSync(directory, {recursive: true, force: true});
