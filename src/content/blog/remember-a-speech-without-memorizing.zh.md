@@ -2,8 +2,8 @@
 contentId: remember-a-speech-without-memorizing
 locale: zh-Hans
 slug: remember-a-speech-without-memorizing
-status: draft
-reviewStatus: pending-editorial-review
+status: published
+reviewStatus: approved
 title: "演讲前想把稿子背下来，不如先记住顺序：用回忆卡和遮稿回想来排练"
 seoTitle: "演讲前想背稿？先记住顺序，再用遮稿回想检查 · Oralo"
 description: "与其在演讲前把整篇稿逐字背下来，不如先把要讲的事分成几段，记住各段顺序和每段的开头，再用遮住稿子、只看回忆卡的方式出声讲一遍，检查哪一段想不起来。用一段虚构的试点说明对照逐字背诵稿和回忆卡。"
@@ -11,8 +11,8 @@ excerpt: "背下每一句，不等于记住了要讲的顺序。先分段、写�
 canonical: https://oralo.fun/zh/blog/remember-a-speech-without-memorizing/
 translationUrl: https://oralo.fun/en/blog/remember-a-speech-without-memorizing/
 draftedAt: 2026-12-09
-datePublished: null
-dateModified: null
+datePublished: 2026-12-09T10:39:08+08:00
+dateModified: 2026-12-09T10:39:08+08:00
 author: null
 publisher: Oralo
 heroImage: null

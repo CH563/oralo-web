@@ -2,8 +2,8 @@
 contentId: remember-a-speech-without-memorizing
 locale: en
 slug: remember-a-speech-without-memorizing
-status: draft
-reviewStatus: pending-editorial-review
+status: published
+reviewStatus: approved
 title: "How to remember a speech without memorizing every line: recall cards and covered-script practice"
 seoTitle: "How to remember a speech without memorizing it word for word · Oralo"
 description: "Instead of memorizing a whole script word for word before a talk, split what you will say into a few parts, learn their order and the opening line of each, then cover the script and speak from a short recall card to find which part you cannot get to. A fictional pilot announcement contrasts a script meant for memorizing with a recall card."
@@ -11,8 +11,8 @@ excerpt: "Knowing every sentence is not the same as knowing the order. Split the
 canonical: https://oralo.fun/en/blog/remember-a-speech-without-memorizing/
 translationUrl: https://oralo.fun/zh/blog/remember-a-speech-without-memorizing/
 draftedAt: 2026-12-09
-datePublished: null
-dateModified: null
+datePublished: 2026-12-09T10:39:08+08:00
+dateModified: 2026-12-09T10:39:08+08:00
 author: null
 publisher: Oralo
 heroImage: null
