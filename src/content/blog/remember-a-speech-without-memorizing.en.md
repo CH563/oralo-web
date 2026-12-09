@@ -20,7 +20,7 @@ heroImage: null
 
 # How to remember a speech without memorizing every line: recall cards and covered-script practice
 
-A day or two before a work update, many people start reading the script again and again, hoping to memorize all of it. At the desk it feels familiar. In front of people, the stall often comes at "what comes next?" The problem is often not one forgotten sentence. It is that the order of the parts was never practiced on its own. Reading the script word for word trains you to recognize the text. It does not train you to bring up the next part when the text is not in front of you.
+A day or two before a work update, many people start reading the script again and again, hoping to memorize all of it. At the desk it feels familiar. In front of people, the stall often comes at “what comes next?” The problem is often not one forgotten sentence. It is that the order of the parts was never practiced on its own. Reading the script word for word trains you to recognize the text. It does not train you to bring up the next part when the text is not in front of you.
 
 A lighter approach is to shrink what you have to remember. Do not memorize the exact wording of every sentence. Remember the parts of the talk, the order of those parts, and the line each part starts with. Mark separately the few sentences that must be said exactly, such as a precise number, wording that cannot be paraphrased, or a request. Then cover the script, keep only this recall card in view, and speak the talk once to see which part you cannot get to.
 
@@ -43,10 +43,10 @@ This is not the same as turning a full script into notes for the room. Speaking 
 ## Split the script into parts and make a recall card
 
 1. **Read the full script aloud once and split it by idea.** Each part covers one thing. If a part holds two things, split it.
-2. **Give each part a short label.** For example, "What to confirm," "Why," and "The request." The labels help you remember the order. Do not read them aloud.
+2. **Give each part a short label.** For example, “What to confirm,” “Why,” and “The request.” The labels help you remember the order. Do not read them aloud.
 3. **Write one opening line for each part.** Use the way you normally start speaking, short enough to glance at and continue.
 4. **Mark what must be said exactly.** Write numbers, dates, names, and requests the way you plan to say them. If you are unsure how to pronounce a word, write the pinyin or phonetic spelling beside it and check it once before you speak.
-5. **After each part, write "Next:" and the next label.** This is for practicing the handoff between parts.
+5. **After each part, write “Next:” and the next label.** This is for practicing the handoff between parts.
 
 Keep the full script after the card is done. Use it to check whether what you recalled left out the judgment, a number, or the request.
 
@@ -56,9 +56,9 @@ The following is a teaching example, not a real project or a real meeting record
 
 **A full script someone might try to memorize word for word:**
 
-> Hi everyone, I want to share one thing today. Starting next Wednesday, we plan to pilot a new onboarding checklist with the support team and the delivery team, and the pilot will run for two weeks. We are making this change because new colleagues told us last month that the material they needed in their first week was spread across several documents, and they often had to ask where to find it. After the pilot, we will use feedback from these two teams to decide whether to roll it out to other teams. So I would like the two team leads to confirm their team's contact by this Friday, so we can send the checklist to them in advance.
+> Hi everyone, I want to share one thing today. Starting next Wednesday, we plan to pilot a new onboarding checklist with the support team and the delivery team, and the pilot will run for two weeks. We are making this change because new colleagues told us last month that the material they needed in their first week was spread across several documents, and they often had to ask where to find it. After the pilot, we will use feedback from these two teams to decide whether to roll it out to other teams. So I would like the two team leads to confirm their team’s contact by this Friday, so we can send the checklist to them in advance.
 
-**A recall card organized by part (labels and "Next" lines are not read aloud):**
+**A recall card organized by part (labels and “Next” lines are not read aloud):**
 
 > **1 What to confirm**
 > Opening line: One thing to confirm today: the new onboarding checklist starts its pilot next Wednesday.
@@ -76,18 +76,18 @@ The following is a teaching example, not a real project or a real meeting record
 >
 > **4 The request**
 > Opening line: I would like the two team leads to confirm their contacts.
-> Must be exact: by this Friday; both leads; each team's contact.
+> Must be exact: by this Friday; both leads; each team’s contact.
 
-The recall card does not drop anything you need to say, and it does not ask you to memorize every word of the full script. It shrinks what you remember to the order of four parts, the opening line of each part, and a few items that must be exact. You can add the detail after "feedback from new colleagues last month" in your own words. When you have finished that aside, use the opening line of part 3 to return to the planned order. For getting back after you go off script, see [How to find your next line after you go off script](https://oralo.fun/en/blog/get-back-on-script/).
+The recall card does not drop anything you need to say, and it does not ask you to memorize every word of the full script. It shrinks what you remember to the order of four parts, the opening line of each part, and a few items that must be exact. You can add the detail after “feedback from new colleagues last month” in your own words. When you have finished that aside, use the opening line of part 3 to return to the planned order. For getting back after you go off script, see [How to find your next line after you go off script](https://oralo.fun/en/blog/get-back-on-script/).
 
 ## Cover the script and speak once from the recall card
 
 Reading the recall card silently will not tell you whether you can keep the order when the full script is hidden. Practice this way:
 
 1. **Cover the full script and keep only the recall card.** Turn the script over, or put it in another window.
-2. **Speak in the order on the card.** Start each part from its opening line and expand in your own words. When you reach "Next," say the next label first, then continue.
+2. **Speak in the order on the card.** Start each part from its opening line and expand in your own words. When you reach “Next,” say the next label first, then continue.
 3. **Uncover the full script and check.** Check only three things: whether all four parts were covered, whether the order was right, and whether the exact numbers and the request were correct.
-4. **Change only the line where you got stuck.** If you cannot recall a part, do not copy that whole paragraph back onto the card. Make that part's opening line more specific, or make the "Next" line clearer, and try again with the script covered.
+4. **Change only the line where you got stuck.** If you cannot recall a part, do not copy that whole paragraph back onto the card. Make that part’s opening line more specific, or make the “Next” line clearer, and try again with the script covered.
 5. **Start from a different part once.** Begin at part 2 or part 3 and see whether you can continue from there. After an interruption or a question, you often have to continue from the middle.
 
 You do not need a score for how much you remembered. Noting which part you could not reach is more useful than estimating a percentage.
@@ -111,7 +111,7 @@ Voice following is designed to wait when you pause: it waits when you stop, and 
 
 If you are speaking to camera, keep the prompt short enough that you still have time to look at the lens. See [How to prepare a script you can deliver to the camera](https://oralo.fun/en/blog/on-camera-update/).
 
-To rehearse with the script covered, in regions where the app is available, open [Oralo on the App Store](https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605). This is an ordinary download link; it does not send the script from the article or the web tools to the app. Under the same Apple Account, one get can be used on iPhone, iPad, and Mac, where available (follow the store's universal-purchase wording). Scripts stay on the device and do not sync automatically. Availability follows the App Store in your region. Oralo is not yet available on the App Store in mainland China, because the required filing is not complete.
+To rehearse with the script covered, in regions where the app is available, open [Oralo on the App Store](https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605). This is an ordinary download link; it does not send the script from the article or the web tools to the app. Under the same Apple Account, one get can be used on iPhone, iPad, and Mac, where available (follow the store’s universal-purchase wording). Scripts stay on the device and do not sync automatically. Availability follows the App Store in your region. Oralo is not yet available on the App Store in mainland China, because the required filing is not complete.
 
 ## Questions that come up in practice
 
@@ -121,7 +121,7 @@ This article does not promise that you will remember a script within a set time.
 
 ### Some sentences have to be word for word. What then?
 
-Mark those sentences on the recall card as "must be exact," and write them the way you will say them, such as a precise number, fixed wording, or a request. Require exact wording only for those lines. Say the rest in your own words.
+Mark those sentences on the recall card as “must be exact,” and write them the way you will say them, such as a precise number, fixed wording, or a request. Require exact wording only for those lines. Say the rest in your own words.
 
 ### How is this different from speaking from notes?
 
@@ -130,3 +130,4 @@ Speaking from notes is about not reading the whole script line by line in the ro
 ### Can a teleprompter help me memorize my script?
 
 Do not read it that way. A teleprompter puts the text in front of you so you can see the next line. It does not remember the content for you, and it does not tell you how much you remembered. Covered-script practice checks whether you can deliver the parts in order without the full script. If prompts are allowed in the room, the recall card and the script only make it easier to pick up the next part.
+

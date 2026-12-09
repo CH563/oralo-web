@@ -168,6 +168,7 @@ test('the reviewed blog indexes and first article are public, and other blog URL
     'get-back-on-script.en.md', 'get-back-on-script.zh.md',
     'on-camera-update.en.md', 'on-camera-update.zh.md',
     'one-minute-standup.en.md', 'one-minute-standup.zh.md',
+    'remember-a-speech-without-memorizing.en.md', 'remember-a-speech-without-memorizing.zh.md',
     'replace-um-with-a-pause.en.md', 'replace-um-with-a-pause.zh.md',
     'speak-from-notes.en.md', 'speak-from-notes.zh.md',
     'start-a-short-presentation.en.md', 'start-a-short-presentation.zh.md',
