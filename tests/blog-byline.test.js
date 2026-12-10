@@ -235,6 +235,7 @@ test('the remember-a-speech-without-memorizing pages name LiWen Chen and show th
 
 test('the pronunciation-notes-for-your-script pages name LiWen Chen and show the Shanghai publication time', () => {
   const iso = '2026-12-10T11:18:38+08:00';
+  const modified = '2026-12-10T17:06:43+08:00';
   for (const [lang, title] of [
     ['zh', '汇报前拿不准的读音，怎样在稿上标出来：人名、多音字和英文术语'],
     ['en', 'How to mark pronunciation in your script: names, tricky words, and acronyms before a presentation']
@@ -242,10 +243,11 @@ test('the pronunciation-notes-for-your-script pages name LiWen Chen and show the
     const html = read(`public/${lang}/blog/pronunciation-notes-for-your-script/index.html`).toString();
     const visible = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '');
     const label = publicationLabel(iso, lang);
+    const modifiedLabel = publicationLabel(modified, lang);
     assert.ok(visible.includes(publisherMarkup(lang)), lang);
     assert.ok(visible.includes(title), lang);
     const times = [...visible.matchAll(/<time datetime="([^"]+)">([^<]+)<\/time>/g)];
-    assert.deepEqual(times.map(match => [match[1], match[2]]), [[iso, label], [iso, label]], lang);
+    assert.deepEqual(times.map(match => [match[1], match[2]]), [[iso, label], [modified, modifiedLabel]], lang);
     for (const match of times) assert.doesNotMatch(match[2], /\+08:00|CST|UTC|GMT|时区/);
     assert.match(html, /data-drafted-at="2026-12-10"/);
     assert.match(html, /data-review-status="approved"/);
@@ -254,7 +256,7 @@ test('the pronunciation-notes-for-your-script pages name LiWen Chen and show the
     const posting = graph['@graph'].find(node => node['@type'] === 'BlogPosting');
     assert.equal(posting.headline, title);
     assert.equal(posting.datePublished, iso);
-    assert.equal(posting.dateModified, iso);
+    assert.equal(posting.dateModified, modified);
     assert.deepEqual(posting.author, {
       '@type': 'Person',
       name: 'LiWen Chen',

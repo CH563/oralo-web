@@ -12,7 +12,7 @@ canonical: https://oralo.fun/en/blog/pronunciation-notes-for-your-script/
 translationUrl: https://oralo.fun/zh/blog/pronunciation-notes-for-your-script/
 draftedAt: 2026-12-10
 datePublished: 2026-12-10T11:18:38+08:00
-dateModified: 2026-12-10T11:18:38+08:00
+dateModified: 2026-12-10T17:06:43+08:00
 author: null
 publisher: Oralo
 heroImage: null
