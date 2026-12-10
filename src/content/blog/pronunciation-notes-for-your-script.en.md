@@ -35,10 +35,10 @@ Start by finding the words:
 1. **Read the whole script aloud once, at close to your usual pace.** Silent reading will not show you where you hesitate, because it does not reveal which sound you got stuck on.
 2. **Each time you pause, restart a word, or feel a hitch, underline that word.** Do not look up the pronunciation yet. Finish the pass first so you do not break your rhythm.
 3. **After the pass, look back at the underlined words and sort them.** Common groups are:
-   - **People’s names and place names.** Especially names the person pronounces in a particular way, or names from a language you do not use every day.
-   - **Words with more than one pronunciation.** The same spelling can be said differently depending on meaning or part of speech.
-   - **Technical terms, product names, and acronyms.** Some are read as a word, some letter by letter, and a team may have its own habit.
-   - **Numbers, units, and symbols.** For example, how to say “1.5M”, or whether “Q4” is “Q four” or “the fourth quarter.”
+- **People’s names and place names.** Especially names the person pronounces in a particular way, or names from a language you do not use every day.
+- **Words with more than one pronunciation.** The same spelling can be said differently depending on meaning or part of speech.
+- **Technical terms, product names, and acronyms.** Some are read as a word, some letter by letter, and a team may have its own habit.
+- **Numbers, units, and symbols.** For example, how to say “1.5M”, or whether “Q4” is “Q four” or “the fourth quarter.”
 
 Usually there are not many underlined words. If a two- or three-minute script has a dozen, start with the ones in key sentences: names, a term in your conclusion, a number in your request. The rest can wait for a later rehearsal.
 
