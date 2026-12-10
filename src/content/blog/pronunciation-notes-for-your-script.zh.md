@@ -2,8 +2,8 @@
 contentId: pronunciation-notes-for-your-script
 locale: zh-Hans
 slug: pronunciation-notes-for-your-script
-status: draft
-reviewStatus: pending-editorial-review
+status: published
+reviewStatus: approved
 title: "汇报前拿不准的读音，怎样在稿上标出来：人名、多音字和英文术语"
 seoTitle: "汇报前给讲稿标读音：人名、多音字和英文术语 · Oralo"
 description: "讲稿里的人名、多音字、英文术语和缩写，常常是开口时最容易犹豫的地方。先出声读一遍找出这些词，确认你打算采用的读法，只给这几处写上拼音或读法提示，再把含这些词的句子单独练一遍。用一段虚构的进度汇报对照标注前后的稿子。"
@@ -11,8 +11,8 @@ excerpt: "不要给整篇稿注音。先找出开口会犹豫的人名、多音�
 canonical: https://oralo.fun/zh/blog/pronunciation-notes-for-your-script/
 translationUrl: https://oralo.fun/en/blog/pronunciation-notes-for-your-script/
 draftedAt: 2026-12-10
-datePublished: null
-dateModified: null
+datePublished: 2026-12-10T11:18:38+08:00
+dateModified: 2026-12-10T11:18:38+08:00
 author: null
 publisher: Oralo
 heroImage: null

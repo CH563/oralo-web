@@ -2,8 +2,8 @@
 contentId: pronunciation-notes-for-your-script
 locale: en
 slug: pronunciation-notes-for-your-script
-status: draft
-reviewStatus: pending-editorial-review
+status: published
+reviewStatus: approved
 title: "How to mark pronunciation in your script: names, tricky words, and acronyms before a presentation"
 seoTitle: "How to mark pronunciation in your script before a presentation · Oralo"
 description: "Names, unfamiliar terms, and acronyms are often where you hesitate mid-sentence. Read the script aloud once to find those words, decide which pronunciation you will use, add a short pronunciation note only at those spots, and rehearse just the sentences that contain them. A fictional progress update compares an unmarked script with a lightly annotated one."
@@ -11,8 +11,8 @@ excerpt: "Do not add pronunciation notes to the whole script. Find the names, te
 canonical: https://oralo.fun/en/blog/pronunciation-notes-for-your-script/
 translationUrl: https://oralo.fun/zh/blog/pronunciation-notes-for-your-script/
 draftedAt: 2026-12-10
-datePublished: null
-dateModified: null
+datePublished: 2026-12-10T11:18:38+08:00
+dateModified: 2026-12-10T11:18:38+08:00
 author: null
 publisher: Oralo
 heroImage: null
