@@ -1867,7 +1867,7 @@ test('the pronunciation-notes-for-your-script article is published with its Shan
   const store = 'https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605';
   const copy = {
     zh: {
-      hash: '99baa90be1043c61d2e13587997864e4c2526fabe23b504a1d5002d9f03232c9',
+      hash: 'aabf0529c4b5fe1feb566777919f77691974bf7b19a03dd0f0e2424ec441b6bc',
       title: '汇报前拿不准的读音，怎样在稿上标出来：人名、多音字和英文术语',
       seoTitle: '汇报前给讲稿标读音：人名、多音字和英文术语 · Oralo',
       excerpt: '不要给整篇稿注音。先找出开口会犹豫的人名、多音字、术语和缩写，确认采用哪种读法，只标这几处，再把含这些词的句子单独出声练一遍。',
@@ -1889,7 +1889,7 @@ test('the pronunciation-notes-for-your-script article is published with its Shan
       ]
     },
     en: {
-      hash: '37a5ca7d6f114f8c854e35e1c876ed0dda1531719a9b09a3b126074e11a30ebd',
+      hash: 'b8f7660061ce00b5eb3b7c893c9e2ae7cede6b57c01167ae782f27bca3deecae',
       title: 'How to mark pronunciation in your script: names, tricky words, and acronyms before a presentation',
       seoTitle: 'How to mark pronunciation in your script before a presentation · Oralo',
       excerpt: 'Do not add pronunciation notes to the whole script. Find the names, terms, and acronyms that make you hesitate, decide how you will say them, mark only those words, and rehearse the sentences that contain them.',
