@@ -79,6 +79,8 @@ test('the Vercel upload keeps every file npm run build imports and still builds'
       'src/content/blog/replace-um-with-a-pause.en.md',
       'src/content/blog/remember-a-speech-without-memorizing.zh.md',
       'src/content/blog/remember-a-speech-without-memorizing.en.md',
+      'src/content/blog/pronunciation-notes-for-your-script.zh.md',
+      'src/content/blog/pronunciation-notes-for-your-script.en.md',
       'public/zh/blog/dingtalk-window-casting-teleprompter/dingtalk-window-casting-redacted.jpg',
       'public/zh/blog/dingtalk-window-casting-teleprompter/dingtalk-window-guide.png',
       'public/zh/blog/from-slides-to-script/from-slides-to-script-demo-audience-display-and-mac-prompter.jpg',
@@ -119,7 +121,7 @@ test('the Vercel upload keeps every file npm run build imports and still builds'
     assert.match(second, /离稿发挥之后，怎样接回下一句/);
     assert.match(second, /虚构的内部分享教学示例/);
     const uploadedConfig = JSON.parse(readFileSync(path.join(directory, 'vercel.json'), 'utf8'));
-    assert.ok(uploadedConfig.headers.some(entry => entry.source === '/:lang(zh|en)/blog/:slug((?!(?:five-minute-work-update|get-back-on-script|dingtalk-window-casting-teleprompter|from-slides-to-script|on-camera-update|one-minute-standup|start-a-short-presentation|teleprompter-for-youtube|teleprompter-for-presentations|teleprompter-for-podcasts|teleprompter-for-zoom|end-a-short-presentation|cut-a-speech-to-time|speak-from-notes|replace-um-with-a-pause|remember-a-speech-without-memorizing)(?:/|$))[a-z0-9-]+)'));
+    assert.ok(uploadedConfig.headers.some(entry => entry.source === '/:lang(zh|en)/blog/:slug((?!(?:five-minute-work-update|get-back-on-script|dingtalk-window-casting-teleprompter|from-slides-to-script|on-camera-update|one-minute-standup|start-a-short-presentation|teleprompter-for-youtube|teleprompter-for-presentations|teleprompter-for-podcasts|teleprompter-for-zoom|end-a-short-presentation|cut-a-speech-to-time|speak-from-notes|replace-um-with-a-pause|remember-a-speech-without-memorizing|pronunciation-notes-for-your-script)(?:/|$))[a-z0-9-]+)'));
     const dingtalk = readFileSync(path.join(directory, 'public/zh/blog/dingtalk-window-casting-teleprompter/index.html'), 'utf8');
     assert.doesNotMatch(dingtalk, /noindex, nofollow/);
     assert.match(dingtalk, /2026-11-24T19:22:47\+08:00/);
@@ -225,6 +227,22 @@ test('the Vercel upload keeps every file npm run build imports and still builds'
       assert.doesNotMatch(recall, /apps\.apple\.com[^"']*\?/);
       if (lang === 'zh') assert.match(recall, /演讲前想把稿子背下来，不如先记住顺序：用回忆卡和遮稿回想来排练/);
       if (lang === 'en') assert.match(recall, /How to remember a speech without memorizing every line: recall cards and covered-script practice/);
+      const pronunciation = readFileSync(path.join(directory, `public/${lang}/blog/pronunciation-notes-for-your-script/index.html`), 'utf8');
+      assert.doesNotMatch(pronunciation, /noindex, nofollow|blog-draft-banner|已测试成功|\bnull\b|status: draft|platform=mac|platform=macos|\?mt=12|talk-slower|dingtalk/);
+      assert.ok(pronunciation.includes('2026-12-10T11:18:38+08:00'));
+      assert.match(pronunciation, /LiWen Chen/);
+      assert.ok(pronunciation.includes('<time datetime="2026-12-10T11:18:38+08:00">'));
+      assert.match(pronunciation, /src="\/assets\/liwen-chen.jpg"/);
+      assert.match(pronunciation, /https:\/\/x\.com\/LiWen563/);
+      assert.match(pronunciation, /https:\/\/github\.com\/CH563"/);
+      assert.match(pronunciation, /data-content-status="published"/);
+      assert.match(pronunciation, /data-review-status="approved"/);
+      assert.match(pronunciation, /data-drafted-at="2026-12-10"/);
+      assert.doesNotMatch(pronunciation, /<time datetime="2026-12-10">/);
+      assert.match(pronunciation, /https:\/\/apps\.apple\.com\/app\/oralo-ai-teleprompter\/id6835449605/);
+      assert.doesNotMatch(pronunciation, /apps\.apple\.com[^"']*\?/);
+      if (lang === 'zh') assert.match(pronunciation, /汇报前拿不准的读音，怎样在稿上标出来：人名、多音字和英文术语/);
+      if (lang === 'en') assert.match(pronunciation, /How to mark pronunciation in your script: names, tricky words, and acronyms before a presentation/);
     }
   } finally {
     rmSync(directory, {recursive: true, force: true});

@@ -92,7 +92,7 @@ test('local, preview and draft pages cannot initialize analytics; blocked storag
 });
 test('all published routes load exactly one local analytics entry point; drafts and root redirect do not',()=>{
   const paths=[...read('public/sitemap.xml').matchAll(/<loc>https:\/\/oralo.fun([^<]*)<\/loc>/g)].map(m=>m[1]);
-  assert.equal(paths.length,51);
+  assert.equal(paths.length,53);
   for(const path of paths){
     const html=read(`public${path}index.html`);
     assert.equal((html.match(/src="\/analytics.js"/g)||[]).length,1,path);

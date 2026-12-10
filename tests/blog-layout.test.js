@@ -27,7 +27,9 @@ const articles = [
   'public/zh/blog/replace-um-with-a-pause/index.html',
   'public/en/blog/replace-um-with-a-pause/index.html',
   'public/zh/blog/remember-a-speech-without-memorizing/index.html',
-  'public/en/blog/remember-a-speech-without-memorizing/index.html'
+  'public/en/blog/remember-a-speech-without-memorizing/index.html',
+  'public/zh/blog/pronunciation-notes-for-your-script/index.html',
+  'public/en/blog/pronunciation-notes-for-your-script/index.html'
 ];
 
 test('blog pages use the shared site column instead of a narrower reading measure', () => {
@@ -108,7 +110,8 @@ test('the shared blog index uses the site column and keeps the published card or
         '/zh/blog/cut-a-speech-to-time/',
         '/zh/blog/speak-from-notes/',
         '/zh/blog/replace-um-with-a-pause/',
-        '/zh/blog/remember-a-speech-without-memorizing/'
+        '/zh/blog/remember-a-speech-without-memorizing/',
+        '/zh/blog/pronunciation-notes-for-your-script/'
       ]);
     } else {
       assert.deepEqual(hrefs, [
@@ -126,7 +129,8 @@ test('the shared blog index uses the site column and keeps the published card or
         '/en/blog/cut-a-speech-to-time/',
         '/en/blog/speak-from-notes/',
         '/en/blog/replace-um-with-a-pause/',
-        '/en/blog/remember-a-speech-without-memorizing/'
+        '/en/blog/remember-a-speech-without-memorizing/',
+        '/en/blog/pronunciation-notes-for-your-script/'
       ]);
     }
   }
