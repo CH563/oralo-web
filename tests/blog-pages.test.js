@@ -33,6 +33,8 @@ const recallPublishedAt = '2026-12-09T10:39:08+08:00';
 const recallPublishedPattern = recallPublishedAt.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const pronunciationPublishedAt = '2026-12-10T11:18:38+08:00';
 const pronunciationPublishedPattern = pronunciationPublishedAt.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const pronunciationModifiedAt = '2026-12-10T17:06:43+08:00';
+const pronunciationModifiedPattern = pronunciationModifiedAt.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const publishedSlugs = ['five-minute-work-update', 'get-back-on-script', 'dingtalk-window-casting-teleprompter', 'from-slides-to-script', 'on-camera-update', 'one-minute-standup', 'start-a-short-presentation', 'teleprompter-for-podcasts', 'teleprompter-for-presentations', 'teleprompter-for-youtube', 'teleprompter-for-zoom', 'end-a-short-presentation', 'cut-a-speech-to-time', 'speak-from-notes', 'replace-um-with-a-pause', 'remember-a-speech-without-memorizing', 'pronunciation-notes-for-your-script'];
 const draftSlugHeader = '/:lang(zh|en)/blog/:slug((?!(?:five-minute-work-update|get-back-on-script|dingtalk-window-casting-teleprompter|from-slides-to-script|on-camera-update|one-minute-standup|start-a-short-presentation|teleprompter-for-youtube|teleprompter-for-presentations|teleprompter-for-podcasts|teleprompter-for-zoom|end-a-short-presentation|cut-a-speech-to-time|speak-from-notes|replace-um-with-a-pause|remember-a-speech-without-memorizing|pronunciation-notes-for-your-script)(?:/|$))[a-z0-9-]+)';
 
@@ -1867,7 +1869,7 @@ test('the pronunciation-notes-for-your-script article is published with its Shan
   const store = 'https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605';
   const copy = {
     zh: {
-      hash: '351afa8a73ef5b4a8732dd4bafebe44124babd3d985e6fa44fed08b3a49dba07',
+      hash: 'aabf0529c4b5fe1feb566777919f77691974bf7b19a03dd0f0e2424ec441b6bc',
       title: '汇报前拿不准的读音，怎样在稿上标出来：人名、多音字和英文术语',
       seoTitle: '汇报前给讲稿标读音：人名、多音字和英文术语 · Oralo',
       excerpt: '不要给整篇稿注音。先找出开口会犹豫的人名、多音字、术语和缩写，确认采用哪种读法，只标这几处，再把含这些词的句子单独出声练一遍。',
@@ -1889,7 +1891,7 @@ test('the pronunciation-notes-for-your-script article is published with its Shan
       ]
     },
     en: {
-      hash: '9f207b189b1aabe070cb225529c71183b2b9d8850193209105f70bfc5058dcf0',
+      hash: 'b8f7660061ce00b5eb3b7c893c9e2ae7cede6b57c01167ae782f27bca3deecae',
       title: 'How to mark pronunciation in your script: names, tricky words, and acronyms before a presentation',
       seoTitle: 'How to mark pronunciation in your script before a presentation · Oralo',
       excerpt: 'Do not add pronunciation notes to the whole script. Find the names, terms, and acronyms that make you hesitate, decide how you will say them, mark only those words, and rehearse the sentences that contain them.',
@@ -1919,7 +1921,7 @@ test('the pronunciation-notes-for-your-script article is published with its Shan
     assert.match(source, /^reviewStatus: approved$/m);
     assert.match(source, /^draftedAt: 2026-12-10$/m);
     assert.match(source, new RegExp(`^datePublished: ${pronunciationPublishedPattern}$`, 'm'));
-    assert.match(source, new RegExp(`^dateModified: ${pronunciationPublishedPattern}$`, 'm'));
+    assert.match(source, new RegExp(`^dateModified: ${pronunciationModifiedPattern}$`, 'm'));
     assert.notEqual(pronunciationPublishedAt, '2026-12-10');
     assert.match(source, /^author: null$/m);
     assert.match(source, /^heroImage: null$/m);
@@ -1947,9 +1949,10 @@ test('the pronunciation-notes-for-your-script article is published with its Shan
     assert.match(article, /https:\/\/x\.com\/LiWen563/);
     assert.match(article, /https:\/\/github\.com\/CH563"/);
     const expectedLabel = publicationLabel(pronunciationPublishedAt, lang);
+    const modifiedLabel = publicationLabel(pronunciationModifiedAt, lang);
     const times = [...article.matchAll(/<time datetime="([^"]+)">([^<]+)<\/time>/g)];
-    assert.deepEqual(times.map(match => match[1]), [pronunciationPublishedAt, pronunciationPublishedAt], lang);
-    assert.deepEqual(times.map(match => match[2]), [expectedLabel, expectedLabel], lang);
+    assert.deepEqual(times.map(match => match[1]), [pronunciationPublishedAt, pronunciationModifiedAt], lang);
+    assert.deepEqual(times.map(match => match[2]), [expectedLabel, modifiedLabel], lang);
     for (const label of times.map(match => match[2])) assert.doesNotMatch(label, /\+08:00|CST|UTC|GMT|时区/);
     assert.match(article, lang === 'zh' ? /发布于/ : /Published/);
     assert.match(article, lang === 'zh' ? /更新于/ : /Updated/);
@@ -1978,7 +1981,7 @@ test('the pronunciation-notes-for-your-script article is published with its Shan
     assert.equal(posting.headline, copy[lang].title);
     assert.equal(posting.description, html.match(/<meta name="description" content="([^"]+)"/)[1]);
     assert.equal(posting.datePublished, pronunciationPublishedAt);
-    assert.equal(posting.dateModified, pronunciationPublishedAt);
+    assert.equal(posting.dateModified, pronunciationModifiedAt);
     assert.deepEqual(posting.author, publisher);
     assert.equal(posting.url, `${origin}${route}`);
     assert.equal(posting.image, undefined);

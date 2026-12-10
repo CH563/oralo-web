@@ -12,7 +12,7 @@ canonical: https://oralo.fun/en/blog/pronunciation-notes-for-your-script/
 translationUrl: https://oralo.fun/zh/blog/pronunciation-notes-for-your-script/
 draftedAt: 2026-12-10
 datePublished: 2026-12-10T11:18:38+08:00
-dateModified: 2026-12-10T11:18:38+08:00
+dateModified: 2026-12-10T17:06:43+08:00
 author: null
 publisher: Oralo
 heroImage: null
@@ -46,12 +46,17 @@ Usually there are not many underlined words. If a two- or three-minute script ha
 
 An underline only tells you that a word made you hesitate. It does not tell you which pronunciation to use. Next, decide how you will say it:
 
-1. **For a person’s name, ask the person or a colleague who knows.** The person’s own pronunciation comes before a dictionary. If you cannot ask in time, pick a pronunciation you can say consistently, and confirm it afterward. Do not switch pronunciations in the middle of the talk.
+1. **For a person’s name, ask the person or a colleague who knows.** The person’s own pronunciation comes before a dictionary. If you cannot ask the person, listen to a public recording or video in which they introduce themselves. If you find several recordings, prefer a pronunciation they agree on. If you cannot confirm it in time, pick a pronunciation you can say consistently, and confirm it afterward. Do not switch pronunciations in the middle of the talk.
 2. **For a word with more than one pronunciation, look at how it is used in the sentence.** Read the whole phrase in context, confirm what it means there, and then decide.
 3. **For technical terms and acronyms, notice how your listeners say them.** If your team reads an acronym letter by letter, do the same, and people will follow more easily. If you are unsure, a dictionary’s phonetic spelling can help, but the pronunciation you and your listeners actually use is the one to rehearse.
 4. **For numbers and units, write them the way you will say them.** Instead of adding a note beside “1.5M,” rewrite it as “one point five million,” so the words on the script are the words you will say.
 
 Write the pronunciation you chose beside the word. For English words you can use IPA, a dictionary’s respelling, or a rough spelling you can read at a glance. The note is for you to glance at, so short and clear is enough.
+
+Two things to watch when you write the note:
+
+- **Keep the original word, and put the note beside it. Do not replace the word with the note.** If only a respelling is left on the script, a glance may not tell you which word it stands for. In the example below, “Siobhan (shiv-AWN)” and “SLA (S-L-A)” both keep the original word and add the note in brackets.
+- **Mark the stressed syllable in English notes.** Capitals work well, as in shiv-AWN for Siobhan, with hyphens between syllables. Marking the stress lets you see at a glance which syllable to emphasize.
 
 ## A fictional update that shows the script before and after notes
 
@@ -104,6 +109,8 @@ To prepare scripts and keep pronunciation hints, in regions where the app is ava
 ### What if I cannot read IPA or pinyin?
 
 Use a spelling you can read at a glance, or a symbol you choose yourself. The note is only for you. It does not need to follow a phonetic convention.
+
+After you write it, check it: cover the original word and look only at the note. Can you say the sound you want straight away? If you have to stop and work it out, rewrite the note more plainly, for example with a familiar word that rhymes.
 
 ### If I mispronounce a word on stage, should I stop and correct it?
 
