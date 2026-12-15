@@ -506,4 +506,15 @@ for (const kind of ['microphone', 'camera']) {
   }
 }
 await writeFile(path.join(root,'public/sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(url=>`  <url><loc>${url}</loc>${lastmod.has(url) ? `<lastmod>${lastmod.get(url)}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
-console.log(`Built localized pages and sitemap with ${urls.length} URLs.`);
+// Track discovery of App Store landing pages separately from the full site.
+// Selecting from the canonical list keeps drafts and redirects out of both maps.
+const appRoutes = new Set([
+  '', 'teleprompter-for-mac/', 'voice-following/', 'floating-prompt/',
+  'tools/teleprompter/', 'blog/teleprompter-for-zoom/', 'blog/teleprompter-for-youtube/'
+]);
+const appUrls = urls.filter(url => {
+  const match = new URL(url).pathname.match(/^\/(?:en|zh)\/(.*)$/);
+  return match && appRoutes.has(match[1]);
+});
+await writeFile(path.join(root, 'public/sitemap-app.txt'), appUrls.join('\n') + '\n');
+console.log(`Built localized pages and sitemaps with ${urls.length} URLs, including ${appUrls.length} app landing pages.`);

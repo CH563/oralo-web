@@ -59,6 +59,24 @@ test('published pages link to the App Store and contain no registration forms or
   assert.doesNotMatch(runtime,/fetch\(|XMLHttpRequest|sendBeacon|sessionStorage\.setItem/);
 });
 
+test('the app text sitemap contains bilingual canonical pages with live App Store links', () => {
+  const full = read('public/sitemap.xml');
+  const app = read('public/sitemap-app.txt').trimEnd().split('\n');
+  assert.equal(app.length, 14);
+  assert.equal(new Set(app).size, app.length);
+  assert.ok(read('public/robots.txt').includes(`Sitemap: ${origin}/sitemap-app.txt`));
+  for (const url of app) {
+    assert.ok(full.includes(`<loc>${url}</loc>`), url);
+    const path = new URL(url).pathname;
+    const counterpart = path.startsWith('/en/') ? '/zh/' : '/en/';
+    assert.ok(app.includes(origin + counterpart + path.slice(4)), url);
+    const html = read(`public${path}index.html`);
+    assert.ok(html.includes(`rel="canonical" href="${url}"`), url);
+    assert.match(html, /href="https:\/\/apps\.apple\.com\/[^"]*\/id6835449605[?"]/, url);
+    assert.doesNotMatch(html, /name="robots"[^>]+noindex/i, url);
+  }
+});
+
 test('sitemap, robots and root redirects agree with the published language routes', () => {
   const sitemap = read('public/sitemap.xml');
   assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]).sort(), [...routes, '/en/teleprompter-for-mac/', '/zh/teleprompter-for-mac/', '/en/tools/teleprompter/', '/zh/tools/teleprompter/', '/en/blog/teleprompter-for-podcasts/', '/en/blog/teleprompter-for-presentations/', '/en/blog/teleprompter-for-youtube/', '/en/blog/teleprompter-for-zoom/', '/zh/blog/teleprompter-for-podcasts/', '/zh/blog/teleprompter-for-presentations/', '/zh/blog/teleprompter-for-youtube/', '/zh/blog/teleprompter-for-zoom/', '/zh/tools/speech-length/', '/en/tools/speech-length/', '/zh/tools/speech-preview/', '/en/tools/speech-preview/', '/zh/tools/microphone-test/', '/en/tools/microphone-test/', '/zh/tools/camera-test/', '/en/tools/camera-test/', '/zh/blog/', '/en/blog/', '/zh/blog/five-minute-work-update/', '/en/blog/five-minute-work-update/', '/zh/blog/dingtalk-window-casting-teleprompter/', '/zh/blog/from-slides-to-script/', '/en/blog/from-slides-to-script/', '/zh/blog/get-back-on-script/', '/en/blog/get-back-on-script/', '/zh/blog/on-camera-update/', '/en/blog/on-camera-update/', '/zh/blog/one-minute-standup/', '/en/blog/one-minute-standup/', '/zh/blog/start-a-short-presentation/', '/en/blog/start-a-short-presentation/', '/zh/blog/end-a-short-presentation/', '/en/blog/end-a-short-presentation/', '/zh/blog/cut-a-speech-to-time/', '/en/blog/cut-a-speech-to-time/', '/zh/blog/speak-from-notes/', '/en/blog/speak-from-notes/', '/zh/blog/replace-um-with-a-pause/', '/en/blog/replace-um-with-a-pause/', '/zh/blog/remember-a-speech-without-memorizing/', '/en/blog/remember-a-speech-without-memorizing/', '/zh/blog/pronunciation-notes-for-your-script/', '/en/blog/pronunciation-notes-for-your-script/', '/privacy/', '/support/'].map(p => origin + p).sort());
