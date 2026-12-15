@@ -125,3 +125,6 @@ html:has(#prompter-screen[open]),html:has(.prompter-player:fullscreen){overflow:
 .prompter-text ruby.is-wide{display:flex;flex-direction:column-reverse;align-items:flex-start;max-width:100%;white-space:normal}
 .prompter-text ruby.is-wide>span{display:block;max-width:100%;overflow-wrap:anywhere;line-height:1.6}
 .prompter-text ruby.is-wide rt{display:block;max-width:100%;overflow-wrap:anywhere;white-space:normal;text-align:left;line-height:1.4}
+
+.prompter-next .mac-store-badge{margin-inline-start:16px}
+@media(max-width:480px){.prompter-next .mac-store-badge{display:block;width:fit-content;margin:10px 0 0}}

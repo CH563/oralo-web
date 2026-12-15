@@ -150,8 +150,8 @@
       ],
       "faqs": [
         [
-          "If I pause or speed up, will it stay with me?",
-          "It is designed to wait when you pause and to follow when you continue from the script. How steady that feels depends on your environment, device, language, and installed system model."
+          "How does a voice-activated teleprompter follow my script?",
+          "Start voice following in Oralo. Your device matches the words you say to the script, so the highlight can wait when you pause and move when you continue. You can read naturally without speaking commands. Accuracy depends on your device, surroundings, language and installed speech model."
         ],
         [
           "How do I choose exactly where to continue?",

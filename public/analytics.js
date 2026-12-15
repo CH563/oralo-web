@@ -107,6 +107,16 @@
     footer.append(button);
   }
   window.addEventListener('storage', event => { if (event.key === key || event.key === null) apply(readChoice()); });
+  // Only fixed labels leave the page. Never copy link text, arbitrary paths or query values.
+  const placements = [
+    ['.header', 'header'], ['.announcement', 'announcement'], ['.hero, .mac-hero', 'hero'],
+    ['.mac-section', 'mac_section'], ['.prompter-next, .tool-cta', 'tool'],
+    ['.desktop-download', 'transfer'], ['.guide-heading', 'guide_intro'],
+    ['.guide-cta, .mac-get, .final-section', 'closing'], ['article', 'article']
+  ];
+  document.addEventListener('oralo:store-link-copied', () => {
+    if (choice === 'granted') gtag('event', 'app_store_link_copy', {...page, send_to:id, cta_location:'transfer', store_platform:'universal'});
+  });
   // Only known destinations are measured. Never read form values, link text or arbitrary URLs.
   document.addEventListener('click', event => {
     if (choice !== 'granted') return;
@@ -115,10 +125,15 @@
     let url;
     try { url = new URL(link.href); } catch { return; }
     let name;
-    if (url.hostname === 'apps.apple.com' && /\/id6835449605$/.test(url.pathname)) name = 'app_store_click';
+    const details = {};
+    if (url.origin === 'https://apps.apple.com' && /\/id6835449605$/.test(url.pathname)) {
+      name = 'app_store_click';
+      details.store_platform = url.searchParams.get('platform') === 'mac' ? 'mac' : 'universal';
+      details.cta_location = placements.find(([selector]) => link.closest?.(selector))?.[1] || 'other';
+    }
     if (url.origin === 'https://github.com' && ['/CH563/oralo', '/CH563/oralo-web'].includes(url.pathname)) name = 'github_click';
     if (url.origin === location.origin && /^\/(?:en|zh)\/tools\/teleprompter\/$/.test(url.pathname)) name = 'online_teleprompter_open';
-    if (name) gtag('event', name, {...page, send_to:id, transport_type:'beacon'});
+    if (name) gtag('event', name, {...page, ...details, send_to:id, transport_type:'beacon'});
   });
   apply(readChoice());
 })();

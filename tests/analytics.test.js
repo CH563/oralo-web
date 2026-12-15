@@ -31,7 +31,7 @@ function browser({saved, url='https://oralo.fun/en/tools/teleprompter/?script=PR
   return {window,elements,head,body,footer,cookies,storage,listeners,
     commands:()=>Array.from(window.dataLayer||[], x=>Array.from(x)),
     choose:value=>elements.find(e=>e.dataset.analyticsChoice===value)?.click(),
-    click:href=>listeners.click?.({target:{closest:()=>({href, textContent:'PRIVATE SCRIPT'})}})
+    click:(href,placement)=>listeners.click?.({target:{closest:()=>({href, closest:s=>s===placement, textContent:'PRIVATE SCRIPT'})}})
   };
 }
 test('GA makes no requests before consent or after refusing, and rejects expired/corrupt choices',()=>{
@@ -92,7 +92,7 @@ test('local, preview and draft pages cannot initialize analytics; blocked storag
 });
 test('all published routes load exactly one local analytics entry point; drafts and root redirect do not',()=>{
   const paths=[...read('public/sitemap.xml').matchAll(/<loc>https:\/\/oralo.fun([^<]*)<\/loc>/g)].map(m=>m[1]);
-  assert.equal(paths.length,53);
+  assert.equal(paths.length,55);
   for(const path of paths){
     const html=read(`public${path}index.html`);
     assert.equal((html.match(/src="\/analytics.js"/g)||[]).length,1,path);
@@ -114,4 +114,22 @@ test('CSP allows only tag and collection hosts alongside existing local resource
     assert.deepEqual(directives['connect-src'].filter(s=>s!=="'self'"),['https://www.googletagmanager.com','https://*.google-analytics.com']);
     assert.doesNotMatch(value,/unsafe-inline|unsafe-eval|doubleclick|googleadservices/);
   }
+});
+
+test('store clicks carry only known platform and placement labels, successful copies stay separate',()=>{
+  const b=browser();
+  const copy=()=>b.listeners['oralo:store-link-copied']();
+  copy();
+  assert.equal(b.commands().length,0);
+  b.choose('granted');
+  const store='https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605';
+  b.click(store+'?platform=mac&info=SECRET','.hero, .mac-hero');
+  b.click(store+'?platform=PRIVATE','.header');
+  b.click('http://apps.apple.com/app/oralo-ai-teleprompter/id6835449605');
+  copy();
+  b.choose('denied'); copy();
+  assert.deepEqual(b.commands().filter(c=>c[0]==='event'&&c[1].startsWith('app_store')).map(([,name,p])=>[name,p.store_platform,p.cta_location]),[
+    ['app_store_click','mac','hero'],['app_store_click','universal','header'],['app_store_link_copy','universal','transfer']
+  ]);
+  assert.doesNotMatch(JSON.stringify(b.commands()),/SECRET|PRIVATE/);
 });

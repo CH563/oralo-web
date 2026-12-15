@@ -1,0 +1,38 @@
+.mac-page{padding:32px 0 80px}
+.mac-page .guide-breadcrumb{margin:0 0 28px}
+.mac-page p,.mac-page dd{font-size:17px;line-height:1.6;color:#565552;text-wrap:pretty}
+.mac-page p{margin:16px 0 0}
+.mac-page small{display:block;font-size:14px;color:#625f5d;line-height:1.6;margin-top:12px}
+.mac-page h1,.mac-page h2{margin:0;letter-spacing:-.045em;line-height:1.06;text-wrap:balance}
+.mac-page h1{font-size:clamp(46px,5vw,74px)}
+.mac-page h2{font-size:clamp(34px,3.5vw,54px);margin-top:14px}
+html[lang=zh-Hans] .mac-page :is(h1,h2){letter-spacing:-.04em;line-height:1.24}
+html[lang=zh-Hans] .mac-page h1 mark{display:table;margin-top:4px}
+@media(max-width:370px){html[lang=zh-Hans] .mac-page h1{font-size:9.3vw}}
+.mac-hero,.mac-walkthrough{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;padding:68px 0;border-bottom:1px solid var(--line)}
+.mac-hero{padding-top:22px}
+.mac-page .app-store-badge{display:inline-flex;margin-top:26px}
+.mac-lens{background:radial-gradient(ellipse at top,#d9d9ff,transparent 68%),#b2b8fc;position:relative;display:grid;place-items:center;border-radius:30px;overflow:hidden;padding:14% 7% 11%;border:8px solid #232328;border-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.mac-lens:before{content:"";position:absolute;top:0;left:37%;width:26%;height:8%;border-radius:0 0 10px 10px;background:radial-gradient(circle at 50% 42%,#515476 1px,#10111c 3px,#232328 5px)}
+.mac-lens img,.mac-controls,.mac-reader{width:100%;height:auto;display:block;filter:drop-shadow(0 12px 22px #1b18462b)}
+.mac-controls{width:min(100%,350px);justify-self:center}
+.mac-modes{grid-template-columns:1.15fr 1fr;row-gap:20px}
+.mac-modes>div{grid-column:2;grid-row:1}
+.mac-modes small{grid-column:1 / -1}
+.mac-page dl,.mac-page dd{margin:0}
+.mac-page dt{margin:20px 0 3px;font-weight:700;font-size:19px}
+.mac-meeting{max-width:740px;margin:0 auto;padding:76px 0}
+.mac-page .section-link{display:inline-flex;margin-top:24px}
+.mac-get{background:#eeedff;border-radius:28px;text-align:center;padding:48px 22px}
+.mac-get small{max-width:590px;margin-inline:auto}
+@media(max-width:840px){
+  .mac-hero,.mac-walkthrough{grid-template-columns:1fr;gap:36px;padding:42px 0}
+  .mac-hero{padding-top:8px}
+  .mac-modes>div{grid-column:auto;grid-row:auto}
+  .mac-page h1{font-size:clamp(37px,9.2vw,58px)}
+  .mac-page h2{font-size:32px}
+  .mac-page p,.mac-page dd{font-size:16px}
+  .mac-meeting{padding:48px 0}
+  .mac-page{padding:22px 0 48px}
+  .mac-get{padding:32px 20px}
+}

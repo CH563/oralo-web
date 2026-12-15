@@ -12,7 +12,7 @@ canonical: https://oralo.fun/zh/blog/teleprompter-for-zoom/
 translationUrl: https://oralo.fun/en/blog/teleprompter-for-zoom/
 draftedAt: 2026-11-30
 datePublished: 2026-11-30T17:14:20+08:00
-dateModified: null
+dateModified: 2026-12-15
 author: null
 publisher: Oralo
 heroImage: null
@@ -66,7 +66,7 @@ Zoom 支持选择具体应用窗口，而不必共享整个屏幕。请选择放
 
 ## 什么时候考虑使用 App
 
-Oralo Mac 版提供原生悬浮提词窗口，iPhone 和 iPad 使用另一套画中画流程。这些属于 App 功能，网页没有复制它们。iPhone、iPad 的步骤见[小窗提词指南](https://oralo.fun/zh/floating-prompt/)，Mac 窗口操作见[支持页面](https://oralo.fun/support/?lang=zh)。
+[Oralo Mac 提词器](https://oralo.fun/zh/teleprompter-for-mac/)提供原生悬浮提词窗口，iPhone 和 iPad 使用另一套画中画流程。这些属于 App 功能，网页没有复制它们。iPhone、iPad 的步骤见[小窗提词指南](https://oralo.fun/zh/floating-prompt/)，Mac 窗口操作见[支持页面](https://oralo.fun/support/?lang=zh)。
 
 下图复用 Oralo 中文真实阅读界面及统一的“项目汇报”示例，说明 App 内控制。它不是 Zoom 集成截图，也不作为会议兼容性证据。
 

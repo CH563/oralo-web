@@ -17,8 +17,10 @@ const samples = JSON.parse(await read('src/content/guide-samples.json'));
 const downloads = JSON.parse(await read('src/content/download.json'));
 const tools = Object.fromEntries(await Promise.all(['zh', 'en'].map(async lang => [lang, JSON.parse(await read(`src/content/speech-length-${lang}.json`))])));
 const previews = Object.fromEntries(await Promise.all(['zh', 'en'].map(async lang => [lang, JSON.parse(await read(`src/content/speech-preview-${lang}.json`))])));
+const macPages = JSON.parse(await read('src/content/mac.json'));
+const macSlug = 'teleprompter-for-mac';
 const prompters = JSON.parse(await read('src/content/teleprompter.json'));
-const templates = Object.fromEntries(await Promise.all(['home', 'header', 'footer', 'floating', 'speech-length', 'speech-preview', 'device-tool', 'teleprompter'].map(async name => [name, await read(`src/templates/${name}.html`)])));
+const templates = Object.fromEntries(await Promise.all(['home', 'mac', 'header', 'footer', 'floating', 'speech-length', 'speech-preview', 'device-tool', 'teleprompter'].map(async name => [name, await read(`src/templates/${name}.html`)])));
 const blogIndexCopy = JSON.parse(await read('src/content/blog-index.json'));
 const product = JSON.parse(await read('src/content/product.json'));
 const appStoreUrl = product.appStoreUrl;
@@ -33,7 +35,7 @@ function render(template, context) {
 function contextFor(lang, slug = '') {
   const suffix = slug ? `${slug}/` : '';
   return {...locales[lang], macStoreUrl: product.macStoreUrl, macPreviewUrl: product.macPreview.releaseUrl, imageSuffix: lang === 'en' ? '-en' : '', ipadWidth: lang === 'en' ? englishScreenshots.screenshots.ipad.width : 2420, ipadHeight: lang === 'en' ? englishScreenshots.screenshots.ipad.height : 1668, mirrorHeight: lang === 'en' ? 1566 : 960, desktopDownload: desktopDownload(lang), desktopDownloadJump: lang === 'en' ? 'Scan QR code or copy link' : '扫码或复制下载链接', appStoreUrl, developerName:product.developer.name, developerUrl:product.developer.url, slug, language:lang, htmlLang:lang === 'zh' ? 'zh-Hans' : 'en',
-    prompterPath:`/${lang}/tools/teleprompter/`, homePath:`/${lang}/`, voicePath:`/${lang}/voice-following/`, floatingPath:`/${lang}/floating-prompt/`, toolPath:`/${lang}/tools/speech-length/`, previewPath:`/${lang}/tools/speech-preview/`, micPath:`/${lang}/tools/microphone-test/`, cameraPath:`/${lang}/tools/camera-test/`, blogPath:`/${lang}/blog/`,
+    macPath:`/${lang}/${macSlug}/`, prompterPath:`/${lang}/tools/teleprompter/`, homePath:`/${lang}/`, voicePath:`/${lang}/voice-following/`, floatingPath:`/${lang}/floating-prompt/`, toolPath:`/${lang}/tools/speech-length/`, previewPath:`/${lang}/tools/speech-preview/`, micPath:`/${lang}/tools/microphone-test/`, cameraPath:`/${lang}/tools/camera-test/`, blogPath:`/${lang}/blog/`,
     enPath:`/en/${suffix}`, zhPath:`/zh/${suffix}`, enCurrent:lang === 'en' ? 'page' : 'false', zhCurrent:lang === 'zh' ? 'page' : 'false', enLinkAttrs:' hreflang="en"',
     canonical:`${origin}/${lang}/${suffix}`, ogLocale:lang === 'zh' ? 'zh_CN' : 'en_US', alternateLocale:lang === 'zh' ? 'en_US' : 'zh_CN'};
 }
@@ -76,7 +78,7 @@ ${ogLocales}
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png"><link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/download.css"><script type="module" src="/download.js"></script>${tool === 'device' ? '<link rel="stylesheet" href="/tools/speech-length.css"><link rel="stylesheet" href="/tools/device-tool.css">' : tool === 'blog' ? '<link rel="stylesheet" href="/guides.css"><link rel="stylesheet" href="/blog.css">' : tool ? '<link rel="stylesheet" href="/tools/speech-length.css">' : home ? '<link rel="stylesheet" href="/macos.css">' : '<link rel="stylesheet" href="/guides.css">'}
   ${tool === 'prompter' ? '<link rel="stylesheet" href="/tools/teleprompter.css"><script type="module" src="/tools/teleprompter.js"></script>' : tool === 'preview' ? '<link rel="stylesheet" href="/tools/speech-preview.css"><script type="module" src="/tools/speech-preview.js"></script>' : tool === 'device' ? '<script type="module" src="/tools/device-tool.js"></script>' : tool === 'blog' ? '<script src="/navigation.js" defer></script>' : tool ? '<script type="module" src="/tools/speech-tool.js"></script>' : '<script src="/navigation.js" defer></script>'}
-  ${home ? '<script src="/translations.js" defer></script><script src="/app.js" defer></script><script src="/mirror-demo.js" defer></script>' : ''}
+  ${extras.kind === 'mac' ? '<link rel="stylesheet" href="/mac-page.css">\n  ' : ''}${home ? '<script src="/translations.js" defer></script><script src="/app.js" defer></script><script src="/mirror-demo.js" defer></script>' : ''}
   ${extras.robots?.includes('noindex') ? '' : analyticsMarkup}
 </head>
 <body>${body}</body>
@@ -142,7 +144,7 @@ for (const lang of ['en', 'zh']) {
   await writeFile(path.join(root, `public/samples/work-update-${lang}.txt`), samples[lang].paragraphs.join('\n\n') + '\n');
 }
 const urls=[];
-const lastmod = new Map();
+const lastmod = new Map([[`${origin}/privacy/`, '2026-12-15']]);
 const maczoneBadge = '<a href="https://maczone.app/apps/oralo?ref=badge" target="_blank" rel="noopener"><img src="https://maczone.app/badge.svg?theme=light" alt="Featured on MacZone" width="200" height="54" /></a>';
 function chromeFor(lang, paths = {}) {
   const context = {...contextFor(lang), ...paths};
@@ -159,11 +161,26 @@ for (const lang of ['zh','en']) {
   await mkdir(path.join(root,`public/${lang}`),{recursive:true});
   await writeFile(path.join(root,`public/${lang}/index.html`),document(c,render(templates.home,{...c, desktopDownload:desktopDownload(lang,{home:true}), siteHeader:homeChrome.header, siteFooter:homeChrome.footer}),true));
   urls.push(c.canonical);
+  lastmod.set(c.canonical, '2026-12-15');
+
+  const mac = {...contextFor(lang, macSlug), ...macPages[lang],
+    readerWidth:lang === 'en' ? 1040 : 2240, readerHeight:lang === 'en' ? 720 : 1560};
+  const macChrome = chromeFor(lang, {...mac, appStoreUrl: product.macStoreUrl});
+  const macBody = render(templates.mac, {...mac, siteHeader:macChrome.header, siteFooter:macChrome.footer});
+  const macDirectory = path.join(root, 'public', lang, macSlug);
+  await mkdir(macDirectory, {recursive:true});
+  await writeFile(path.join(macDirectory, 'index.html'), document(mac, macBody, false, false, {
+    kind:'mac', robots:'index, follow, max-image-preview:large',
+    breadcrumb:[{name:mac.breadcrumbHome, url:origin+mac.homePath}, {name:mac.pageName, url:mac.canonical}]
+  }));
+  urls.push(mac.canonical);
+  lastmod.set(mac.canonical, '2026-12-15');
   for (const slug of ['voice-following','floating-prompt']) {
     const context={...contextFor(lang,slug),pageTitle:guides[slug][lang].fields.title,pageDescription:guides[slug][lang].fields.description,guideCtaNote:downloads[lang].guideNote};
     await mkdir(path.join(root,`public/${lang}/${slug}`),{recursive:true});
     await writeFile(path.join(root,`public/${lang}/${slug}/index.html`),document(context,guideBody(lang,slug,context),false));
     urls.push(context.canonical);
+    if (lang === 'en' && slug === 'voice-following') lastmod.set(context.canonical, '2026-12-15');
   }
 }
 for (const lang of ['zh', 'en']) {
@@ -219,6 +236,7 @@ function prompterSettings(copy) {
 for (const lang of ['zh', 'en']) {
   const base = contextFor(lang, 'tools/teleprompter');
   const c = {...base, ...prompters[lang]};
+  lastmod.set(c.canonical, '2026-12-15');
   const chrome = blogChrome(base);
   const context = {...c, settingsHtml: prompterSettings(c), iconsHtml:prompterSymbols,
     paletteHtml:c.palettes.map(([value,label])=>`<label class="prompter-palette palette-${value}"><input type="radio" name="prompter-palette" value="${value}"${value==='dark'?' checked':''}><span><b aria-hidden="true">Aa <i>▰</i></b>${escape(label)}</span></label>`).join(''),
@@ -443,7 +461,7 @@ ${articleChrome(templates.footer)}`;
     }));
     if (!draft) {
       urls.push(articleBase.canonical);
-      if (article.meta.datePublished) lastmod.set(articleBase.canonical, article.meta.datePublished);
+      if (article.meta.datePublished) lastmod.set(articleBase.canonical, article.meta.dateModified || article.meta.datePublished);
     }
   }
   if (indexable) {

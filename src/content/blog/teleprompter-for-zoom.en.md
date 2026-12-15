@@ -12,7 +12,7 @@ canonical: https://oralo.fun/en/blog/teleprompter-for-zoom/
 translationUrl: https://oralo.fun/zh/blog/teleprompter-for-zoom/
 draftedAt: 2026-11-30
 datePublished: 2026-11-30T17:14:20+08:00
-dateModified: null
+dateModified: 2026-12-15
 author: null
 publisher: Oralo
 heroImage: null
@@ -66,7 +66,7 @@ The reading area supports Space for play and pause when it has focus. Do not exp
 
 ## When the app is a better fit
 
-Oralo for Mac offers a native floating prompt, while iPhone and iPad use a different Picture-in-Picture workflow. These are app features; the website does not reproduce them. Use the [floating prompt guide](https://oralo.fun/en/floating-prompt/) for the iPhone and iPad flow, and the [support page](https://oralo.fun/support/?lang=en) for Mac window controls.
+The [Oralo teleprompter for Mac](https://oralo.fun/en/teleprompter-for-mac/) offers a native floating prompt, while iPhone and iPad use a different Picture-in-Picture workflow. These are app features; the website does not reproduce them. Use the [floating prompt guide](https://oralo.fun/en/floating-prompt/) for the iPhone and iPad flow, and the [support page](https://oralo.fun/support/?lang=en) for Mac window controls.
 
 The existing English screenshot below shows Oralo’s own reading controls and the “Project update” sample. It is not a Zoom integration screenshot or evidence of meeting compatibility.
 

@@ -61,7 +61,7 @@ test('published pages link to the App Store and contain no registration forms or
 
 test('sitemap, robots and root redirects agree with the published language routes', () => {
   const sitemap = read('public/sitemap.xml');
-  assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]).sort(), [...routes, '/en/tools/teleprompter/', '/zh/tools/teleprompter/', '/en/blog/teleprompter-for-podcasts/', '/en/blog/teleprompter-for-presentations/', '/en/blog/teleprompter-for-youtube/', '/en/blog/teleprompter-for-zoom/', '/zh/blog/teleprompter-for-podcasts/', '/zh/blog/teleprompter-for-presentations/', '/zh/blog/teleprompter-for-youtube/', '/zh/blog/teleprompter-for-zoom/', '/zh/tools/speech-length/', '/en/tools/speech-length/', '/zh/tools/speech-preview/', '/en/tools/speech-preview/', '/zh/tools/microphone-test/', '/en/tools/microphone-test/', '/zh/tools/camera-test/', '/en/tools/camera-test/', '/zh/blog/', '/en/blog/', '/zh/blog/five-minute-work-update/', '/en/blog/five-minute-work-update/', '/zh/blog/dingtalk-window-casting-teleprompter/', '/zh/blog/from-slides-to-script/', '/en/blog/from-slides-to-script/', '/zh/blog/get-back-on-script/', '/en/blog/get-back-on-script/', '/zh/blog/on-camera-update/', '/en/blog/on-camera-update/', '/zh/blog/one-minute-standup/', '/en/blog/one-minute-standup/', '/zh/blog/start-a-short-presentation/', '/en/blog/start-a-short-presentation/', '/zh/blog/end-a-short-presentation/', '/en/blog/end-a-short-presentation/', '/zh/blog/cut-a-speech-to-time/', '/en/blog/cut-a-speech-to-time/', '/zh/blog/speak-from-notes/', '/en/blog/speak-from-notes/', '/zh/blog/replace-um-with-a-pause/', '/en/blog/replace-um-with-a-pause/', '/zh/blog/remember-a-speech-without-memorizing/', '/en/blog/remember-a-speech-without-memorizing/', '/zh/blog/pronunciation-notes-for-your-script/', '/en/blog/pronunciation-notes-for-your-script/', '/privacy/', '/support/'].map(p => origin + p).sort());
+  assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]).sort(), [...routes, '/en/teleprompter-for-mac/', '/zh/teleprompter-for-mac/', '/en/tools/teleprompter/', '/zh/tools/teleprompter/', '/en/blog/teleprompter-for-podcasts/', '/en/blog/teleprompter-for-presentations/', '/en/blog/teleprompter-for-youtube/', '/en/blog/teleprompter-for-zoom/', '/zh/blog/teleprompter-for-podcasts/', '/zh/blog/teleprompter-for-presentations/', '/zh/blog/teleprompter-for-youtube/', '/zh/blog/teleprompter-for-zoom/', '/zh/tools/speech-length/', '/en/tools/speech-length/', '/zh/tools/speech-preview/', '/en/tools/speech-preview/', '/zh/tools/microphone-test/', '/en/tools/microphone-test/', '/zh/tools/camera-test/', '/en/tools/camera-test/', '/zh/blog/', '/en/blog/', '/zh/blog/five-minute-work-update/', '/en/blog/five-minute-work-update/', '/zh/blog/dingtalk-window-casting-teleprompter/', '/zh/blog/from-slides-to-script/', '/en/blog/from-slides-to-script/', '/zh/blog/get-back-on-script/', '/en/blog/get-back-on-script/', '/zh/blog/on-camera-update/', '/en/blog/on-camera-update/', '/zh/blog/one-minute-standup/', '/en/blog/one-minute-standup/', '/zh/blog/start-a-short-presentation/', '/en/blog/start-a-short-presentation/', '/zh/blog/end-a-short-presentation/', '/en/blog/end-a-short-presentation/', '/zh/blog/cut-a-speech-to-time/', '/en/blog/cut-a-speech-to-time/', '/zh/blog/speak-from-notes/', '/en/blog/speak-from-notes/', '/zh/blog/replace-um-with-a-pause/', '/en/blog/replace-um-with-a-pause/', '/zh/blog/remember-a-speech-without-memorizing/', '/en/blog/remember-a-speech-without-memorizing/', '/zh/blog/pronunciation-notes-for-your-script/', '/en/blog/pronunciation-notes-for-your-script/', '/privacy/', '/support/'].map(p => origin + p).sort());
   const robots = read('public/robots.txt');
   assert.match(robots, /Allow: \/\s/);
   assert.ok(robots.includes(`Sitemap: ${origin}/sitemap.xml`));
@@ -119,4 +119,31 @@ test('Chinese guides use current native captures of the shared sample and show r
   assert.ok(html.includes('app-pick-up-zh-640.webp'));
   assert.ok(html.includes('id="pick-up"'));
   assert.doesNotMatch(html,/与这份练习稿不同|New script（新建讲稿）|图中从排练入口进入/);
+});
+
+test('Mac download pages are discoverable, reciprocal and point to the Mac App Store', () => {
+  const store = JSON.parse(read('src/content/product.json')).macStoreUrl;
+  for (const lang of ['en','zh']) {
+    const route = '/' + lang + '/teleprompter-for-mac/';
+    const html = read('public' + route + 'index.html');
+    for (const slug of ['', 'tools/teleprompter/', 'blog/teleprompter-for-zoom/']) {
+      const from = read('public/' + lang + '/' + slug + 'index.html');
+      assert.ok(from.includes('href="' + route + '"') || from.includes('href="' + origin + route + '"'), slug);
+    }
+    assert.ok(html.includes('rel="canonical" href="' + origin + route + '"'));
+    assert.equal((html.match(/<h1\b/g)||[]).length,1);
+    for (const [code,locale] of [['en','en'],['zh-Hans','zh'],['x-default','en']]){
+      assert.ok(html.includes('hreflang="' + code + '" href="' + origin + '/' + locale + '/teleprompter-for-mac/"'));
+    }
+    const graph=JSON.parse(html.match(/id="site-structured-data" type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+    assert.equal(graph.find(x=>x['@type']==='SoftwareApplication').installUrl,store);
+    const links=[...html.matchAll(/href="(https:\/\/apps\.apple\.com\/app\/[^"]+)"/g)].map(m=>m[1]);
+    assert.deepEqual(links,[store,store,store]);
+    assert.ok(html.includes('href="/' + lang + '/blog/teleprompter-for-zoom/"'));
+    for (const [,img] of html.matchAll(/src="(\/assets\/mac-[^"]+)"/g)) {
+      assert.ok(img.endsWith('-'+lang+'.webp'));
+      assert.ok(existsSync(new URL('../public' + img, import.meta.url)));
+    }
+    assert.doesNotMatch(html,/noindex|\{\{/);
+  }
 });

@@ -1,0 +1,40 @@
+<a class="skip" href="#main">{{skip}}</a>
+{{{siteHeader}}}
+<main class="wrap mac-page" id="main">
+  <nav class="guide-back guide-breadcrumb" aria-label="{{breadcrumbLabel}}"><a href="{{homePath}}">{{breadcrumbHome}}</a><span aria-hidden="true">›</span><span aria-current="page">{{pageName}}</span></nav>
+  <section class="mac-hero" aria-labelledby="mac-heading">
+    <div>
+      <h1 id="mac-heading">{{lead}}<mark>{{accent}}</mark></h1>
+      <p>{{intro}}</p>
+      <a class="app-store-badge" href="{{macStoreUrl}}"><img src="/assets/badge-download-on-the-mac-app-store.svg" alt="{{macBadgeAlt}}" width="156" height="40"></a>
+      <small>{{system}}</small>
+    </div>
+    <div class="mac-lens">
+      <img src="/assets/mac-floating-light-{{language}}.webp" alt="{{floatAlt}}" width="520" height="240" fetchpriority="high">
+    </div>
+  </section>
+  <section class="mac-walkthrough" id="window">
+    <div><span class="kicker">01 / {{position}}</span><h2>{{settingsHeading}}</h2><p>{{setup}}</p><p>{{adjust}}</p></div>
+    <img class="mac-controls" src="/assets/mac-floating-settings-{{language}}.webp" width="520" height="742" alt="{{settingsAlt}}" loading="lazy">
+  </section>
+  <section class="mac-walkthrough mac-modes" id="reading">
+    <div><span class="kicker">02 / {{pace}}</span><h2>{{paceHeading}}</h2>
+      <dl><dt>{{modeVoice}}</dt><dd>{{voiceText}}</dd><dt>{{modePaced}}</dt><dd>{{pacedText}}</dd><dt>{{modeManual}}</dt><dd>{{manualText}}</dd></dl>
+    </div>
+    <img class="mac-reader" src="/assets/mac-reader-light-{{language}}.webp" width="{{readerWidth}}" height="{{readerHeight}}" alt="{{readerAlt}}" loading="lazy">
+    <small>{{macVoiceNote}}</small>
+  </section>
+  <section id="meeting" class="mac-meeting">
+    <span class="kicker">03 / {{meeting}}</span><h2>{{meetingHeading}}</h2>
+    <p>{{meetingBody}}</p><p>{{meetingAudio}}</p>
+    <a class="section-link" href="{{blogPath}}teleprompter-for-zoom/">{{meetingLink}} ↗</a>
+  </section>
+  <section class="mac-get" id="download">
+    <h2>{{closing}}</h2>
+    <a class="app-store-badge" href="{{macStoreUrl}}"><img src="/assets/badge-download-on-the-mac-app-store.svg" width="156" height="40" alt="{{macBadgeAlt}}" loading="lazy"></a>
+    <small>{{storeNote}}</small>
+    <a class="section-link" href="{{prompterPath}}">{{browserLink}} ↗</a>
+    <small>{{browserNote}}</small>
+  </section>
+</main>
+{{{siteFooter}}}

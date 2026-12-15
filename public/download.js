@@ -12,6 +12,7 @@ for (const panel of document.querySelectorAll('[data-download]')) {
     try {
       await navigator.clipboard.writeText(appStoreUrl);
       status.textContent = button.dataset.copied;
+      document.dispatchEvent(new Event('oralo:store-link-copied'));
     } catch {
       link.focus();
       link.select();

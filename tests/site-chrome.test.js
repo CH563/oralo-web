@@ -98,7 +98,7 @@ test('shared navigation and footer use the current language, include Blog, and l
   for (const slug of ['privacy', 'support']) {
     const html = read(`public/${slug}/index.html`);
     assert.equal(createHash('sha256').update(html.match(/<main[\s\S]*<\/main>/)[0]).digest('hex'), slug === 'privacy'
-      ? 'b8eb31d123483483087f60328a127468ee75667b57624dfcb274478d0c01ee92'
+      ? 'f643325b3de7b2131e2f53b592aaa63e3a22eeb1e6262d975b2530f990a2178e'
       : '9e724aeb422109d6c32f278948672ea4fc1a54ac7233e98893fdf38f75d39e91');
     assert.doesNotMatch(html, /info-header|info-footer|data-page-language/);
     assert.doesNotMatch(html, /navigation\.js/);

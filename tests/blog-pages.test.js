@@ -1999,12 +1999,12 @@ test('the pronunciation-notes-for-your-script article is published with its Shan
     assert.doesNotMatch(cards.at(-1), /blog-draft-banner|blog-byline|更新于|Updated|<time datetime="2026-12-10">/);
     assert.match(cards.at(-2), /remember-a-speech-without-memorizing/);
     const sitemap = read('public/sitemap.xml');
-    assert.match(sitemap, new RegExp(`<loc>${origin}${route}</loc><lastmod>${pronunciationPublishedPattern}</lastmod>`));
+    assert.match(sitemap, new RegExp(`<loc>${origin}${route}</loc><lastmod>${pronunciationModifiedPattern}</lastmod>`));
     assert.doesNotMatch(sitemap, /<lastmod>2026-12-10<\/lastmod>|talk-slower|pronunciation-notes-for-your-script\/[^<]/);
   }
   assert.ok(read('public/sitemap.xml').includes(`<loc>${origin}/zh/blog/</loc><lastmod>${read('src/content/blog/pronunciation-notes-for-your-script.zh.md').match(/^datePublished: (.+)$/m)[1]}</lastmod>`));
   assert.ok(read('public/sitemap.xml').includes(`<loc>${origin}/en/blog/</loc><lastmod>${read('src/content/blog/pronunciation-notes-for-your-script.en.md').match(/^datePublished: (.+)$/m)[1]}</lastmod>`));
-  assert.equal((read('public/sitemap.xml').match(/<loc>/g) || []).length, 53);
+  assert.equal((read('public/sitemap.xml').match(/<loc>/g) || []).length, 55);
   assert.equal(existsSync(new URL('../src/content/blog/talk-slower.zh.md', import.meta.url)), false);
   assert.equal(existsSync(new URL('../src/content/blog/talk-slower.en.md', import.meta.url)), false);
   assert.equal(existsSync(new URL('../public/zh/blog/talk-slower/index.html', import.meta.url)), false);

@@ -17,7 +17,7 @@ export function structuredData({canonical, title, description, language, kind, p
     page
   ];
   if (kind !== 'tool') page.about = {'@id': applicationId};
-  if (kind === 'home') {
+  if (kind === 'home' || kind === 'mac') {
     page.mainEntity = {'@id': applicationId};
     graph.push({
       '@type': 'SoftwareApplication', '@id': applicationId,
@@ -28,7 +28,7 @@ export function structuredData({canonical, title, description, language, kind, p
       operatingSystem: product.operatingSystem,
       availableOnDevice: product.devices,
       softwareRequirements: copy.productRequirements,
-      installUrl: product.appStoreUrl,
+      installUrl: kind === 'mac' ? product.macStoreUrl : product.appStoreUrl,
       sameAs: [product.appStoreUrl, product.sourceUrl],
       image: `${origin}/assets/oralo-icon-288.webp`,
       author: {'@id': developerId}

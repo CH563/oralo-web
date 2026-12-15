@@ -7,13 +7,14 @@ const source = read('public/download.js');
 const url = JSON.parse(read('src/content/product.json')).appStoreUrl;
 function harness(clipboard) {
   let click;
+  const events=[];
   const button = {hidden:true, disabled:false, dataset:{copied:'Copied',fallback:'Copy manually'}, addEventListener(event, handler) {assert.equal(event,'click'); click=handler;}};
   const link = {defaultValue:url, value:'Private script text must not be copied', focused:false, selected:false, focus(){this.focused=true;}, select(){this.selected=true;}};
   const status = {textContent:''};
   const elements = {'[data-copy-download]':button,'[data-download-link]':link,'[data-copy-status]':status};
   const panel = {querySelector(selector){assert.ok(selector in elements);return elements[selector];}};
-  vm.runInNewContext(source, {document:{querySelectorAll(selector){assert.equal(selector,'[data-download]');return [panel];}}, navigator:{clipboard}});
-  return {button,link,status,click:()=>click()};
+  vm.runInNewContext(source, {Event,document:{dispatchEvent(event){events.push(event.type);},querySelectorAll(selector){assert.equal(selector,'[data-download]');return [panel];}}, navigator:{clipboard}});
+  return {button,link,status,events,click:()=>click()};
 }
 test('download copy waits for a click, copies only the published URL and announces completion', async () => {
   const calls=[];
@@ -22,6 +23,7 @@ test('download copy waits for a click, copies only the published URL and announc
   assert.equal(ui.button.hidden,false);
   await ui.click();
   assert.deepEqual(calls,[url]);
+  assert.deepEqual(ui.events,['oralo:store-link-copied']);
   assert.equal(ui.status.textContent,'Copied');
   assert.equal(ui.link.value,'Private script text must not be copied');
   assert.equal(ui.button.disabled,false);
@@ -31,6 +33,7 @@ test('denied or unavailable clipboard offers focused manual selection and allows
     const ui=harness(clipboard);
     await ui.click();
     assert.equal(ui.status.textContent,'Copy manually');
+    assert.deepEqual(ui.events,[]);
     assert.equal(ui.link.focused,true);
     assert.equal(ui.link.selected,true);
     assert.equal(ui.button.disabled,false);
@@ -82,8 +85,8 @@ test('tool and guide download areas name iPhone, iPad, and Mac, plus the mainlan
       }
       if (slug === 'tools/teleprompter/') {
         assert.ok(html.includes(lang === 'zh'
-          ? 'Oralo 的 iPhone、iPad 和 Mac 版提供语音跟随与各平台的小窗控制。'
-          : 'Oralo for iPhone, iPad and Mac adds voice following and app-specific floating prompt controls.'));
+          ? '在 iPhone、iPad 和 Mac 上使用 Oralo App，提词会随你的讲话节奏前进。'
+          : 'With Oralo for iPhone, iPad and Mac, you can pause mid-sentence and let the app follow as you speak.'));
       }
       if (slug === 'voice-following/' || slug === 'floating-prompt/') {
         assert.ok(html.includes(copy[lang].guide), slug);
