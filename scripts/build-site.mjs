@@ -412,7 +412,9 @@ ${chrome(templates.footer)}`;
         let buffer;
         try { buffer = readFileSync(imageFile); }
         catch { throw new Error(`${article.file} references missing image ${filename}`); }
-        return {src: source, ...imageDimensions(buffer)};
+        // Each prompter guide has one small app capture below the fold. Fetch it
+        // with the article, even in readers that never trigger lazy loading.
+        return {src: source, ...imageDimensions(buffer), eager: shared};
       }
     });
     const articleChrome = blogChrome(articleBase);

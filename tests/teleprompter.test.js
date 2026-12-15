@@ -65,6 +65,7 @@ test('both tools and all eight guides have reachable local links, language-match
    assert.equal(schema['@graph'].find(n=>n['@type']==='BlogPosting').url,`https://oralo.fun${articleRoute}`);
    const screenshot=article.match(/<figure class="blog-figure"><img src="([^"]+)"[^>]*width="(\d+)" height="(\d+)"/);
    assert.ok(screenshot);assert.ok(screenshot[1].endsWith(`-${lang}-640.webp`));
+   assert.match(article, /<figure class="blog-figure"><img [^>]*loading="eager"/);
    assert.ok(Number(screenshot[2])>0&&Number(screenshot[3])>0);
    assert.ok(existsSync(new URL('../public'+screenshot[1],import.meta.url)));
    for(const match of article.matchAll(/href="(?:https:\/\/oralo\.fun)?(\/[^"#?]*)/g)){

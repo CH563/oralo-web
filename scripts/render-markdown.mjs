@@ -32,7 +32,8 @@ function renderImage(alt, src, options) {
   const width = Number(resolved.width);
   const height = Number(resolved.height);
   const dimensions = Number.isInteger(width) && Number.isInteger(height) && width > 0 && height > 0 ? ` width="${width}" height="${height}"` : '';
-  return `<figure class="blog-figure"><img src="${escape(address)}" alt="${escape(alt)}"${dimensions} loading="lazy" decoding="async"></figure>`;
+  const loading = resolved.eager ? 'eager' : 'lazy';
+  return `<figure class="blog-figure"><img src="${escape(address)}" alt="${escape(alt)}"${dimensions} loading="${loading}" decoding="async"></figure>`;
 }
 
 export function renderMarkdown(markdown, options = {}) {

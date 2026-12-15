@@ -48,4 +48,5 @@
 @media(max-width:700px){.blog-article p,.blog-article li{font-size:16px}.blog-card{padding:18px;border-radius:18px}.blog-article th,.blog-article td{padding:10px 8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-.blog-figure img[src$=".webp"]{width:auto;max-height:600px;margin-inline:auto}
+/* Reserve the phone capture's space from its HTML aspect ratio before decoding. */
+.blog-figure img[src^="/assets/app-"]{max-width:276px;margin-inline:auto}

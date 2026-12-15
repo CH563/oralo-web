@@ -41,6 +41,9 @@ test('blog pages use the shared site column instead of a narrower reading measur
   assert.doesNotMatch(css, /\.blog-page\{[^}]*grid-template-columns|\.blog-page\{[^}]*display:\s*grid/);
   assert.match(css, /\.blog-figure img\{[^}]*max-width:100%/);
   assert.match(css, /\.blog-figure img\{[^}]*height:auto/);
+  assert.match(css, /\.blog-figure img\{[^}]*\bwidth:100%/);
+  assert.match(css, /\.blog-figure img\[src\^="\/assets\/app-"\]\{max-width:276px;margin-inline:auto\}/);
+  assert.doesNotMatch(css, /\.blog-figure img[^{}]*\{[^}]*\bwidth:auto/);
   assert.doesNotMatch(read('public/guides.css'), /\.blog-article|\.blog-toc|max-width:none/);
 });
 
