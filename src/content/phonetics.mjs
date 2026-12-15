@@ -1,0 +1,70 @@
+// British teaching transcriptions. Brackets mark the spelling to listen for.
+// Group, audio ID, symbol, spelling, word IPA, gloss, Chinese cue, English cue.
+export const sounds = [
+  ["front","ee","iː","sh[ee]p","ʃiːp","绵羊","舌前部抬高，嘴角微微展开，保持声音平稳。","Raise the front of your tongue and gently spread your lips. Hold the sound steady."],
+  ["front","ih","ɪ","sh[i]p","ʃɪp","轮船","比发 /iː/ 时略张口，舌头放松，收音短。","Open a little more than for /iː/. Relax your tongue and keep it short."],
+  ["front","eh","e","b[e]d","bed","床","舌头靠前，下巴比发 /ɪ/ 时再低一点。","Keep your tongue forward. Lower your jaw slightly from /ɪ/."],
+  ["front","ae","æ","b[a]d","bæd","糟糕的","舌头靠前，嘴张得比 /e/ 大，下巴自然下沉。","Keep the tongue forward and let your jaw drop further than for /e/."],
+  ["central","uh","ʌ","c[u]p","kʌp","杯子","嘴唇放松，嘴自然张开，舌头靠近口腔中部。","Relax your lips, open your jaw and keep the tongue near the middle."],
+  ["central","er","ɜː","b[ir]d","bɜːd","鸟","嘴唇放松，舌头在中间稳住。听听美音例词里的卷舌色彩。","Keep the tongue central and lips relaxed. Listen for the r sound in the US example."],
+  ["central","schwa","ə","sof[a]","ˈsəʊfə","沙发","把重音放在第一节，最后一个音放轻放短。","Stress the first syllable. Let the final vowel be short and unstressed."],
+  ["back","oo","uː","f[oo]l","fuːl","傻瓜","轻轻拢圆双唇，抬高舌身，保持气流。","Round the lips gently and raise the tongue. Keep the airflow steady."],
+  ["back","uu","ʊ","f[u]ll","fʊl","满的","双唇略圆，舌头比 /uː/ 更放松，发音短促。","Round your lips less firmly than for /uː/. Relax the tongue and finish sooner."],
+  ["back","aw","ɔː","th[ough]t","θɔːt","想法","嘴唇收圆，舌后部稍抬，保持口型。","Round the lips and slightly raise the back of the tongue. Hold the shape."],
+  ["back","short-o","ɒ","cl[o]ck","klɒk","时钟","下巴放低，嘴唇稍圆。美音中这个词的元音常常不圆唇。","Drop the jaw and round your lips slightly. Many US speakers use an unrounded vowel here."],
+  ["back","ah","ɑː","p[ar]k","pɑːk","公园","舌位低而靠后，嘴张开，双唇不要收圆。","Keep the tongue low and back. Open the mouth without rounding the lips."],
+  ["diphthongs","ay","eɪ","r[ai]n","reɪn","雨","从 /e/ 向 /ɪ/ 滑动，嘴逐渐合小。","Glide from /e/ toward /ɪ/ as the jaw closes slightly."],
+  ["diphthongs","eye","aɪ","k[i]te","kaɪt","风筝","先张口，再把舌前部抬向 /ɪ/，中间不断气。","Start with an open mouth and lift the front of your tongue toward /ɪ/ in one motion."],
+  ["diphthongs","oy","ɔɪ","c[oi]n","kɔɪn","硬币","先圆唇，再逐渐展开双唇，滑向 /ɪ/。","Start with rounded lips, then spread them as you glide toward /ɪ/."],
+  ["diphthongs","oh","əʊ","r[oa]d","rəʊd","道路","嘴唇先放松，收尾时拢圆。对比美音常见的 /oʊ/。","Start with relaxed lips and round them at the end. Compare the common US /oʊ/."],
+  ["diphthongs","ow","aʊ","cl[ou]d","klaʊd","云","先张大嘴，再把嘴唇收圆，连成一个音节。","Start open and bring the lips into a rounded shape within one syllable."],
+  ["diphthongs","ear","ɪə","n[ear]","nɪə","附近","从短 /ɪ/ 滑向放松的 /ə/。美音里常能听到 r 音。","Move from /ɪ/ toward a relaxed /ə/. Listen for the r in the US example."],
+  ["diphthongs","air","eə","h[air]","heə","头发","从 /e/ 起音，舌头向中间放松。部分口音读成长元音。","Start around /e/ and relax toward the centre. Some accents use a long steady vowel."],
+  ["diphthongs","oor","ʊə","t[our]","tʊə","旅行","从短圆唇音滑向 /ə/。现代英音中也常听到 /ɔː/。","Start with a short rounded vowel and move toward /ə/. Many British speakers also use /ɔː/."],
+  ["stops","p","p","[p]in","pɪn","别针","双唇闭紧后突然放开。词首有一小股气流。","Close the lips, then release them with a small puff of air at the start of the word."],
+  ["stops","b","b","[b]in","bɪn","箱子","双唇闭合再放开，送气比 /p/ 弱，直接接上元音。","Close and release the lips with less air than /p/. Move straight into the vowel."],
+  ["stops","t","t","[t]own","taʊn","城镇","舌尖抵住上门牙后面的齿龈，再放开送气。","Touch the ridge behind your top teeth with your tongue tip, then let the air out."],
+  ["stops","d","d","[d]own","daʊn","向下","舌尖位置和 /t/ 相同，释放时少送气。","Use the same tongue position as /t/ with less air on release."],
+  ["stops","k","k","[c]oat","kəʊt","外套","舌后部抵住软腭，随后迅速放开。","Seal the back of the tongue against the soft palate and release it quickly."],
+  ["stops","g","ɡ","[g]oat","ɡəʊt","山羊","舌后部短暂挡住气流，放开时比 /k/ 少送气。","Briefly block the air with the back of the tongue. Release with less air than /k/."],
+  ["fricatives","f","f","[f]an","fæn","风扇","上齿轻触下唇，让气流穿过窄缝，声带不振动。","Rest the upper teeth lightly on the lower lip and blow without voicing."],
+  ["fricatives","v","v","[v]an","væn","厢式车","保持 /f/ 的口型，加上声带振动。","Keep the lip and teeth position of /f/ and add a buzz in the throat."],
+  ["fricatives","th","θ","[th]in","θɪn","薄的","舌尖轻放在上下齿之间，吹气，不要咬紧。","Rest the tongue tip lightly between the teeth and blow without biting."],
+  ["fricatives","dh","ð","[th]en","ðen","然后","舌尖轻触上齿边缘，发声时感受喉咙振动。","Touch the edge of the upper teeth lightly with the tongue tip and add voicing."],
+  ["fricatives","s","s","[s]ip","sɪp","小口喝","舌尖靠近齿龈，气流从舌头中间的窄槽穿出。","Keep the tongue near the ridge behind the teeth and direct air down a narrow groove."],
+  ["fricatives","z","z","[z]ip","zɪp","拉链","保持 /s/ 的舌位，同时振动声带。","Keep the tongue position of /s/ and add a steady buzz."],
+  ["fricatives","sh","ʃ","[sh]oe","ʃuː","鞋","舌头比发 /s/ 时稍靠后，双唇略向前。","Move the tongue slightly back from /s/ and bring the lips forward a little."],
+  ["fricatives","zh","ʒ","vi[s]ion","ˈvɪʒən","视力","用 /ʃ/ 的口型发声，听例词中间带振动的摩擦音。","Use the mouth shape of /ʃ/ with voicing. Listen to the middle of the word."],
+  ["fricatives","h","h","[h]at","hæt","帽子","先摆好后面元音的口型，轻轻呼气。","Get ready for the following vowel and breathe out gently."],
+  ["affricates","ch","tʃ","[ch]in","tʃɪn","下巴","先挡住气流，再在同一位置缓缓放成 /ʃ/。","Block the airflow briefly, then release into /ʃ/ in a single movement."],
+  ["affricates","j","dʒ","[g]in","dʒɪn","杜松子酒","舌位接近 /tʃ/，释放时带上声带振动。","Start as for /tʃ/ and add voicing through the release."],
+  ["nasals","m","m","[m]ap","mæp","地图","闭上双唇，让声音从鼻腔出来。","Close both lips and let the sound pass through the nose."],
+  ["nasals","n","n","[n]ap","næp","小睡","用舌尖抵住齿龈，嘴唇打开，气流走鼻腔。","Touch the ridge behind the teeth, keep the lips open and let air through the nose."],
+  ["nasals","ng","ŋ","si[ng]","sɪŋ","唱歌","舌后部抬起挡住口腔通道，词尾不要再补一个 /ɡ/。","Raise the back of the tongue and let air out through the nose. Finish without an extra /ɡ/."],
+  ["approximants","l","l","[l]ight","laɪt","光","舌尖轻触齿龈，让气流从舌头两侧通过。","Touch the ridge with the tongue tip and let air travel around the sides."],
+  ["approximants","r","r","[r]ight","raɪt","右边","舌头向后抬，靠近上腭但不接触。这里的 /r/ 常读作 [ɹ]。","Raise the tongue toward the roof of the mouth without touching it. This /r/ often sounds like [ɹ]."],
+  ["approximants","w","w","[w]et","wet","湿的","双唇收圆，随即打开进入后面的元音。","Round your lips, then move immediately into the next vowel."],
+  ["approximants","y","j","[y]es","jes","是","抬起舌前部，迅速滑入元音，听起来像英语字母 y 的起音。","Raise the front of the tongue and glide quickly into the vowel, like the start of yes."],
+  ["clusters","tr","tr","[tr]ain","treɪn","火车","从 /t/ 直接过渡到 /r/，中间不加元音。","Release /t/ straight into /r/ without inserting a vowel."],
+  ["clusters","dr","dr","[dr]eam","driːm","梦想","从 /d/ 连到 /r/，两个动作紧接着完成。","Move from /d/ into /r/ in one smooth gesture."],
+  ["clusters","ts","ts","ca[ts]","kæts","猫（复数）","词尾的 /t/ 一松开就接 /s/，保持清音。","At the end of the word, let the /t/ release into a voiceless /s/."],
+  ["clusters","dz","dz","be[ds]","bedz","床（复数）","在词尾把 /d/ 接到 /z/，最后不要多读一个元音。","Join /d/ to /z/ at the end of the word without adding a vowel."]
+];
+
+export const groups = [
+  ["front","前元音","Front vowels"],
+  ["central","中元音","Central vowels"],
+  ["back","后元音","Back vowels"],
+  ["diphthongs","双元音","Diphthongs"],
+  ["stops","爆破音","Plosives"],
+  ["fricatives","摩擦音","Fricatives"],
+  ["affricates","破擦音","Affricates"],
+  ["nasals","鼻音","Nasals"],
+  ["approximants","近音与舌边音","Approximants"],
+  ["clusters","常见辅音组合","Consonant clusters"]
+];
+
+export const comparisons = [
+  ['ee','ih'], ['eh','ae'], ['oo','uu'], ['p','b'], ['t','d'], ['k','g'],
+  ['f','v'], ['s','z'], ['m','n'], ['l','r']
+];

@@ -12,6 +12,7 @@ const localized = ['zh', 'en'].flatMap(lang => [
   ['tool', `/${lang}/tools/speech-length/`],
   ['tool', `/${lang}/tools/speech-preview/`],
   ['tool', `/${lang}/tools/text-to-speech/`],
+  ['tool', `/${lang}/tools/phonetics/`],
   ['tool', `/${lang}/tools/microphone-test/`],
   ['tool', `/${lang}/tools/camera-test/`],
   ['blog', `/${lang}/blog/`],

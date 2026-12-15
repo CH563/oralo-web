@@ -50,12 +50,19 @@ test('the Vercel upload keeps every file npm run build imports and still builds'
       'public/tools/speech-preview-core.js',
       'scripts/blog-byline.mjs',
       'scripts/build-site.mjs',
+      'scripts/phonetics.mjs',
       'scripts/render-markdown.mjs',
       'scripts/structured-data.mjs',
-      'src/content/device-tools.mjs'
+      'src/content/device-tools.mjs',
+      'src/content/phonetics.mjs'
     ]);
     for (const file of imported) assert.ok(kept.includes(file), `${file} would be removed by .vercelignore`);
     for (const file of [
+      'src/content/phonetics.json',
+      'src/templates/phonetics.html',
+      'public/tools/phonetics.js',
+      'public/tools/phonetics.css',
+      'public/sounds/english/ee.mp3',
       'src/content/text-to-speech.json',
       'src/templates/text-to-speech.html',
       'public/tools/text-to-speech-core.js',

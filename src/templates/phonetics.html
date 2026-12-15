@@ -1,0 +1,45 @@
+<a class="skip" href="#main">{{skip}}</a>
+{{{siteHeader}}}
+<main id="main" class="wrap speech-page ipa">
+  <nav class="tool-breadcrumb" aria-label="{{breadcrumbHome}}"><a href="{{homePath}}">{{breadcrumbHome}}</a><span aria-hidden="true">›</span><span>{{pageName}}</span></nav>
+  <header class="tool-heading"><h1>{{heading}}</h1><p class="tool-intro">{{intro}}</p></header>
+  <div class="ipa-top">
+    <div role="group" class="ipa-tabs" aria-label="{{category}}">{{{filtersHtml}}}</div>
+    <a class="ipa-jump" href="#pairs">{{pairsJump}} ↓</a>
+    <label class="ipa-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg><input type="search" id="ipa-search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="{{placeholder}}" aria-label="{{search}}"></label>
+  </div>
+  <noscript><p>{{noJs}}</p></noscript>
+  <div class="ipa-board">
+    <aside class="ipa-player" aria-label="{{settings}}">
+      <div class="ipa-switches">
+        <div class="ipa-switch" role="group" aria-label="{{accent}}"><button type="button" data-accent="uk" aria-pressed="true">{{uk}}</button><button type="button" data-accent="us" aria-pressed="false">{{us}}</button></div>
+        <div class="ipa-switch" role="group" aria-label="{{speed}}"><button type="button" data-rate="1" aria-pressed="true">1×</button><button type="button" data-rate="0.75" aria-pressed="false">0.75×</button></div>
+      </div>
+      <div class="ipa-face">
+        <div class="ipa-glyph" id="symbol" lang="en">/iː/</div>
+        <div class="ipa-lexeme"><b id="example" lang="en">sheep</b> <span id="transcription" lang="en">/ʃiːp/</span> <span id="gloss">{{firstMeaning}}</span></div>
+        <div class="ipa-level" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="ipa-actions"><button type="button" id="sound-play">{{{soundIcon}}}{{listen}}</button><button type="button" id="word-play">{{{soundIcon}}}{{word}}</button><button type="button" id="audio-stop" aria-label="{{pause}}" title="{{pause}}" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg></button></div>
+      <div class="ipa-advice"><h3>{{hint}}</h3><p id="tip">{{firstTip}}</p></div>
+      <div id="playback-status" class="sr-only" role="status" aria-live="polite"></div>
+      <p id="playback-error" hidden>{{failed}} <a id="clip-link">{{direct}} ↗</a></p>
+      <audio preload="none" id="pronunciation" data-failed="{{failed}}" data-playing="{{playing}}"></audio>
+    </aside>
+    <section id="chart" aria-labelledby="chart-title">
+      <h2 id="chart-title" class="sr-only">{{chartTitle}}</h2>
+      <p id="no-matches" hidden>{{empty}} <button type="button" id="reset-search">{{reset}}</button></p>
+      {{{groupsHtml}}}
+    </section>
+  </div>
+  <p class="ipa-note">{{note}}</p>
+  <section class="ipa-pairs" id="pairs"><h2>{{pairsTitle}}</h2><p>{{pairsIntro}}</p>
+    <div class="ipa-pair-list">{{{pairsHtml}}}</div>
+  </section>
+  <section id="how-to" class="ipa-guide"><h2>{{stepsTitle}}</h2><ol>{{{stepsHtml}}}</ol></section>
+  <section id="faq" class="tool-faq"><h2>{{faqTitle}}</h2><div class="faq-list">{{{faqHtml}}}</div></section>
+  <section class="tool-crosslink tool-cta"><div><h2>{{cta}}</h2><p>{{ctaBody}}</p></div><a class="section-link" href="{{appStoreUrl}}">{{ctaAction}} ↗</a></section>
+  <nav class="ipa-links" aria-label="{{related}}"><a href="{{readerPath}}">{{readerLink}} ↗</a><a href="{{prompterPath}}">{{prompterLink}} ↗</a><a href="{{voicePath}}">{{voiceLearn}} ↗</a></nav>
+  <aside class="ipa-sources"><p>{{credit}}</p><p>{{source}} · <a href="https://www.teachingenglish.org.uk/teaching-resources/teaching-secondary/teaching-tools/phonemic-chart-english-teachers" rel="noopener" target="_blank">{{sourceLink}} ↗</a> · <a href="https://dictionary.cambridge.org/help/phonetics.html" target="_blank" rel="noopener">{{dictLink}} ↗</a></p></aside>
+</main>
+{{{siteFooter}}}

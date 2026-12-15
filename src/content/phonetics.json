@@ -1,0 +1,178 @@
+{
+  "zh": {
+    "pageTitle": "48 个英语音标发音表｜国际音标 IPA 在线点读与英美例词 · Oralo",
+    "pageDescription": "点击试听 48 项英语音标和例词，学习元音、辅音与常见辅音组合。支持英式和美式例词、0.75 倍速、口型与舌位提示，以及 10 组易混音对比。",
+    "pageName": "英语音标表",
+    "heading": "48 个英语音标发音表",
+    "linkLabel": "英语音标表与例词试听",
+    "intro": "点音标，先听发音，再听例词。跟着口型提示，试着读两遍。",
+    "all": "全部",
+    "vowels": "元音",
+    "consonants": "辅音",
+    "clusters": "组合",
+    "category": "按类别筛选",
+    "search": "搜索音标或例词",
+    "placeholder": "找音标或单词，如 ʃ、ship",
+    "reset": "清除搜索",
+    "settings": "试听设置",
+    "accent": "例词口音",
+    "uk": "英音",
+    "us": "美音",
+    "speed": "语速",
+    "listen": "听发音",
+    "word": "听例词",
+    "pause": "停止播放",
+    "playing": "正在播放",
+    "ready": "点选音标试听",
+    "failed": "音频暂时无法播放，请点下方链接直接打开。",
+    "direct": "打开音频",
+    "hint": "发音要领",
+    "count": "项",
+    "empty": "没有找到匹配项。换个音标或例词试试。",
+    "pairsTitle": "10 组易混音标对比",
+    "pairsIntro": "先听两个单词，再轮流跟读。每组只换一个音，留意词义怎样变化。",
+    "pairsJump": "易混音对比",
+    "pairPlay": "对比试听",
+    "chartTitle": "48 项英语国际音标与例词",
+    "note": "音标按常见英式教学体系标注。口音切换仅用于例词。全部音频为合成示范，短辅音会重复一次。",
+    "noJs": "点读需要 JavaScript。下方的音标、例词和发音提示可直接阅读。",
+    "about": "音标说明",
+    "source": "发音参考",
+    "sourceLink": "英国文化教育协会英语音素表",
+    "dictLink": "剑桥词典发音符号",
+    "credit": "本站使用 eSpeak NG 合成示范音频。不同口音的实际发音可能不同。",
+    "tips": "口型与舌位",
+    "stepsTitle": "怎么练习英语音标？",
+    "steps": [
+      [
+        "听单音",
+        "先选一个音标。听清起音和收音，留意嘴唇是否拢圆、舌头靠前还是靠后。"
+      ],
+      [
+        "放进单词",
+        "切到 0.75 倍速听例词。留意标色的字母，再用正常速度跟读，听这个音怎样接到前后音。"
+      ],
+      [
+        "对比练习",
+        "找一组近音词，交替读三遍。比如 sheep 和 ship，注意舌位和嘴巴开合，别只靠拖长时间区分。"
+      ]
+    ],
+    "faqTitle": "英语音标常见问题",
+    "faqs": [
+      [
+        "英语音标是 44 个还是 48 个？",
+        "常见英式教学音素表包括 20 个元音和 24 个辅音。这里也列出 /tr/、/dr/、/ts/ 和 /dz/ 四个辅音组合，方便按国内常用的 48 项表练习。不同口音的音素划分会有差别。"
+      ],
+      [
+        "IPA、DJ 音标和 KK 音标有什么区别？",
+        "国际音标（IPA）可以记录多种语言的语音。英语教学中的 DJ 和 KK 是两套常见的标音惯例，分别多用于英式和美式发音。这张表保留英式标音，切换美音时可以听例词的变化。"
+      ],
+      [
+        "音标里的 ː 和 ˈ 怎么读？",
+        "ː 标记长音，例如 /iː/。ˈ 放在重读音节前，例如 sofa /ˈsəʊfə/ 的重音在第一音节。符号本身不用发音。"
+      ],
+      [
+        "为什么有些音标和听到的例词不完全相同？",
+        "英美口音、语境和合成声音都会影响听感。例如 road 的元音常标为英式 /əʊ/ 和美式 /oʊ/。合成音适合反复练习，精细辨音可以再对照词典录音。"
+      ]
+    ],
+    "cta": "把发音练习带回讲稿",
+    "ctaBody": "在 Oralo 里给容易读错的英文单词加上音标提示，口播时就能在原句里看到读音。",
+    "ctaAction": "在 App Store 查看 Oralo",
+    "related": "继续练习",
+    "schemaFeatures": [
+      "48 项英语音标点读",
+      "英式和美式例词",
+      "慢速试听",
+      "10 组近音词对比"
+    ]
+  },
+  "en": {
+    "pageTitle": "English IPA Chart with Audio | 44 Sounds & 4 Clusters · Oralo",
+    "pageDescription": "Use this interactive English IPA chart with audio to hear vowels and consonants, compare UK and US example words, slow down speech and practice 10 minimal pairs.",
+    "pageName": "English IPA chart",
+    "heading": "English IPA chart with audio",
+    "linkLabel": "Explore the English IPA chart with audio",
+    "intro": "Choose a symbol to hear the sound and a word. Use the mouth and tongue tips to try it yourself.",
+    "all": "All",
+    "vowels": "Vowels",
+    "consonants": "Consonants",
+    "clusters": "Clusters",
+    "category": "Filter by sound type",
+    "search": "Search by symbol or word",
+    "placeholder": "Find a sound or word, e.g. ʃ or ship",
+    "reset": "Clear search",
+    "settings": "Listening controls",
+    "accent": "Word accent",
+    "uk": "UK",
+    "us": "US",
+    "speed": "Speed",
+    "listen": "Sound",
+    "word": "Word",
+    "pause": "Stop audio",
+    "playing": "Playing",
+    "ready": "Choose a sound",
+    "failed": "Audio could not play. Open the clip directly below.",
+    "direct": "Open audio",
+    "hint": "How to say it",
+    "count": "items",
+    "empty": "No matches. Try a different symbol or example word.",
+    "pairsTitle": "10 English minimal pairs",
+    "pairsIntro": "Listen to both words, then say them in turn. Just one sound changes the meaning.",
+    "pairsJump": "Minimal pairs",
+    "pairPlay": "Compare",
+    "chartTitle": "English phonemic chart and example words",
+    "note": "The chart uses a British teaching convention. The accent switch applies to words only. All clips are synthesized. Brief consonants play twice.",
+    "noJs": "Enable JavaScript for playback. The symbols, examples and pronunciation tips are available below.",
+    "about": "About the chart",
+    "source": "References",
+    "sourceLink": "British Council phonemic chart",
+    "dictLink": "Cambridge pronunciation symbols",
+    "credit": "Audio examples were synthesized with eSpeak NG. Pronunciation varies across accents.",
+    "tips": "Mouth and tongue position",
+    "stepsTitle": "How to practice with the IPA chart",
+    "steps": [
+      [
+        "Listen to a sound",
+        "Choose a symbol. Notice how the sound starts and ends, whether your lips round, and where your tongue sits."
+      ],
+      [
+        "Try a word",
+        "Slow the word down to 0.75× and find the highlighted letters. Return to normal speed to hear how the sound connects to its neighbours."
+      ],
+      [
+        "Compare a pair",
+        "Alternate between two words three times. For sheep and ship, listen for differences in the vowel quality as well as its length."
+      ]
+    ],
+    "faqTitle": "Questions about English phonetics",
+    "faqs": [
+      [
+        "Does English have 44 or 48 sounds?",
+        "A common British teaching chart has 20 vowel sounds and 24 consonant sounds. We also include the four clusters /tr/, /dr/, /ts/ and /dz/ for practice. The exact sound inventory varies by accent."
+      ],
+      [
+        "Is this the full International Phonetic Alphabet?",
+        "The IPA describes sounds across many languages. This chart selects symbols for English learners and uses broad British transcriptions. The US option changes the audio of the example words."
+      ],
+      [
+        "What do ː and ˈ mean?",
+        "The mark ː indicates length, as in /iː/. A raised ˈ comes just before the stressed syllable, as in sofa /ˈsəʊfə/. You do not pronounce the marks."
+      ],
+      [
+        "Why do some words sound different from their symbols?",
+        "Accents, context and synthetic voices all affect the sound. For instance, the vowel in road is often written /əʊ/ in British English and /oʊ/ in American English. Listen to dictionary recordings for finer distinctions."
+      ]
+    ],
+    "cta": "Keep pronunciation notes in your script",
+    "ctaBody": "Add an IPA hint above a tricky English word in Oralo and see it right where you need it while speaking.",
+    "ctaAction": "View Oralo on the App Store",
+    "related": "Keep practicing",
+    "schemaFeatures": [
+      "Interactive English speech sounds",
+      "UK and US example words",
+      "Slow playback",
+      "Ten minimal pairs"
+    ]
+  }
+}

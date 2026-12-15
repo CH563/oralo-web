@@ -6,6 +6,7 @@ import { origin, structuredData, structuredDataScript } from './structured-data.
 import { blogPublisher, publicationLabel, publisherMarkup } from './blog-byline.mjs';
 import { renderMarkdown } from './render-markdown.mjs';
 import { deviceCopy } from '../src/content/device-tools.mjs';
+import { phoneticsMarkup } from './phonetics.mjs';
 import { PREVIEW_RATES } from '../public/tools/speech-preview-core.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -18,11 +19,12 @@ const samples = JSON.parse(await read('src/content/guide-samples.json'));
 const downloads = JSON.parse(await read('src/content/download.json'));
 const tools = Object.fromEntries(await Promise.all(['zh', 'en'].map(async lang => [lang, JSON.parse(await read(`src/content/speech-length-${lang}.json`))])));
 const previews = Object.fromEntries(await Promise.all(['zh', 'en'].map(async lang => [lang, JSON.parse(await read(`src/content/speech-preview-${lang}.json`))])));
+const charts = JSON.parse(await read('src/content/phonetics.json'));
 const readers = JSON.parse(await read('src/content/text-to-speech.json'));
 const macPages = JSON.parse(await read('src/content/mac.json'));
 const macSlug = 'teleprompter-for-mac';
 const prompters = JSON.parse(await read('src/content/teleprompter.json'));
-const templates = Object.fromEntries(await Promise.all(['home', 'mac', 'header', 'footer', 'floating', 'speech-length', 'speech-preview', 'text-to-speech', 'device-tool', 'teleprompter'].map(async name => [name, await read(`src/templates/${name}.html`)])));
+const templates = Object.fromEntries(await Promise.all(['home', 'mac', 'header', 'footer', 'floating', 'speech-length', 'speech-preview', 'text-to-speech', 'phonetics', 'device-tool', 'teleprompter'].map(async name => [name, await read(`src/templates/${name}.html`)])));
 const blogIndexCopy = JSON.parse(await read('src/content/blog-index.json'));
 const product = JSON.parse(await read('src/content/product.json'));
 const appStoreUrl = product.appStoreUrl;
@@ -37,6 +39,7 @@ function render(template, context) {
 function contextFor(lang, slug = '') {
   const suffix = slug ? `${slug}/` : '';
   return {...locales[lang], macStoreUrl: product.macStoreUrl, macPreviewUrl: product.macPreview.releaseUrl, imageSuffix: lang === 'en' ? '-en' : '', ipadWidth: lang === 'en' ? englishScreenshots.screenshots.ipad.width : 2420, ipadHeight: lang === 'en' ? englishScreenshots.screenshots.ipad.height : 1668, mirrorHeight: lang === 'en' ? 1566 : 960, desktopDownload: desktopDownload(lang), desktopDownloadJump: lang === 'en' ? 'Scan QR code or copy link' : '扫码或复制下载链接', appStoreUrl, developerName:product.developer.name, developerUrl:product.developer.url, slug, language:lang, htmlLang:lang === 'zh' ? 'zh-Hans' : 'en',
+    phoneticsPath:`/${lang}/tools/phonetics/`, phoneticsLink:charts[lang].pageName, phoneticsListen:charts[lang].linkLabel,
     readerPath:`/${lang}/tools/text-to-speech/`, readerLink:readers[lang].pageName,
     macPath:`/${lang}/${macSlug}/`, prompterPath:`/${lang}/tools/teleprompter/`, homePath:`/${lang}/`, voicePath:`/${lang}/voice-following/`, floatingPath:`/${lang}/floating-prompt/`, toolPath:`/${lang}/tools/speech-length/`, previewPath:`/${lang}/tools/speech-preview/`, micPath:`/${lang}/tools/microphone-test/`, cameraPath:`/${lang}/tools/camera-test/`, blogPath:`/${lang}/blog/`,
     enPath:`/en/${suffix}`, zhPath:`/zh/${suffix}`, enCurrent:lang === 'en' ? 'page' : 'false', zhCurrent:lang === 'zh' ? 'page' : 'false', enLinkAttrs:' hreflang="en"',
@@ -80,7 +83,7 @@ ${ogLocales}
   ${structuredDataScript(schema)}
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png"><link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/download.css"><script type="module" src="/download.js"></script>${tool === 'device' ? '<link rel="stylesheet" href="/tools/speech-length.css"><link rel="stylesheet" href="/tools/device-tool.css">' : tool === 'blog' ? '<link rel="stylesheet" href="/guides.css"><link rel="stylesheet" href="/blog.css">' : tool ? '<link rel="stylesheet" href="/tools/speech-length.css">' : home ? '<link rel="stylesheet" href="/macos.css">' : '<link rel="stylesheet" href="/guides.css">'}
-  ${tool === 'tts' ? '<link rel="stylesheet" href="/tools/text-to-speech.css"><script type="module" src="/tools/text-to-speech.js"></script>' : tool === 'prompter' ? '<link rel="stylesheet" href="/tools/teleprompter.css"><script type="module" src="/tools/teleprompter.js"></script>' : tool === 'preview' ? '<link rel="stylesheet" href="/tools/speech-preview.css"><script type="module" src="/tools/speech-preview.js"></script>' : tool === 'device' ? '<script type="module" src="/tools/device-tool.js"></script>' : tool === 'blog' ? '<script src="/navigation.js" defer></script>' : tool ? '<script type="module" src="/tools/speech-tool.js"></script>' : '<script src="/navigation.js" defer></script>'}
+  ${tool === 'phonetics' ? '<link rel="stylesheet" href="/tools/phonetics.css"><script type="module" src="/tools/phonetics.js"></script>' : tool === 'tts' ? '<link rel="stylesheet" href="/tools/text-to-speech.css"><script type="module" src="/tools/text-to-speech.js"></script>' : tool === 'prompter' ? '<link rel="stylesheet" href="/tools/teleprompter.css"><script type="module" src="/tools/teleprompter.js"></script>' : tool === 'preview' ? '<link rel="stylesheet" href="/tools/speech-preview.css"><script type="module" src="/tools/speech-preview.js"></script>' : tool === 'device' ? '<script type="module" src="/tools/device-tool.js"></script>' : tool === 'blog' ? '<script src="/navigation.js" defer></script>' : tool ? '<script type="module" src="/tools/speech-tool.js"></script>' : '<script src="/navigation.js" defer></script>'}
   ${extras.kind === 'mac' ? '<link rel="stylesheet" href="/mac-page.css">\n  ' : ''}${home ? '<script src="/translations.js" defer></script><script src="/app.js" defer></script><script src="/mirror-demo.js" defer></script>' : ''}
   ${extras.robots?.includes('noindex') ? '' : analyticsMarkup}
 </head>
@@ -216,26 +219,41 @@ for (const lang of ['zh', 'en']) {
   urls.push(c.canonical);
   lastmod.set(c.canonical,'2026-12-15');
 }
+function practiceTool(lang, base, copy) {
+  const chrome = chromeFor(lang, base);
+  return {
+    ...base, ...copy, siteHeader:chrome.header, siteFooter:chrome.footer,
+    socialImage:'/assets/oralo-social-v1.jpg?v=20261122-badges',
+    stepsHtml:copy.steps.map(([title,body],i)=>`<li id="step-${i+1}"><strong>${escape(title)}</strong>${escape(body)}</li>`).join(''),
+    faqHtml:copy.faqs.map(([q,a])=>`<details><summary>${escape(q)}</summary><p>${escape(a)}</p></details>`).join('\n')
+  };
+}
+for (const lang of ['zh', 'en']) {
+  const base = contextFor(lang, 'tools/phonetics');
+  const copy = charts[lang];
+  const context = {...practiceTool(lang, base, copy), ...phoneticsMarkup(lang, copy, escape)};
+  const directory = path.join(root, 'public', lang, 'tools/phonetics');
+  await mkdir(directory, {recursive:true});
+  await writeFile(path.join(directory,'index.html'),document(context,render(templates.phonetics,context),false,'phonetics'));
+  urls.push(context.canonical);
+  lastmod.set(context.canonical,'2026-12-15');
+}
 for (const lang of ['zh', 'en']) {
   const base = contextFor(lang, 'tools/text-to-speech');
   const copy = readers[lang];
-  const chrome = chromeFor(lang, base);
   const errors = ['loading','unsupported','empty','voiceInvalid','cluster','notAllowed','audioError',
     'networkError','startTimeout','endTimeout','engineTooLong','invalidArgument','interrupted','genericError'];
   const runtime = Object.fromEntries(errors.map(key => [key, previews[lang][key]]));
   for (const [key,value] of Object.entries(copy)) if (typeof value === 'string') runtime[key] = value;
   const context = {
-    ...base, ...copy, siteHeader:chrome.header, siteFooter:chrome.footer,
+    ...practiceTool(lang, base, copy),
     zhSelected:lang === 'zh' ? 'selected' : '', enSelected:lang === 'en' ? 'selected' : '',
-    socialImage:'/assets/oralo-social-v1.jpg?v=20261122-badges',
     runtimeCopy:JSON.stringify(runtime).replace(/</g, '\\u003c'),
     ratesHtml:PREVIEW_RATES.map(rate => `<label><input type="radio" name="speed" value="${rate}"${rate===1?' checked':''}><span>${rate}×</span></label>`).join(''),
     waveHtml:Array.from({length:68}, (_,i) => {
       const h = Math.round(5 + 30*Math.abs(Math.sin(i*.24)*Math.cos(i*1.7)));
       return `<rect x="${i*5+1}" y="${(38-h)/2}" width="3" height="${h}" rx="1.5"/>`;
-    }).join(''),
-    stepsHtml:copy.steps.map(([title,body],i)=>`<li id="step-${i+1}"><strong>${escape(title)}</strong>${escape(body)}</li>`).join(''),
-    faqHtml:copy.faqs.map(([q,a])=>`<details><summary>${escape(q)}</summary><p>${escape(a)}</p></details>`).join('\n')
+    }).join('')
   };
   const directory = path.join(root, 'public', lang, 'tools/text-to-speech');
   await mkdir(directory, {recursive:true});

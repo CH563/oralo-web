@@ -92,7 +92,7 @@ test('local, preview and draft pages cannot initialize analytics; blocked storag
 });
 test('all published routes load exactly one local analytics entry point; drafts and root redirect do not',()=>{
   const paths=[...read('public/sitemap.xml').matchAll(/<loc>https:\/\/oralo.fun([^<]*)<\/loc>/g)].map(m=>m[1]);
-  assert.equal(paths.length,57);
+  assert.equal(paths.length,59);
   for(const path of paths){
     const html=read(`public${path}index.html`);
     assert.equal((html.match(/src="\/analytics.js"/g)||[]).length,1,path);
@@ -107,7 +107,7 @@ test('all published routes load exactly one local analytics entry point; drafts 
 });
 test('CSP allows only tag and collection hosts alongside existing local resources',()=>{
   const rules=JSON.parse(read('vercel.json')).headers.flatMap(r=>r.headers).filter(h=>h.key==='Content-Security-Policy');
-  assert.equal(rules.length,8);
+  assert.equal(rules.length,9);
   for(const {value} of rules){
     const directives=Object.fromEntries(value.split(';').filter(s=>s.trim()).map(s=>{const [name,...sources]=s.trim().split(/\s+/);return [name,sources];}));
     assert.deepEqual(directives['script-src'],["'self'",'https://www.googletagmanager.com']);
