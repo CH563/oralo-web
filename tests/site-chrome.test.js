@@ -11,6 +11,7 @@ const localized = ['zh', 'en'].flatMap(lang => [
   ['feature', `/${lang}/floating-prompt/`],
   ['tool', `/${lang}/tools/speech-length/`],
   ['tool', `/${lang}/tools/speech-preview/`],
+  ['tool', `/${lang}/tools/text-to-speech/`],
   ['tool', `/${lang}/tools/microphone-test/`],
   ['tool', `/${lang}/tools/camera-test/`],
   ['blog', `/${lang}/blog/`],
@@ -98,7 +99,7 @@ test('shared navigation and footer use the current language, include Blog, and l
   for (const slug of ['privacy', 'support']) {
     const html = read(`public/${slug}/index.html`);
     assert.equal(createHash('sha256').update(html.match(/<main[\s\S]*<\/main>/)[0]).digest('hex'), slug === 'privacy'
-      ? 'f643325b3de7b2131e2f53b592aaa63e3a22eeb1e6262d975b2530f990a2178e'
+      ? 'cc2450da039a85e1bb63b8bb9e74a1b8c54463661f22b5d061d2a7aa3ea9d964'
       : '9e724aeb422109d6c32f278948672ea4fc1a54ac7233e98893fdf38f75d39e91');
     assert.doesNotMatch(html, /info-header|info-footer|data-page-language/);
     assert.doesNotMatch(html, /navigation\.js/);

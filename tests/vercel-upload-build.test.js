@@ -47,6 +47,7 @@ test('the Vercel upload keeps every file npm run build imports and still builds'
   try {
     const imported = [...localImports(path.join(root, 'scripts/build-site.mjs'))];
     assert.deepEqual(imported.sort(), [
+      'public/tools/speech-preview-core.js',
       'scripts/blog-byline.mjs',
       'scripts/build-site.mjs',
       'scripts/render-markdown.mjs',
@@ -55,6 +56,11 @@ test('the Vercel upload keeps every file npm run build imports and still builds'
     ]);
     for (const file of imported) assert.ok(kept.includes(file), `${file} would be removed by .vercelignore`);
     for (const file of [
+      'src/content/text-to-speech.json',
+      'src/templates/text-to-speech.html',
+      'public/tools/text-to-speech-core.js',
+      'public/tools/text-to-speech.js',
+      'public/tools/text-to-speech.css',
       'src/content/blog-index.json',
       'src/content/blog/five-minute-work-update.zh.md',
       'src/content/blog/five-minute-work-update.en.md',

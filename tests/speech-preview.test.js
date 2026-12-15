@@ -29,6 +29,17 @@ const choose=({c},index=0)=>c.selectVoice(c.entries[index].id);
 const play=(ctx,text='A public test sentence.',rate=1)=>ctx.c.play({text,rate});
 const callbacks=u=>({start:u.onstart,end:u.onend,error:u.onerror});
 
+test('the reader can change pitch without changing the standard preview default',()=>{
+  const ctx=setup();choose(ctx);
+  assert.equal(ctx.c.play({text:'Hello',rate:1,pitch:1.2}).ok,true);
+  assert.equal(ctx.synth.spoken.at(-1).pitch,1.2);
+  ctx.c.stop();
+  assert.equal(ctx.c.play({text:'Hi',rate:1,pitch:4}).errors.pitch,'invalidArgument');
+  play(ctx);
+  assert.equal(ctx.synth.spoken.at(-1).pitch,1);
+  ctx.c.dispose();
+});
+
 test('preview segmentation preserves normalized Unicode text, clusters, and the scalar limit',()=>{
   for(const input of ['汉'.repeat(5000),'🙂'.repeat(5000),'a'.repeat(1200),('cafe\u0301 👨‍👩‍👧‍👦 🇨🇳\r\n').repeat(100)]) {
     const {segments,error}=segmentScript(input);assert.equal(error,undefined);

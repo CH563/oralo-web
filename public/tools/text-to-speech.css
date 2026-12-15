@@ -1,0 +1,87 @@
+.tts .tool-breadcrumb{margin:0 0 26px}
+.tts .tool-heading{margin-bottom:28px}
+.tts .tool-heading h1{margin:0;font-size:clamp(36px,4.5vw,58px)}
+.tts .tool-intro{margin:11px 0 0;line-height:1.5;color:#62616b;font-size:18px}
+.tts fieldset{min-width:0;border:0;padding:0;margin:0}
+.tts #tts-controls{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(360px,1fr);border:1px solid #dad9d2;border-radius:24px;overflow:hidden;background:#fffefb;box-shadow:0 10px 32px #29233a06}
+.tts #tts-controls>legend{position:absolute}
+.tts [hidden]{display:none!important}
+.tts button{background:none;border:0;padding:0;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:600;font-size:14px}
+.tts button svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.tts :is(button,select,textarea):focus-visible,.tts-rates input:focus-visible+span,.tts #reading:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
+.tts button:not(:disabled):hover{color:var(--blue-dark)}
+.tts button:disabled{color:#92909b;cursor:default}
+.tts-paper{display:flex;flex-direction:column;min-width:0;padding:22px 30px}
+.tts-toolbar,.tts-meta,.tts-voice>div{display:flex;align-items:center;gap:18px}
+.tts-toolbar{padding-bottom:12px;border-bottom:1px solid var(--line)}
+.tts-toolbar label{font-weight:650;font-size:17px;margin-right:auto}
+.tts-toolbar button,.tts-meta button{min-height:36px}
+.tts textarea,.tts #reading{width:100%;border:0;outline-offset:0;background:transparent;padding:12px 3px;margin:10px 0;min-height:260px;height:260px;flex:1 1 auto;resize:none;overflow:auto;font:inherit;font-size:19px;line-height:1.75;color:var(--ink);scrollbar-gutter:stable}
+.tts textarea::placeholder{color:#85838b}
+.tts #reading button{display:inline;white-space:pre-wrap;text-align:left;font:inherit;overflow-wrap:anywhere;border-radius:5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.tts #reading button[aria-current]{background:var(--marker);box-shadow:0 2px 0 var(--blue)}
+.tts-meta{border-top:1px solid var(--line);padding-top:10px;color:#64636f;font-size:13px;min-height:46px}
+.tts-meta button{color:var(--blue-dark)}
+.tts #count{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tts-console{padding:26px 30px 18px;background:#efefff;display:flex;flex-direction:column;justify-content:space-between;gap:22px}
+.tts-rack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tts-rack label,.tts-rack legend{font-size:14px;font-weight:600;line-height:24px}
+.tts-rack select,.tts-rates>div{display:flex;margin-top:5px;width:100%;height:44px;font-size:16px;border-radius:11px;border:1px solid #d9d8e9;color:var(--ink);background:#fff;padding:0 12px;text-overflow:ellipsis}
+.tts-voice,.tts-rates{grid-column:1/-1}
+.tts-voice>div{justify-content:space-between}
+.tts #refresh{color:var(--blue-dark);width:32px;min-height:28px;margin:-2px -5px}
+.tts-rates>div{padding:3px}
+.tts-rates label{flex:1;position:relative;cursor:pointer}
+.tts-rates input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.tts-rates span{display:grid;place-items:center;height:100%;border-radius:8px;color:#565564}
+.tts-rates input:checked+span{background:#e0e0ff;color:#3235cf}
+.tts-wave{display:block;width:100%;height:38px;margin:0 0 15px;fill:#c6c6ee}
+.tts-wave .read{fill:var(--blue)}
+.tts-actions{display:flex;align-items:center;justify-content:center;gap:10px}
+.tts-actions button{width:42px;height:46px}
+.tts-actions button svg{width:23px;height:23px}
+.tts #play{flex:1 1 140px;max-width:186px;color:white;background:var(--blue);font-size:16px;height:50px;border-radius:99px;padding:0 10px}
+.tts #play svg,.tts #stop svg{fill:currentColor}
+.tts #play:not(:disabled):hover{background:var(--blue-dark);color:#fff}
+.tts #play:disabled{background:#d4d4eb;color:#56566d}
+.tts #note{font-size:13px;line-height:1.5;min-height:20px;margin:12px 0 0;text-align:center;color:#55536b;overflow-wrap:anywhere}
+.tts #note[data-error],.tts #count[data-error]{color:#9e3428}
+.tts-privacy{font-size:13px;line-height:1.65;margin:14px 2px 0;color:#63626c}
+.tts-guide{margin-top:64px;border-top:1px solid var(--line);padding:40px 0}
+.tts .tts-guide h2{font-size:clamp(24px,3vw,34px);letter-spacing:-.03em;margin:0 0 25px}
+.tts-guide ol{display:grid;grid-template-columns:repeat(3,1fr);gap:38px;list-style:none;padding:0;counter-reset:steps}
+.tts-guide li{counter-increment:steps;line-height:1.7;font-size:16px;color:#5c5a65}
+.tts-guide li strong{display:block;margin-bottom:6px;font-size:18px;color:var(--ink)}
+.tts-guide strong::before{content:counter(steps,decimal-leading-zero) ' / ';color:var(--blue);font-variant-numeric:tabular-nums}
+.tts .tool-faq{margin:0 auto}
+.tts .tool-crosslink{padding:32px;margin:50px 0 30px;gap:24px;background:#efefff;text-align:left}
+.tts .tool-crosslink p{margin:8px 0 0;max-width:630px}
+.tts-related{display:flex;justify-content:center;flex-wrap:wrap;gap:14px 30px;margin-bottom:48px;font-size:15px;color:var(--blue-dark)}
+@media(max-width:900px){
+  .tts #tts-controls{grid-template-columns:minmax(0,1fr) 334px}
+  .tts-paper,.tts-console{padding:18px 20px}
+  .tts-toolbar,.tts-meta{gap:12px}
+}
+@media(max-width:760px){
+  .tts .tool-breadcrumb{margin-bottom:20px}
+  .tts .tool-heading{margin-bottom:20px}
+  .tts .tool-intro{font-size:15px;margin-top:8px}
+  .tts #tts-controls{grid-template-columns:minmax(0,1fr);border-radius:18px}
+  .tts-paper{padding:8px 16px}
+  .tts-toolbar{padding-bottom:5px;gap:10px}
+  .tts-toolbar label{font-size:15px}
+  .tts textarea,.tts #reading{flex:none;min-height:128px;height:clamp(130px,21svh,210px);margin:7px 0;padding:4px 2px;font-size:17px}
+  .tts-meta{min-height:34px;font-size:12px;gap:5px;padding-top:3px;flex-wrap:wrap}
+  .tts-console{padding:14px 16px;gap:15px}
+  .tts-rack{gap:10px 12px}
+  .tts-rack select,.tts-rates>div{margin-top:2px;height:42px}
+  .tts-wave{height:24px;margin-bottom:8px}
+  .tts-actions{gap:4px}
+  .tts-actions button{width:38px}
+  .tts #play{height:46px;max-width:none;font-size:15px}
+  .tts #note{margin-top:8px}
+  .tts-guide{margin-top:38px;padding:28px 0}
+  .tts-guide ol{grid-template-columns:1fr;gap:18px}
+  .tts .tool-crosslink{padding:24px}
+}
+@media(max-width:380px){.tts-toolbar button{font-size:12px}.tts-paper,.tts-console{padding-inline:12px}.tts-toolbar label{font-size:13px}.tts #play{font-size:14px}.tts-actions button{width:33px}}

@@ -210,7 +210,7 @@ export class SpeechPreviewController {
     this.selected=null; this.raw=[]; this.rawSignatures=[]; this.entries=[];
     this.playState='idle'; this.message='idle'; this.voiceState=this.supported?'loading':'unsupported'; this.emit('');
   }
-  play({text,rate}) {
+  play({text,rate,pitch=1}) {
     if (this.run) return {ignored:true};
     const errors={};
     let prepared;
@@ -220,6 +220,7 @@ export class SpeechPreviewController {
     else if (this.blocked) errors.voice='stopFailure';
     else if (!this.verifyVoice()) errors.voice=this.message==='voiceInvalid'?'voiceInvalid':'voiceRequired';
     if (!PREVIEW_RATES.includes(rate)) errors.rate='invalidRate';
+    if (![0.8,1,1.2].includes(pitch)) errors.pitch='invalidArgument';
     if (!this.isVisible()) errors.page='notVisible';
     if (Object.keys(errors).length) {
       this.playState='error'; this.message=Object.values(errors)[0]; this.emit(this.message); return {errors};
@@ -229,7 +230,7 @@ export class SpeechPreviewController {
     catch { this.fail('genericError'); return {errors:{voice:'genericError'}}; }
     let offset=0; const offsets=[];
     const segments=prepared.segments.filter(segment=>{const start=offset;offset+=segment.length;if(!segment.trim())return false;offsets.push(start);return true;});
-    this.run={id:this.session, segments, offsets, rate,
+    this.run={id:this.session, segments, offsets, rate, pitch,
       voiceKey:this.selected.key, index:0, startedOnce:false, segmentStarted:false};
     this.playState='preparing'; this.message='preparing'; this.emit('preparing');
     this.submitSegment();
@@ -248,7 +249,7 @@ export class SpeechPreviewController {
     try {
       utterance=new this.Utterance(this.run.segments[index]);
       utterance.voice=this.selected.voice; utterance.lang=this.selected.voice.lang;
-      utterance.rate=rate; utterance.pitch=1; utterance.volume=1;
+      utterance.rate=rate; utterance.pitch=this.run.pitch; utterance.volume=1;
     } catch { this.fail('genericError'); return; }
     this.utterance=utterance; this.run.segmentStarted=false;
     this.playState='preparing'; this.message='preparing'; this.emit();

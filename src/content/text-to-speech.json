@@ -1,0 +1,200 @@
+{
+  "zh": {
+    "pageName": "文字转语音",
+    "pageTitle": "免费文字转语音｜中英文在线朗读与逐句跟读 · Oralo",
+    "pageDescription": "粘贴文字或打开 TXT 文件，在线朗读中文和英文。用设备上的声音调整语速和音调，逐句高亮，随时暂停、续读或跳到下一句。无需注册。",
+    "heading": "免费文字转语音",
+    "intro": "把文字读给你听。选一个声音，听听每句话的节奏。",
+    "editor": "朗读文本",
+    "importFile": "打开 TXT",
+    "clear": "清空",
+    "sample": "试用示例",
+    "example": "清晨六点，城市还没有完全醒来。\n\n走到街角时，我听见第一班电车驶过。咖啡店刚把灯打开，面包的香气飘到了街上。\n\n如果现在停下来听一听，你能听到什么？",
+    "placeholder": "在这里输入或粘贴文字，或者打开一个 TXT 文件。",
+    "language": "朗读语言",
+    "chinese": "中文",
+    "english": "英文",
+    "voice": "声音",
+    "refresh": "刷新声音列表",
+    "speed": "语速",
+    "tone": "音调",
+    "lower": "偏低",
+    "normal": "自然",
+    "higher": "偏高",
+    "play": "开始朗读",
+    "pause": "暂停",
+    "resume": "继续朗读",
+    "stop": "停止",
+    "previous": "上一句",
+    "next": "下一句",
+    "again": "重新朗读",
+    "edit": "编辑文本",
+    "now": "正在朗读",
+    "paused": "已暂停",
+    "done": "朗读完成",
+    "sentence": "第 {i} / {n} 句",
+    "ready": "选择声音后即可朗读",
+    "blank": "输入文字或试用示例",
+    "count": "{n} / 10,000 字符",
+    "wait": "准备声音中…",
+    "noVoices": "暂无可用声音",
+    "fileError": "请打开 UTF-8 编码的 TXT 文件，文件大小不超过 64 KB。",
+    "tooLong": "最多朗读 10,000 个字符，请分段处理。",
+    "markup": "请使用纯文本，移除尖括号和标记后再试。",
+    "replace": "打开文件会替换当前文本。继续吗？",
+    "leave": "切换网页语言会清空文本，确定要离开吗？",
+    "privacy": "无需登录或麦克风。Oralo 不上传或保存文字，离开或刷新页面后会清空。",
+    "noJs": "请启用 JavaScript 并使用支持语音合成的浏览器。",
+    "help": "点选任意一句就能从这里听起。",
+    "fallback": "当前设备没有可用的本地声音，请安装对应语言的系统语音后刷新声音列表，或尝试其他浏览器。",
+    "hidden": "切到后台，朗读已暂停。",
+    "failed": "朗读中断，请检查音量或换一个声音重试。",
+    "cta": "听完稿子，试着自己讲一遍。",
+    "ctaBody": "在 iPhone、iPad 或 Mac 上打开 Oralo，把讲稿带到镜头旁。你开口时，提词器会跟随你的声音。",
+    "ctaAction": "在 App Store 查看 Oralo",
+    "toolsTitle": "继续准备",
+    "stepsTitle": "怎么把文字转成语音？",
+    "steps": [
+      [
+        "放入文字",
+        "粘贴一段文章、演讲稿或台词，或打开 UTF-8 编码的 TXT 文件。一次最多 10,000 个字符。"
+      ],
+      [
+        "选择朗读方式",
+        "选中文或英文，再挑一个设备上的声音。核对发音时可以先选 0.75 倍速。"
+      ],
+      [
+        "边听边看",
+        "点「开始朗读」，跟着高亮读。点一句话就能跳回去听，选择「编辑文本」可以继续改稿。"
+      ]
+    ],
+    "faqTitle": "常见问题",
+    "faqs": [
+      [
+        "为什么声音列表是空的？",
+        "这里只列出浏览器标记为本地的声音。先检查系统是否安装了对应语言的声音，再刷新列表。加载声音可能需要几秒钟。"
+      ],
+      [
+        "可以导出 MP3 或 WAV 吗？",
+        "目前支持在浏览器中播放，暂不提供音频文件下载。"
+      ],
+      [
+        "中英文能混着读吗？",
+        "一次使用一个声音。中英文混排时，可以分段切换朗读语言，分别听一遍。读音和音调效果取决于设备。"
+      ],
+      [
+        "从哪里继续朗读？",
+        "支持词位置的声音会从最近一个词继续。其他声音会从当前句开头继续，特别长的句子会拆成短段。"
+      ],
+      [
+        "我的文字会传到哪里？",
+        "Oralo 把文字交给你选中的设备语音，不会上传到网站或统计服务。声音是否在本地处理以浏览器提供的信息为准，请勿输入机密内容。"
+      ]
+    ],
+    "schemaFeatures": [
+      "中英文朗读",
+      "TXT 文件导入",
+      "逐句高亮与跳转",
+      "语速和音调调节"
+    ]
+  },
+  "en": {
+    "pageName": "Text to speech",
+    "pageTitle": "Free Text to Speech Online | English & Chinese Reader · Oralo",
+    "pageDescription": "Read text aloud in English or Chinese for free. Paste text or open a TXT file, choose a local voice, change speed and pitch, and listen sentence by sentence.",
+    "heading": "Free text to speech",
+    "intro": "Listen to an article, check a pronunciation or hear the rhythm of a draft.",
+    "editor": "Your text",
+    "importFile": "Open TXT",
+    "clear": "Clear",
+    "sample": "Try a sample",
+    "example": "At six in the morning, the city is still waking up.\n\nAs I turn the corner, I hear the first tram of the day. A light comes on in the bakery. The smell of warm bread drifts into the street.\n\nIf you stopped to listen right now, what would you hear?",
+    "placeholder": "Type or paste text here, or open a plain text file.",
+    "language": "Reading language",
+    "chinese": "Chinese",
+    "english": "English",
+    "voice": "Voice",
+    "refresh": "Refresh voices",
+    "speed": "Speed",
+    "tone": "Pitch",
+    "lower": "Lower",
+    "normal": "Natural",
+    "higher": "Higher",
+    "play": "Read aloud",
+    "pause": "Pause",
+    "resume": "Resume",
+    "stop": "Stop",
+    "previous": "Previous sentence",
+    "next": "Next sentence",
+    "again": "Play again",
+    "edit": "Edit text",
+    "now": "Reading aloud",
+    "paused": "Paused",
+    "done": "Finished",
+    "sentence": "Sentence {i} of {n}",
+    "ready": "Ready to read",
+    "blank": "Enter text or try a sample",
+    "count": "{n} / 10,000 characters",
+    "wait": "Preparing voice…",
+    "noVoices": "No voices available",
+    "fileError": "Choose a UTF-8 .txt file up to 64 KB.",
+    "tooLong": "Please split the text into parts of 10,000 characters or fewer.",
+    "markup": "Use plain text without angle brackets or markup.",
+    "replace": "Opening a file will replace your current text. Continue?",
+    "leave": "Changing the page language will clear your text. Continue?",
+    "privacy": "No account or microphone needed. Oralo never uploads or saves your text. Leaving or refreshing clears it.",
+    "noJs": "Enable JavaScript and use a browser that supports speech synthesis.",
+    "help": "Select a sentence to start reading from there.",
+    "fallback": "No local voice is available. Install a system voice for this language and refresh the list, or try another browser.",
+    "hidden": "Reading paused while the page was hidden.",
+    "failed": "Playback stopped. Check your audio output or try another voice.",
+    "cta": "Now try it in your own voice.",
+    "ctaBody": "Bring your script up to the camera on iPhone, iPad or Mac. Oralo follows your voice as you speak.",
+    "ctaAction": "View Oralo on the App Store",
+    "toolsTitle": "Keep practicing",
+    "stepsTitle": "How to turn text into speech",
+    "steps": [
+      [
+        "Add your text",
+        "Paste an article, speech or script, or open a UTF-8 text file. You can read up to 10,000 characters at a time."
+      ],
+      [
+        "Pick a voice",
+        "Select English or Chinese and a voice from your device. Try 0.75× speed to check pronunciation."
+      ],
+      [
+        "Listen and follow",
+        "Press Read aloud to highlight each sentence. Choose a sentence to hear it again, or select Edit text to revise your draft."
+      ]
+    ],
+    "faqTitle": "Frequently asked questions",
+    "faqs": [
+      [
+        "Why is the voice list empty?",
+        "Only voices your browser reports as local are shown. Check your system speech settings, install a voice for your language and refresh the list. It can take a few seconds to populate."
+      ],
+      [
+        "Can I download an MP3 or WAV file?",
+        "This reader plays speech in your browser. Audio downloads are currently unavailable."
+      ],
+      [
+        "Can I mix English and Chinese?",
+        "One voice reads at a time. For mixed material, try the appropriate language for each section. Pronunciation and pitch control depend on the voice."
+      ],
+      [
+        "Where does playback resume?",
+        "Voices that report word positions resume at the most recent word. Other voices restart the current sentence. Very long sentences are split into shorter passages."
+      ],
+      [
+        "Where does my text go?",
+        "Oralo passes the text to the selected voice. It never sends your text to site servers or analytics. Local voice labels come from your browser. Avoid entering confidential material."
+      ]
+    ],
+    "schemaFeatures": [
+      "English and Chinese voices",
+      "TXT file import",
+      "Sentence highlighting and navigation",
+      "Speed and pitch control"
+    ]
+  }
+}
