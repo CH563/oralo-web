@@ -180,7 +180,7 @@ for (const lang of ['zh','en']) {
     await mkdir(path.join(root,`public/${lang}/${slug}`),{recursive:true});
     await writeFile(path.join(root,`public/${lang}/${slug}/index.html`),document(context,guideBody(lang,slug,context),false));
     urls.push(context.canonical);
-    if (lang === 'en' && slug === 'voice-following') lastmod.set(context.canonical, '2026-12-15');
+    lastmod.set(context.canonical, '2026-12-15');
   }
 }
 for (const lang of ['zh', 'en']) {

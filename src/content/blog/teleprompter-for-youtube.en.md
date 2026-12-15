@@ -12,7 +12,7 @@ canonical: https://oralo.fun/en/blog/teleprompter-for-youtube/
 translationUrl: https://oralo.fun/zh/blog/teleprompter-for-youtube/
 draftedAt: 2026-11-30
 datePublished: 2026-11-30T17:14:20+08:00
-dateModified: null
+dateModified: 2026-12-15
 author: null
 publisher: Oralo
 heroImage: null
@@ -64,9 +64,11 @@ Pause the prompter, find the start of the sentence, and leave yourself a moment 
 
 If you repeatedly run out of time at the same sentence, shorten it. If the words keep arriving too slowly, increase the speed slightly. Make one change and rehearse again instead of changing the font, width and pace together.
 
-## When you want to prepare in the Oralo app
+## Using an iPhone or iPad as a teleprompter for YouTube videos
 
-Oralo provides a dedicated script preparation screen and voice-following controls. The existing English screenshot below shows the app’s **Prepare** screen with its shared “Project update” practice script. It illustrates the app interface, not the YouTube example above or a recording inside YouTube.
+If you film with an iPhone and have an iPad, open the script on the iPad and place it just below the phone lens. Read the opening line and watch the clip back. If your eyes move from side to side, narrow the text or break the line in two.
+
+Filming with one phone? Follow the [floating teleprompter setup for iPhone](https://oralo.fun/en/floating-prompt/). Start with Fixed pace, switch to the camera app and record a short test. Check that the prompt stays visible and the clip has sound. The screen below shows where to prepare the script in Oralo.
 
 ![Oralo Prepare screen with the English Project update script and Start speaking button](app-prepare-en-640.webp)
 

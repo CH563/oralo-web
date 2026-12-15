@@ -3,11 +3,11 @@
     "zh": {
       "fields": {
         "title": "iPhone / iPad 语音跟随提词器｜Oralo",
-        "description": "照着步骤使用 Oralo 语音跟随：准备讲稿、检查收音与语言模型、开始和暂停、离稿后选句接回。含实际界面截图与常见问题。",
+        "description": "在 iPhone 或 iPad 上设置语音跟随提词器。检查麦克风和语言模型，试试停顿、变速和临场发挥后接着读稿。",
         "H1": "iPhone 与 iPad 语音跟随提词器"
       },
       "paragraphs": [
-        "按下面的步骤，在 iPhone 或 iPad 上用 Oralo 跟随讲稿：先放入正文、检查语音，再试一次停顿和接稿。开始前，准备几句短稿即可。"
+        "先在 Oralo 里放两行稿子。读完第一行，停下来看看镜头，再读第二行。语音跟随会把你说的话和讲稿对上，语速变了也不用来回调滚动速度。"
       ],
       "faqs": [
         [
@@ -141,12 +141,12 @@
     },
     "en": {
       "fields": {
-        "title": "Voice-Following Teleprompter for iPhone & iPad | Oralo",
-        "description": "Set up Oralo voice following on iPhone or iPad: add a script, check the microphone, start speaking, pause and choose a line to pick up again.",
+        "title": "Voice-Activated Teleprompter for iPhone & iPad | Oralo",
+        "description": "Set up a voice-activated teleprompter on iPhone or iPad. Check your microphone, pause between lines and pick up your script after an ad-lib.",
         "H1": "Voice-following teleprompter for iPhone & iPad"
       },
       "paragraphs": [
-        "Follow these steps to read a script with Oralo on iPhone or iPad. Add your text, check voice following, then practice pausing and picking up a line. Have a short script ready before you start."
+        "Try two lines in Oralo. Read the first, pause to look at the camera, then say the second. The app matches your words to the script, so you can change pace without adjusting a scroll speed."
       ],
       "faqs": [
         [
@@ -282,12 +282,12 @@
   "floating-prompt": {
     "zh": {
       "fields": {
-        "title": "iPhone / iPad 小窗提词器与画中画提词｜Oralo",
-        "description": "从备稿页开启 Oralo 小窗提词，逐步设置定速滚动或语音跟随，了解切换 App、中断后重启和已有实测的兼容范围。",
+        "title": "iPhone 和 iPad 悬浮提词器｜画中画小窗提词 · Oralo",
+        "description": "用 iPhone 录口播怎么边拍边看稿？在 Oralo 开启画中画小窗提词，选择定速滚动或语音跟随，试拍并检查收音。",
         "H1": "iPhone 与 iPad 小窗提词器"
       },
       "paragraphs": [
-        "把讲稿放进 iPhone 或 iPad 的画中画小窗，再切换 App。下面分别介绍定速滚动、语音跟随的开启步骤，以及中断恢复和已有实测的范围。"
+        "用 iPhone 录口播，先在 Oralo 打开「小窗提词」，再切换到相机。建议先用定速模式，把麦克风留给录制 App。试拍一小段，确认画中画小窗还在，再回放检查收音。"
       ],
       "faqs": [
         [
@@ -295,7 +295,7 @@
           "在 Oralo 打开一篇讲稿，进入「备稿」，点右上角「…」→「小窗提词」。它与底部「开讲」是不同入口。"
         ],
         [
-          "可以和相机、直播或通话一起用吗？",
+          "iPhone 自带相机录像时，可以用悬浮提词器吗？",
           "系统相机拍照预览已在 iPhone 15 Pro／iOS 18.1 验证。另有用户确认录像时跟随与录制人声正常，但未提供完整设备与 App 清单。直播和通话 App 不在已验证范围内，请先用自己的环境录一小段并回放。"
         ],
         [
@@ -428,11 +428,11 @@
     "en": {
       "fields": {
         "title": "Floating Teleprompter for iPhone & iPad | Oralo",
-        "description": "Open Oralo’s floating prompt from your script. Follow step-by-step setup for fixed pace or voice following, recover from interruptions, and check tested compatibility.",
+        "description": "Read a script while recording on iPhone or iPad with a floating teleprompter. Set up Picture in Picture and test your camera and microphone before a take.",
         "H1": "Floating teleprompter for iPhone & iPad"
       },
       "paragraphs": [
-        "Put your script in a Picture-in-Picture window on iPhone or iPad. Choose a steady scroll or voice following, then switch apps. This guide covers both paths, interruption recovery and the setups that have actually been checked."
+        "To read a script while recording video on an iPhone, open a floating prompt in Oralo, then switch to your camera app. Try Fixed pace first. It leaves the microphone available for recording. Check that the prompt stays visible and play back a short clip before you start."
       ],
       "faqs": [
         [
@@ -440,7 +440,7 @@
           "Open a script in Oralo. On Prepare, tap the top-right (…) menu → Floating prompt. It is a separate entry from the Start speaking button."
         ],
         [
-          "Can I use it with Camera, a livestream or a call?",
+          "Can I use a floating teleprompter with the iPhone Camera app?",
           "System Camera photo preview was checked on iPhone 15 Pro with iOS 18.1. Separate device feedback confirmed following during recording and normal recorded speech, without a full device/app matrix. Livestream and calling apps are not covered; test your own setup and play back a short recording first."
         ],
         [

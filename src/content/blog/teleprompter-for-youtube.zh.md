@@ -12,7 +12,7 @@ canonical: https://oralo.fun/zh/blog/teleprompter-for-youtube/
 translationUrl: https://oralo.fun/en/blog/teleprompter-for-youtube/
 draftedAt: 2026-11-30
 datePublished: 2026-11-30T17:14:20+08:00
-dateModified: null
+dateModified: 2026-12-15
 author: null
 publisher: Oralo
 heroImage: null
@@ -64,9 +64,11 @@ heroImage: null
 
 如果总是在同一句追不上，先把句子拆短；如果经常等字，再稍微加快速度。一次只改一个设置，比较容易知道什么真的有帮助。
 
-## 想在 Oralo App 里继续准备
+## 用 iPhone 拍 YouTube 视频，怎么边录边看稿？
 
-Oralo 有独立备稿界面和语音跟随控制。下面复用官网已有的中文真实界面，内容是统一的“项目汇报”练习稿，用来说明 App 的备稿入口，并不是上面这段 YouTube 示例，也不是 YouTube 内录制画面。
+手边还有一台 iPad，可以把它当作提词器，放在 iPhone 镜头下方。先录一句开场白，回放时看看自己的眼神。如果眼睛明显左右移动，试着把长句分成两行。
+
+只有一部手机时，按 [iPhone 悬浮提词器设置步骤](https://oralo.fun/zh/floating-prompt/)打开小窗。先选定速模式，再切到相机试录。确认小窗仍然可见，回放也能听清人声，再录完整段落。下图是 Oralo 里的备稿界面。
 
 ![Oralo 中文备稿界面，显示项目汇报讲稿与开始演讲入口](app-prepare-zh-640.webp)
 

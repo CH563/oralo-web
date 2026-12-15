@@ -38,7 +38,7 @@ Here is an original fictional opening to adapt:
 
 Use your own verified details. For a longer status update, the [five-minute work update guide](https://oralo.fun/en/blog/five-minute-work-update/) helps separate the conclusion, evidence, risk and request.
 
-## Arrange two visible windows
+## How to read a script on Zoom without looking down
 
 Keep the reading text close to the webcam and put the meeting window beside or below it. Narrow the text column until your eyes can follow a line comfortably. Do a brief camera test at the distance you normally sit.
 
@@ -46,7 +46,9 @@ Avoid full screen when it hides meeting controls you need. This browser tool pau
 
 The webpage cannot pin itself above all other applications. If another window covers it, bring it back into view rather than assuming an overlay will appear.
 
-## Share the presentation window deliberately
+## Share PowerPoint slides while keeping your notes separate
+
+If you use a teleprompter for Zoom meetings, rehearse one slide change before you invite the audience. Start your slide show, share the slide show window and advance to slide two. Ask a colleague what they can see. If they can read your script, stop sharing and select the slide window again.
 
 Zoom supports sharing a selected application window as an alternative to the whole screen. Choose the window that contains your slides or demonstration, and inspect the share preview before continuing. The labels may differ between versions; see [Zoom’s screen-sharing documentation](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0060596).
 
