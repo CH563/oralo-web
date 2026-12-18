@@ -159,6 +159,24 @@ function chromeFor(lang, paths = {}) {
     footer: render(templates.footer, context)
   };
 }
+function renderMacInline(text) {
+  const pattern = /\[([^\]]+)\]\((\/en\/[^)\s]+)\)|`([^`]+)`/g;
+  let html = '';
+  let last = 0;
+  for (const match of text.matchAll(pattern)) {
+    html += escape(text.slice(last, match.index));
+    if (match[1]) html += `<a href="${escape(match[2])}">${escape(match[1])}</a>`;
+    else html += `<code>${escape(match[3])}</code>`;
+    last = match.index + match[0].length;
+  }
+  return html + escape(text.slice(last));
+}
+function macDecisionModules(lang, copy) {
+  if (lang !== 'en') return '';
+  const benefits = copy.benefits.map(item => `<li><strong>${escape(item.title)}</strong>: ${renderMacInline(item.text)}</li>`).join('');
+  const faqs = copy.faqs.map(item => `<details><summary>${escape(item.question)}</summary><p>${renderMacInline(item.answer)}</p></details>`).join('\n');
+  return `\n  <section class="mac-offer" id="what-you-get" aria-labelledby="what-you-get-title"><h2 id="what-you-get-title">${escape(copy.benefitsTitle)}</h2><ul>${benefits}</ul></section>\n  <section class="mac-faq" id="faq" aria-labelledby="mac-faq-title"><h2 id="mac-faq-title">${escape(copy.faqTitle)}</h2><div class="faq-list">${faqs}</div></section>`;
+}
 for (const lang of ['zh','en']) {
   const c=contextFor(lang);
   const homeFooter = render(templates.footer, c).replace('</footer>', `${maczoneBadge}</footer>`);
@@ -172,7 +190,7 @@ for (const lang of ['zh','en']) {
   const mac = {...contextFor(lang, macSlug), ...macPages[lang],
     readerWidth:lang === 'en' ? 1040 : 2240, readerHeight:lang === 'en' ? 720 : 1560};
   const macChrome = chromeFor(lang, {...mac, appStoreUrl: product.macStoreUrl});
-  const macBody = render(templates.mac, {...mac, siteHeader:macChrome.header, siteFooter:macChrome.footer});
+  const macBody = render(templates.mac, {...mac, decisionModules:macDecisionModules(lang, macPages[lang]), siteHeader:macChrome.header, siteFooter:macChrome.footer});
   const macDirectory = path.join(root, 'public', lang, macSlug);
   await mkdir(macDirectory, {recursive:true});
   await writeFile(path.join(macDirectory, 'index.html'), document(mac, macBody, false, false, {
