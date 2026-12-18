@@ -1,12 +1,12 @@
 {
   "en": {
-    "pageTitle": "Teleprompter for Mac with a Floating Script | Oralo",
-    "pageDescription": "Keep a floating script near your MacBook camera. Follow your voice, set a steady pace or advance by hand. Download Oralo for macOS 15 or later.",
+    "pageTitle": "Teleprompter for Mac & MacBook — Floating Script | Oralo",
+    "pageDescription": "Native teleprompter for Mac & MacBook. Float a voice-following script near your camera with no subscription. Local scripts, macOS 15+, on the App Store.",
     "pageName": "Teleprompter for Mac",
-    "lead": "A teleprompter for Mac that",
-    "accent": " follows your voice.",
-    "intro": "Bring your next line up to the camera. Oralo keeps a floating script over your slides, so you can glance at your notes without looking down at your desk.",
-    "system": "macOS 15 or later · No subscriptions or in-app purchases",
+    "lead": "Teleprompter for Mac & MacBook that ",
+    "accent": "follows your voice.",
+    "intro": "Keep a floating script right below your MacBook webcam or external camera. Speak at your own pace, switch to fixed-speed or manual scrolling anytime, and keep your scripts saved locally on your Mac.",
+    "system": "Requires macOS 15 or later · One purchase covers Mac, iPhone, and iPad under the same Apple Account · No subscriptions or in-app purchases · Not currently available on the App Store in mainland China.",
     "floatAlt": "Oralo’s paused floating prompt with the current line highlighted and an IPA hint above “roadmap”",
     "position": "Position",
     "settingsHeading": "Set up a floating teleprompter on your MacBook",
@@ -30,7 +30,53 @@
     "closing": "Ready for a first take?",
     "storeNote": "Check your local App Store for pricing and availability. Oralo is currently unavailable in the mainland China App Store.",
     "browserLink": "Try the free online teleprompter",
-    "browserNote": "The browser tool scrolls at a fixed speed and needs no microphone."
+    "browserNote": "The browser tool scrolls at a fixed speed and needs no microphone.",
+    "benefitsTitle": "What you get on MacBook and Mac",
+    "benefits": [
+      {
+        "title": "Floating window near the lens",
+        "text": "Keep a narrow or wide script window over your slides or call, with adjustable text size and background transparency."
+      },
+      {
+        "title": "Three reading modes",
+        "text": "Use on-device voice following, fixed-pace scrolling, or manual controls (`Back`, `Resume`, `Next`) depending on your room and microphone setup."
+      },
+      {
+        "title": "Pronunciation hints while you read",
+        "text": "Add Chinese pinyin or English IPA hints above tricky names and terms so you can glance at them mid-sentence."
+      },
+      {
+        "title": "Local storage by default",
+        "text": "Scripts and pronunciation hints stay on your Mac. Oralo does not upload your scripts or microphone audio to our servers."
+      },
+      {
+        "title": "One purchase across Apple devices",
+        "text": "One App Store purchase covers Mac, iPhone, and iPad under the same Apple Account, with no subscriptions or in-app purchases. Check your local App Store for pricing and availability."
+      }
+    ],
+    "faqTitle": "Frequently asked questions",
+    "faqs": [
+      {
+        "question": "Does Oralo work with the built-in MacBook webcam and external monitors?",
+        "answer": "Yes. Open the floating window and place it directly below your MacBook webcam using the camera position controls, or drag it just under the lens on an external display. Start with a narrow width so your eyes move less across the line."
+      },
+      {
+        "question": "Can I use Oralo over Zoom, PowerPoint, or YouTube recordings on Mac?",
+        "answer": "Yes. Keep Oralo's floating window near your camera while your slides or meeting stay visible behind it. When sharing your screen in Zoom or another meeting app, share only the slide or browser window—not your entire desktop—and check the audience view on a second device before presenting. See our [Zoom teleprompter guide](/en/blog/teleprompter-for-zoom/) or [YouTube teleprompter guide](/en/blog/teleprompter-for-youtube/)."
+      },
+      {
+        "question": "Does voice following work offline on Mac?",
+        "answer": "Script editing, manual reading, and fixed-pace scrolling use local data on your Mac. Voice following relies on a supported Apple on-device speech model, which may need an internet connection for its first download. Recognition availability and accuracy depend on your device, language, and surroundings; Oralo does not send your audio to a cloud recognizer. Learn more about [how voice following works](/en/voice-following/)."
+      },
+      {
+        "question": "Is there a subscription for Oralo on Mac?",
+        "answer": "No. Oralo has no subscriptions or in-app purchases. One purchase covers Mac, iPhone, and iPad under the same Apple Account. Check your local App Store for current pricing and regional availability. Oralo is not currently available on the App Store in mainland China, because the required filing has not been completed."
+      },
+      {
+        "question": "What macOS version is required, and do scripts sync with iPhone or iPad?",
+        "answer": "Oralo for Mac requires macOS 15 or later. In Oralo 1.0 (the current App Store version), scripts are saved separately on each device. Optional iCloud sync for scripts and pronunciation hints is planned for Oralo 1.1."
+      }
+    ]
   },
   "zh": {
     "pageTitle": "Mac 提词器｜悬浮提词窗与语音跟随 · Oralo 接着讲",

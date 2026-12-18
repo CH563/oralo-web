@@ -22,6 +22,15 @@ html[lang=zh-Hans] .mac-page h1 mark{display:table;margin-top:4px}
 .mac-page dl,.mac-page dd{margin:0}
 .mac-page dt{margin:20px 0 3px;font-weight:700;font-size:19px}
 .mac-meeting{max-width:740px;margin:0 auto;padding:76px 0}
+.mac-offer,.mac-faq{max-width:740px;margin:0 auto;padding:76px 0;border-top:1px solid var(--line)}
+.mac-page .mac-offer ul{margin:22px 0 0;padding-left:1.2em}
+.mac-page .mac-offer li{margin:0;font-size:17px;line-height:1.6;color:#565552}
+.mac-page .mac-offer li+li{margin-top:16px}
+.mac-page .mac-offer strong{color:var(--ink)}
+.mac-page .mac-offer code{font-family:inherit;font-size:1em;font-weight:700;color:var(--ink)}
+.mac-page .mac-faq .faq-list{margin-top:18px}
+.mac-page .mac-faq details p{margin:0;padding:0 45px 25px 0;font-size:17px;line-height:1.6;color:#565552}
+.mac-page .mac-faq a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 .mac-page .section-link{display:inline-flex;margin-top:24px}
 .mac-get{background:#eeedff;border-radius:28px;text-align:center;padding:48px 22px}
 .mac-get small{max-width:590px;margin-inline:auto}
@@ -32,7 +41,8 @@ html[lang=zh-Hans] .mac-page h1 mark{display:table;margin-top:4px}
   .mac-page h1{font-size:clamp(37px,9.2vw,58px)}
   .mac-page h2{font-size:32px}
   .mac-page p,.mac-page dd{font-size:16px}
-  .mac-meeting{padding:48px 0}
+  .mac-page .mac-offer li,.mac-page .mac-faq details p{font-size:16px}
+  .mac-meeting,.mac-offer,.mac-faq{padding:48px 0}
   .mac-page{padding:22px 0 48px}
   .mac-get{padding:32px 20px}
 }

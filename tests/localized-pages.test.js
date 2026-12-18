@@ -164,4 +164,48 @@ test('Mac download pages are discoverable, reciprocal and point to the Mac App S
     }
     assert.doesNotMatch(html,/noindex|\{\{/);
   }
+  const copy = JSON.parse(read('src/content/mac.json')).en;
+  const html = read('public/en/teleprompter-for-mac/index.html');
+  const text = html
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '')
+    .replace(/<[^>]+>/g, '')
+    .replaceAll('&amp;', '&').replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&quot;', '"').replaceAll('&#39;', "'");
+  assert.ok(html.includes(`<title>${escape(copy.pageTitle)}</title>`));
+  assert.ok(html.includes(`name="description" content="${escape(copy.pageDescription)}"`));
+  assert.ok(html.includes(`property="og:title" content="${escape(copy.pageTitle)}"`));
+  assert.ok(html.includes(`property="og:description" content="${escape(copy.pageDescription)}"`));
+  assert.ok(html.includes(`name="twitter:title" content="${escape(copy.pageTitle)}"`));
+  assert.ok(html.includes(`name="twitter:description" content="${escape(copy.pageDescription)}"`));
+  const page = JSON.parse(html.match(/id="site-structured-data" type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'].find(node => node['@type'] === 'WebPage');
+  assert.equal(page.name, copy.pageTitle);
+  assert.equal(page.description, copy.pageDescription);
+  assert.ok(html.includes(`<h1 id="mac-heading">${escape(copy.lead)}<mark>${escape(copy.accent)}</mark></h1>`));
+  assert.ok(text.includes(copy.intro));
+  assert.ok(text.includes(copy.system));
+  assert.ok(html.indexOf('id="meeting"') < html.indexOf('id="what-you-get"'));
+  assert.ok(html.indexOf('id="what-you-get"') < html.indexOf('id="faq"'));
+  assert.ok(html.indexOf('id="faq"') < html.indexOf('id="download"'));
+  assert.ok(html.includes(`<h2 id="what-you-get-title">${escape(copy.benefitsTitle)}</h2>`));
+  assert.equal((html.match(/<section class="mac-offer"[\s\S]*?<\/section>/)[0].match(/<li>/g) || []).length, 5);
+  for (const item of copy.benefits) {
+    assert.ok(html.includes(`<strong>${escape(item.title)}</strong>`));
+    assert.ok(text.includes(item.text.replaceAll('`', '')));
+  }
+  assert.ok(html.includes(`<h2 id="mac-faq-title">${escape(copy.faqTitle)}</h2>`));
+  assert.equal((html.match(/<details>/g) || []).length, 5);
+  for (const item of copy.faqs) {
+    assert.ok(html.includes(`<summary>${escape(item.question)}</summary>`));
+    assert.ok(text.includes(item.answer.replace(/\[[^\]]+\]\([^)]+\)/g, match => match.slice(1, match.indexOf(']')))));
+  }
+  assert.ok(html.includes('<a href="/en/voice-following/">how voice following works</a>'));
+  assert.ok(html.includes('<a href="/en/blog/teleprompter-for-youtube/">YouTube teleprompter guide</a>'));
+  assert.ok(html.includes('<a href="/en/blog/teleprompter-for-zoom/">Zoom teleprompter guide</a>'));
+  assert.ok(html.includes('href="/en/blog/teleprompter-for-zoom/">Set up a teleprompter for Zoom meetings'));
+  assert.ok(html.includes('href="/en/tools/teleprompter/"'));
+  assert.equal((html.match(/src="\/assets\/mac-[^"]+\.webp"/g) || []).length, 3);
+  assert.doesNotMatch(html, /talk-slower|speak-loud-enough-to-be-heard/);
+  const zh = read('public/zh/teleprompter-for-mac/index.html');
+  assert.equal((zh.match(/<details>/g) || []).length, 0);
+  assert.equal(zh.includes(copy.benefitsTitle), false);
+  assert.equal(zh.includes(copy.faqTitle), false);
 });
