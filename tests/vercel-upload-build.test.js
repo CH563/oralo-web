@@ -58,6 +58,11 @@ test('the Vercel upload keeps every file npm run build imports and still builds'
     ]);
     for (const file of imported) assert.ok(kept.includes(file), `${file} would be removed by .vercelignore`);
     for (const file of [
+      'src/content/locale-homes.json',
+      'src/templates/home-languages.html',
+      'src/templates/locale-home.html',
+      'src/templates/language-links.html',
+      'public/home-locales.css',
       'src/content/phonetics.json',
       'src/templates/phonetics.html',
       'public/tools/phonetics.js',

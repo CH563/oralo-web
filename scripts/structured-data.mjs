@@ -1,5 +1,13 @@
 // JSON-LD is built into the initial HTML; no browser request or runtime is needed.
 export const origin = 'https://oralo.fun';
+// Only the product homepages have all five editions. Other routes define their own alternates.
+export const homeLocales = {
+  zh: {tag:'zh-Hans', og:'zh_CN', label:'简体中文'},
+  'zh-hant': {tag:'zh-Hant', og:'zh_TW', label:'繁體中文'},
+  en: {tag:'en', og:'en_US', label:'English'},
+  ja: {tag:'ja', og:'ja_JP', label:'日本語'},
+  ko: {tag:'ko', og:'ko_KR', label:'한국어'}
+};
 export const websiteId = `${origin}/#website`;
 export const applicationId = `${origin}/#app`;
 export const developerId = `${origin}/#developer`;
@@ -13,7 +21,7 @@ export function structuredData({canonical, title, description, language, kind, p
   };
   if (alternateName) page.alternateName = alternateName;
   const graph = [
-    {'@type': 'WebSite', '@id': websiteId, url: `${origin}/`, name: 'Oralo', inLanguage: ['en', 'zh-Hans']},
+    {'@type': 'WebSite', '@id': websiteId, url: `${origin}/`, name: 'Oralo', inLanguage: Object.values(homeLocales).map(locale => locale.tag)},
     page
   ];
   if (kind !== 'tool') page.about = {'@id': applicationId};

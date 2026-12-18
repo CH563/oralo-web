@@ -54,7 +54,9 @@ test('homepage Mac actions use the Mac App Store page, and the preview build sta
     assert.ok(text.includes(lang === 'zh' ? '暂未在中国大陆 App Store 提供' : 'not currently available on the App Store in mainland China'));
     assert.doesNotMatch(text, /Apple silicon|Intel|0\.1\.0 \(12\)|platform=macos|\?mt=12|visionOS|Apple Vision|Not verified for macOS|尚未通过验证/);
     assert.doesNotMatch(text, /测试预览版现已开放|前往 GitHub 下载预览版|当前为测试预览版|Mac test preview|Test preview|Get the preview on GitHub|not yet notarized by Apple|not publicly available/);
-    assert.equal((text.match(/1\.0/g) || []).length, lang === 'en' ? (text.match(/Oralo 1\.0 \(14\)/g) || []).length : 0);
+    // The sync FAQ identifies the current App Store version. Keep older build numbers out of the store CTA.
+    const withoutSyncFAQ = visible(html.replace(/<p data-i18n="a8">[^<]+<\/p>/, ''));
+    assert.equal((withoutSyncFAQ.match(/1\.0/g) || []).length, lang === 'en' ? (text.match(/Oralo 1\.0 \(14\)/g) || []).length : 0);
   }
   const zh = visible(pages.zh);
   const en = visible(pages.en);

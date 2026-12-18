@@ -8,6 +8,9 @@ https://oralo.fun/en/voice-following/
 https://oralo.fun/en/floating-prompt/
 https://oralo.fun/zh/tools/teleprompter/
 https://oralo.fun/en/tools/teleprompter/
+https://oralo.fun/ja/
+https://oralo.fun/ko/
+https://oralo.fun/zh-hant/
 https://oralo.fun/zh/blog/teleprompter-for-youtube/
 https://oralo.fun/zh/blog/teleprompter-for-zoom/
 https://oralo.fun/en/blog/teleprompter-for-youtube/

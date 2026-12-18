@@ -179,6 +179,42 @@
     },
     {
       "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "ja"
+        }
+      ],
+      "destination": "/ja/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "ko"
+        }
+      ],
+      "destination": "/ko/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "zh-(?:Hant|hant)"
+        }
+      ],
+      "destination": "/zh-hant/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
       "destination": "/zh/",
       "statusCode": 301
     }

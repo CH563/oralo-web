@@ -100,8 +100,8 @@ test('shared navigation and footer use the current language, include Blog, and l
   for (const slug of ['privacy', 'support']) {
     const html = read(`public/${slug}/index.html`);
     assert.equal(createHash('sha256').update(html.match(/<main[\s\S]*<\/main>/)[0]).digest('hex'), slug === 'privacy'
-      ? 'cc2450da039a85e1bb63b8bb9e74a1b8c54463661f22b5d061d2a7aa3ea9d964'
-      : '9e724aeb422109d6c32f278948672ea4fc1a54ac7233e98893fdf38f75d39e91');
+      ? '441aee2f61bd5802c7a5411ae94c54dab27025c341595a192114ce5b6be578e2'
+      : '951eb530ca653a3fc9858a16ecfca7accf40b82519ffc47b6cbf76b0231eb47e');
     assert.doesNotMatch(html, /info-header|info-footer|data-page-language/);
     assert.doesNotMatch(html, /navigation\.js/);
     for (const lang of ['zh', 'en']) {
@@ -156,5 +156,27 @@ test('MacZone badge is only in the Chinese and English homepage footers', () => 
   for (const entry of policies) {
     if (entry === homepage) continue;
     assert.equal(entry.headers.find(header => header.key === 'Content-Security-Policy').value.includes('maczone.app'), false, entry.source);
+  }
+});
+
+test('both languages explain sync, deletion and microphone-free previews for 1.1', () => {
+  const main = slug => read('public/' + slug + '/index.html').split('<main ')[1].split('</main>')[0];
+  for (const lang of ['en', 'zh']) {
+    const localizedMain = slug => main(slug).split('data-content-language="' + lang + '"')[1].split('data-content-language=')[0];
+    const privacy = localizedMain('privacy');
+    const support = localizedMain('support');
+    for (const copy of [privacy, support]) {
+      assert.match(copy, /1\.0/);
+      assert.match(copy, /1\.1/);
+      assert.match(copy, /iCloud/);
+      assert.match(copy, lang === 'en' ? /Unsynced/ : /未同步/);
+      assert.match(copy, lang === 'en' ? /microphone or speech recognition/ : /麦克风或语音识别/);
+    }
+    assert.match(privacy, /CloudKit/);
+    assert.match(privacy, lang === 'en' ? /off by default/ : /默认关闭/);
+    assert.ok(support.includes('/privacy/?lang=' + lang + '#' + lang + '-04'));
+    const links = hrefs(privacy).filter(link => link.startsWith('#')).map(link => link.slice(1));
+    assert.ok(links.includes(lang + '-icloud'));
+    for (const anchor of links) assert.ok(privacy.includes('id="' + anchor + '"'));
   }
 });

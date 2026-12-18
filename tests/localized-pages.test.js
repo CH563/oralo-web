@@ -24,7 +24,7 @@ test('all six pages contain localized content and reciprocal SEO metadata withou
     assert.equal((html.match(/<h1\b/g) || []).length, 1);
     assert.ok(html.includes(guide ? escape(guide.fields.H1) : copy.heroTitle));
     assert.ok(html.includes(escape(guide ? guide.paragraphs[0] : copy.heroDesc)));
-    assert.equal((html.match(/<details>/g) || []).length, guide ? 3 : 7);
+    assert.equal((html.match(/<details>/g) || []).length, guide ? 3 : 8);
     assert.doesNotMatch(html, /\{\{|googletagmanager|google-analytics|来源：|不要写成|You have confirmed/);
     for (const [, reference] of html.matchAll(/(?:href|src|poster)="([^"]+)"/g)) {
       const url = new URL(reference.replaceAll('&amp;', '&'), origin + route);
@@ -35,6 +35,18 @@ test('all six pages contain localized content and reciprocal SEO metadata withou
         assert.ok(read(file).includes(`id="${url.hash.slice(1)}"`), `${route}: broken anchor ${reference}`);
       }
     }
+  }
+});
+
+test('homepages distinguish optional sync, language models and read-aloud in 1.1 from the current release', () => {
+  for (const lang of ['zh', 'en']) {
+    const html = read(`public/${lang}/index.html`);
+    const field = key => html.match(new RegExp(`<p[^>]*data-i18n="${key}">([^<]+)</p>`))[1];
+    const zh = lang === 'zh';
+    assert.match(field('a8'), zh ? /Oralo 1\.0.*1\.1 发布后.*同一 Apple 账户.*iCloud.*开启同步.*讲稿和注音.*排练记录只留在/ : /Oralo 1\.0.*Once 1\.1 is available.*iCloud.*same Apple Account.*turn on sync.*scripts and pronunciation hints.*Rehearsal records will stay/);
+    assert.match(field('a4'), zh ? /1\.1 将.*日语和韩语.*本机语音模型/ : /1\.1 will.*Japanese and Korean.*speech model/);
+    assert.match(field('pronSmall'), zh ? /1\.1 还将.*全文试听.*高亮.*无需打开麦克风/ : /1\.1 will.*entire script aloud.*highlighting.*no microphone/);
+    assert.doesNotMatch(html, /不会自动(?:在设备之间)?同步|do not sync automatically/);
   }
 });
 
@@ -59,17 +71,17 @@ test('published pages link to the App Store and contain no registration forms or
   assert.doesNotMatch(runtime,/fetch\(|XMLHttpRequest|sendBeacon|sessionStorage\.setItem/);
 });
 
-test('the app text sitemap contains bilingual canonical pages with live App Store links', () => {
+test('the app text sitemap contains localized canonical pages with live App Store links', () => {
   const full = read('public/sitemap.xml');
   const app = read('public/sitemap-app.txt').trimEnd().split('\n');
-  assert.equal(app.length, 14);
+  assert.equal(app.length, 17);
   assert.equal(new Set(app).size, app.length);
   assert.ok(read('public/robots.txt').includes(`Sitemap: ${origin}/sitemap-app.txt`));
   for (const url of app) {
     assert.ok(full.includes(`<loc>${url}</loc>`), url);
     const path = new URL(url).pathname;
     const counterpart = path.startsWith('/en/') ? '/zh/' : '/en/';
-    assert.ok(app.includes(origin + counterpart + path.slice(4)), url);
+    assert.ok(app.includes(origin + counterpart + path.split('/').slice(2).join('/')), url);
     const html = read(`public${path}index.html`);
     assert.ok(html.includes(`rel="canonical" href="${url}"`), url);
     assert.match(html, /href="https:\/\/apps\.apple\.com\/[^"]*\/id6835449605[?"]/, url);
@@ -79,13 +91,17 @@ test('the app text sitemap contains bilingual canonical pages with live App Stor
 
 test('sitemap, robots and root redirects agree with the published language routes', () => {
   const sitemap = read('public/sitemap.xml');
-  assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]).sort(), [...routes, '/en/tools/phonetics/', '/zh/tools/phonetics/', '/en/tools/text-to-speech/', '/zh/tools/text-to-speech/', '/en/teleprompter-for-mac/', '/zh/teleprompter-for-mac/', '/en/tools/teleprompter/', '/zh/tools/teleprompter/', '/en/blog/teleprompter-for-podcasts/', '/en/blog/teleprompter-for-presentations/', '/en/blog/teleprompter-for-youtube/', '/en/blog/teleprompter-for-zoom/', '/zh/blog/teleprompter-for-podcasts/', '/zh/blog/teleprompter-for-presentations/', '/zh/blog/teleprompter-for-youtube/', '/zh/blog/teleprompter-for-zoom/', '/zh/tools/speech-length/', '/en/tools/speech-length/', '/zh/tools/speech-preview/', '/en/tools/speech-preview/', '/zh/tools/microphone-test/', '/en/tools/microphone-test/', '/zh/tools/camera-test/', '/en/tools/camera-test/', '/zh/blog/', '/en/blog/', '/zh/blog/five-minute-work-update/', '/en/blog/five-minute-work-update/', '/zh/blog/dingtalk-window-casting-teleprompter/', '/zh/blog/from-slides-to-script/', '/en/blog/from-slides-to-script/', '/zh/blog/get-back-on-script/', '/en/blog/get-back-on-script/', '/zh/blog/on-camera-update/', '/en/blog/on-camera-update/', '/zh/blog/one-minute-standup/', '/en/blog/one-minute-standup/', '/zh/blog/start-a-short-presentation/', '/en/blog/start-a-short-presentation/', '/zh/blog/end-a-short-presentation/', '/en/blog/end-a-short-presentation/', '/zh/blog/cut-a-speech-to-time/', '/en/blog/cut-a-speech-to-time/', '/zh/blog/speak-from-notes/', '/en/blog/speak-from-notes/', '/zh/blog/replace-um-with-a-pause/', '/en/blog/replace-um-with-a-pause/', '/zh/blog/remember-a-speech-without-memorizing/', '/en/blog/remember-a-speech-without-memorizing/', '/zh/blog/pronunciation-notes-for-your-script/', '/en/blog/pronunciation-notes-for-your-script/', '/privacy/', '/support/'].map(p => origin + p).sort());
+  assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]).sort(), [...routes, '/ja/', '/ko/', '/zh-hant/', '/en/tools/phonetics/', '/zh/tools/phonetics/', '/en/tools/text-to-speech/', '/zh/tools/text-to-speech/', '/en/teleprompter-for-mac/', '/zh/teleprompter-for-mac/', '/en/tools/teleprompter/', '/zh/tools/teleprompter/', '/en/blog/teleprompter-for-podcasts/', '/en/blog/teleprompter-for-presentations/', '/en/blog/teleprompter-for-youtube/', '/en/blog/teleprompter-for-zoom/', '/zh/blog/teleprompter-for-podcasts/', '/zh/blog/teleprompter-for-presentations/', '/zh/blog/teleprompter-for-youtube/', '/zh/blog/teleprompter-for-zoom/', '/zh/tools/speech-length/', '/en/tools/speech-length/', '/zh/tools/speech-preview/', '/en/tools/speech-preview/', '/zh/tools/microphone-test/', '/en/tools/microphone-test/', '/zh/tools/camera-test/', '/en/tools/camera-test/', '/zh/blog/', '/en/blog/', '/zh/blog/five-minute-work-update/', '/en/blog/five-minute-work-update/', '/zh/blog/dingtalk-window-casting-teleprompter/', '/zh/blog/from-slides-to-script/', '/en/blog/from-slides-to-script/', '/zh/blog/get-back-on-script/', '/en/blog/get-back-on-script/', '/zh/blog/on-camera-update/', '/en/blog/on-camera-update/', '/zh/blog/one-minute-standup/', '/en/blog/one-minute-standup/', '/zh/blog/start-a-short-presentation/', '/en/blog/start-a-short-presentation/', '/zh/blog/end-a-short-presentation/', '/en/blog/end-a-short-presentation/', '/zh/blog/cut-a-speech-to-time/', '/en/blog/cut-a-speech-to-time/', '/zh/blog/speak-from-notes/', '/en/blog/speak-from-notes/', '/zh/blog/replace-um-with-a-pause/', '/en/blog/replace-um-with-a-pause/', '/zh/blog/remember-a-speech-without-memorizing/', '/en/blog/remember-a-speech-without-memorizing/', '/zh/blog/pronunciation-notes-for-your-script/', '/en/blog/pronunciation-notes-for-your-script/', '/privacy/', '/support/'].map(p => origin + p).sort());
   const robots = read('public/robots.txt');
   assert.match(robots, /Allow: \/\s/);
   assert.ok(robots.includes(`Sitemap: ${origin}/sitemap.xml`));
   const { redirects } = JSON.parse(read('vercel.json'));
   assert.deepEqual(redirects, [
     { source: '/', has: [{type:'query', key:'lang', value:'en'}], destination:'/en/', statusCode:301 },
+    ...['ja','ko','zh-hant'].map(lang => ({
+      source:'/', has:[{type:'query', key:'lang', value:lang==='zh-hant' ? 'zh-(?:Hant|hant)' : lang}],
+      destination:'/'+lang+'/', statusCode:301
+    })),
     { source: '/', destination:'/zh/', statusCode:301 }
   ]);
   assert.doesNotMatch(read('public/index.html'), /<h1\b|waitlist-form/);

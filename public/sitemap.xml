@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://oralo.fun/zh/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://oralo.fun/zh/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://oralo.fun/zh/teleprompter-for-mac/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://oralo.fun/zh/voice-following/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://oralo.fun/zh/floating-prompt/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://oralo.fun/en/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://oralo.fun/en/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://oralo.fun/en/teleprompter-for-mac/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://oralo.fun/en/voice-following/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://oralo.fun/en/floating-prompt/</loc><lastmod>2026-12-15</lastmod></url>
@@ -18,8 +18,11 @@
   <url><loc>https://oralo.fun/en/tools/text-to-speech/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://oralo.fun/zh/tools/teleprompter/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://oralo.fun/en/tools/teleprompter/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://oralo.fun/privacy/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://oralo.fun/support/</loc></url>
+  <url><loc>https://oralo.fun/ja/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://oralo.fun/ko/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://oralo.fun/zh-hant/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://oralo.fun/privacy/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://oralo.fun/support/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://oralo.fun/zh/blog/cut-a-speech-to-time/</loc><lastmod>2026-12-03T10:25:56+08:00</lastmod></url>
   <url><loc>https://oralo.fun/zh/blog/dingtalk-window-casting-teleprompter/</loc><lastmod>2026-11-24T19:22:47+08:00</lastmod></url>
   <url><loc>https://oralo.fun/zh/blog/end-a-short-presentation/</loc><lastmod>2026-12-02T10:30:56+08:00</lastmod></url>
