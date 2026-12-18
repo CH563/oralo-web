@@ -169,7 +169,7 @@ for (const lang of ['en', 'zh']) {
   await writeFile(path.join(root, `public/samples/work-update-${lang}.txt`), samples[lang].paragraphs.join('\n\n') + '\n');
 }
 const urls=[];
-const lastmod = new Map(['privacy', 'support'].map(page => [`${origin}/${page}/`, '2026-12-17']));
+const lastmod = new Map(['privacy', 'support'].map(page => [`${origin}/${page}/`, '2026-12-18']));
 const maczoneBadge = '<a href="https://maczone.app/apps/oralo?ref=badge" target="_blank" rel="noopener"><img src="https://maczone.app/badge.svg?theme=light" alt="Featured on MacZone" width="200" height="54" /></a>';
 function chromeFor(lang, paths = {}) {
   const context = {...contextFor(lang), ...paths};
@@ -218,7 +218,7 @@ for (const lang of ['zh','en']) {
     breadcrumb:[{name:mac.breadcrumbHome, url:origin+mac.homePath}, {name:mac.pageName, url:mac.canonical}]
   }));
   urls.push(mac.canonical);
-  lastmod.set(mac.canonical, '2026-12-15');
+  lastmod.set(mac.canonical, lang === 'en' ? '2026-12-18' : '2026-12-15');
   for (const slug of ['voice-following','floating-prompt']) {
     const context={...contextFor(lang,slug),pageTitle:guides[slug][lang].fields.title,pageDescription:guides[slug][lang].fields.description,guideCtaNote:downloads[lang].guideNote};
     await mkdir(path.join(root,`public/${lang}/${slug}`),{recursive:true});

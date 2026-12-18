@@ -100,8 +100,8 @@ test('shared navigation and footer use the current language, include Blog, and l
   for (const slug of ['privacy', 'support']) {
     const html = read(`public/${slug}/index.html`);
     assert.equal(createHash('sha256').update(html.match(/<main[\s\S]*<\/main>/)[0]).digest('hex'), slug === 'privacy'
-      ? '441aee2f61bd5802c7a5411ae94c54dab27025c341595a192114ce5b6be578e2'
-      : '951eb530ca653a3fc9858a16ecfca7accf40b82519ffc47b6cbf76b0231eb47e');
+      ? '6ae7b1dcfaac2c9958b7ce2a9032a6ccb29b787916e4c2712abb6f578bb57b8a'
+      : 'f442b3a5625adcb8484875793de87cb03264d60fc482cb69bc0a7e90374b87e4');
     assert.doesNotMatch(html, /info-header|info-footer|data-page-language/);
     assert.doesNotMatch(html, /navigation\.js/);
     for (const lang of ['zh', 'en']) {
@@ -172,6 +172,8 @@ test('both languages explain sync, deletion and microphone-free previews for 1.1
       assert.match(copy, lang === 'en' ? /Unsynced/ : /未同步/);
       assert.match(copy, lang === 'en' ? /microphone or speech recognition/ : /麦克风或语音识别/);
     }
+    assert.match(support, lang === 'en' ? /1\.1 is coming soon/ : /1\.1 即将推出/);
+    assert.match(privacy, lang === 'en' ? /coming soon in Oralo 1\.1/ : /1\.1 推出，目前尚未开放/);
     assert.match(privacy, /CloudKit/);
     assert.match(privacy, lang === 'en' ? /off by default/ : /默认关闭/);
     assert.ok(support.includes('/privacy/?lang=' + lang + '#' + lang + '-04'));

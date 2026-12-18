@@ -74,7 +74,7 @@
       },
       {
         "question": "What macOS version is required, and do scripts sync with iPhone or iPad?",
-        "answer": "Oralo for Mac requires macOS 15 or later. In Oralo 1.0 (the current App Store version), scripts are saved separately on each device. Optional iCloud sync for scripts and pronunciation hints is planned for Oralo 1.1."
+        "answer": "Oralo for Mac requires macOS 15 or later. In Oralo 1.0 (the current App Store version), scripts are saved separately on each device. Optional iCloud sync for scripts and pronunciation hints is coming soon in Oralo 1.1."
       }
     ]
   },

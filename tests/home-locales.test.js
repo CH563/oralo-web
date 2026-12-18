@@ -42,6 +42,11 @@ test('all product editions link back to one another in the head and the language
     for (const id of ['inside','floating','mirror','macos','languages','faq','download']) {
       assert.ok(content.includes('id="'+id+'"'),slug+'/'+id);
     }
+    const notice = {zh:'即将推出','zh-hant':'即將推出',ja:'近日公開',ko:'곧 출시',en:'is coming soon'}[slug];
+    const hero = content.match(/<a class="version-link" href="#languages">(.*?)<\/a>/)[1];
+    assert.ok(hero.includes('Oralo 1.1 '+notice));
+    const upcoming = content.match(/<div class="version-preview">([\s\S]*?)<\/div>/)[1];
+    assert.ok(upcoming.includes(notice) && upcoming.includes('iCloud'));
     if (!headings[slug]) continue;
     assert.ok(head.match(/<title>(.*)<\/title>/)[1].includes(headings[slug]));
     assert.match(content.match(/class="locale-release">(.*?)<\/p>/)[1],preview[slug]);

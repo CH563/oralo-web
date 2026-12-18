@@ -132,6 +132,8 @@
   "scene2Desc": "抬头交流，低头接稿。",
   "scene3": "会议发言",
   "scene3Desc": "临场有想法，表达有章法。",
+  "previewLabel": "Oralo 1.1 即将推出",
+  "previewFeatures": "新增日语和韩语界面与语音跟随，支持日语假名、韩语罗马字注音。还可以全文试听讲稿，或按需开启 iCloud 同步讲稿和注音。",
   "languageHeading": "界面和语音跟随支持哪些语言？",
   "ui": "App 界面",
   "uiText": "现已支持简体中文、繁体中文和英语。日语、韩语界面预计随 Oralo 1.1 推出。",

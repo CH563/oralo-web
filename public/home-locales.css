@@ -82,3 +82,12 @@ html:is([lang=ko],[lang=ja],[lang=zh-Hant]) .brand-cn{display:none}
   .reading-sample label span{padding-left:24px;font-size:clamp(15px,4.2vw,18px)}
   .reading-sample input:checked+span:before{left:8px}
 }
+
+.hero .version-link{display:inline-block;background:var(--lilac,#ececff);color:#3837ad;font-size:14px;line-height:1.5;font-weight:650;border-radius:13px;padding:7px 13px}
+.hero .version-link:hover{background:#dfdfff}
+.hero>.version-link{margin:-8px auto 20px}
+.locale-release span{display:block;margin-top:7px}
+.locale-hero .locale-actions{margin-top:20px}
+.version-preview{margin-top:24px;padding:18px 22px;border-radius:18px;background:#ececff}
+.version-preview h3{margin:0;color:#3837ad;font-size:17px;letter-spacing:0;line-height:1.5}
+.version-preview p{margin:6px 0 0;color:#39384e;font-size:16px;line-height:1.75}
