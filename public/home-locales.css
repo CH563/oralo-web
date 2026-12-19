@@ -88,6 +88,6 @@ html:is([lang=ko],[lang=ja],[lang=zh-Hant]) .brand-cn{display:none}
 .hero>.version-link{margin:-8px auto 20px}
 .locale-release span{display:block;margin-top:7px}
 .locale-hero .locale-actions{margin-top:20px}
-.version-preview{margin-top:24px;padding:18px 22px;border-radius:18px;background:#ececff}
-.version-preview h3{margin:0;color:#3837ad;font-size:17px;letter-spacing:0;line-height:1.5}
-.version-preview p{margin:6px 0 0;color:#39384e;font-size:16px;line-height:1.75}
+.release-notes{margin-top:24px;padding:18px 22px;border-radius:18px;background:#ececff}
+.release-notes h3{margin:0;color:#3837ad;font-size:17px;letter-spacing:0;line-height:1.5}
+.release-notes p{margin:6px 0 0;color:#39384e;font-size:16px;line-height:1.75}

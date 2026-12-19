@@ -12,7 +12,7 @@ canonical: https://oralo.fun/en/blog/cut-a-speech-to-time/
 translationUrl: https://oralo.fun/zh/blog/cut-a-speech-to-time/
 draftedAt: 2026-12-03
 datePublished: 2026-12-03T10:25:56+08:00
-dateModified: 2026-12-03T10:25:56+08:00
+dateModified: 2026-12-19T16:12:03+08:00
 author: null
 publisher: Oralo
 heroImage: null
@@ -105,7 +105,7 @@ If you need to switch apps during the talk and still want the script in view, fo
 
 If you are speaking to camera, [How to prepare a script you can deliver to the camera](https://oralo.fun/en/blog/on-camera-update/) covers placing the next line near the lens. To check whether your current browser can reach a camera or microphone, you can use the [camera test](https://oralo.fun/en/tools/camera-test/) and the [microphone test](https://oralo.fun/en/tools/microphone-test/). They only check input in that browser. After you stop, select the devices again in your meeting app and do a short check there.
 
-To rehearse your shortened script on iPhone, iPad, or Mac in a region where the app is available, open [Oralo on the App Store](https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605). This is an ordinary download link; it does not send the article or any script from the web tools to the app. A single purchase under the same Apple Account can be used on all three devices, where universal purchase is offered; scripts stay on the device and do not sync automatically. Check availability in your region's App Store.
+To rehearse your shortened script on iPhone, iPad, or Mac in a region where the app is available, open [Oralo on the App Store](https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605). This is an ordinary download link; it does not send the article or any script from the web tools to the app. With the same Apple Account, you can use Oralo on iPhone, iPad, and Mac where the App Store offers universal purchase. Scripts are saved locally by default. Turn on iCloud sync on each device to share scripts and pronunciation hints. Rehearsal records stay on the device where you practiced. Check availability in your region's App Store.
 
 ## Questions that come up in practice
 

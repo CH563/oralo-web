@@ -12,7 +12,7 @@ canonical: https://oralo.fun/en/blog/end-a-short-presentation/
 translationUrl: https://oralo.fun/zh/blog/end-a-short-presentation/
 draftedAt: 2026-12-02
 datePublished: 2026-12-02T10:30:56+08:00
-dateModified: 2026-12-02T10:30:56+08:00
+dateModified: 2026-12-19T16:12:03+08:00
 author: null
 publisher: Oralo
 heroImage: null
@@ -96,7 +96,7 @@ If you need to keep the script visible while you switch apps, follow the [floati
 
 If the talk is on camera, [How to prepare a script you can deliver to the camera](https://oralo.fun/en/blog/on-camera-update/) covers how to place the next line and look at the lens. To check whether the current browser can see a picture or hear a voice, you can use the [online webcam test](https://oralo.fun/en/tools/camera-test/) and the [online microphone test](https://oralo.fun/en/tools/microphone-test/). They only check input in that browser. After you stop, select the device again in the meeting app and do a short check there.
 
-To rehearse your own close on iPhone, iPad, or Mac where the app is available, open [Oralo on the App Store](https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605). This is an ordinary download link; it does not carry the article or a script from a web tool into the app. Under the same Apple Account, one get can be used on all three devices, where available, according to the store’s universal-purchase terms. Scripts stay on the device and do not sync automatically. Availability still depends on the App Store in your region.
+To rehearse your own close on iPhone, iPad, or Mac where the app is available, open [Oralo on the App Store](https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605). This is an ordinary download link; it does not carry the article or a script from a web tool into the app. With the same Apple Account, you can use Oralo on iPhone, iPad, and Mac where the App Store offers universal purchase. Scripts are saved locally by default. Turn on iCloud sync on each device to share scripts and pronunciation hints. Rehearsal records stay on the device where you practiced. Availability still depends on the App Store in your region.
 
 ## Questions that come up in practice
 

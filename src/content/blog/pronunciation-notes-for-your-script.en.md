@@ -12,7 +12,7 @@ canonical: https://oralo.fun/en/blog/pronunciation-notes-for-your-script/
 translationUrl: https://oralo.fun/zh/blog/pronunciation-notes-for-your-script/
 draftedAt: 2026-12-10
 datePublished: 2026-12-10T11:18:38+08:00
-dateModified: 2026-12-10T17:06:43+08:00
+dateModified: 2026-12-19T16:12:03+08:00
 author: null
 publisher: Oralo
 heroImage: null
@@ -98,11 +98,11 @@ If you can look at prompts while you speak, keep the pronunciation notes in the 
 
 In the [online teleprompter](https://oralo.fun/en/tools/teleprompter/), you can select a word or short phrase in the script editor and add a Chinese pinyin or US English IPA reference, then review, edit, and save it. Only the selected occurrence is annotated, and the original script stays unchanged. Check names and alternative readings yourself. Editing marked text removes its hint. The tool scrolls at the speed you set. It does not listen to the microphone, and it cannot float over other apps. The script stays only on the current page and is cleared if you leave or refresh.
 
-In regions where it is available, you can also prepare in Oralo on iPhone, iPad, or Mac. The current site says you can select a Chinese or English word while preparing, then add, check, and save its pinyin or IPA; while you speak, the hint stays above the word. The app offers reference playback of English words while preparing and shows silent reading hints while you present. After rehearsal, you can revisit the original line and check a word. These are review aids, not a speaking score, and they do not automatically decide that a word was mispronounced.
+In regions where it is available, you can also prepare in Oralo on iPhone, iPad, or Mac. Select a word and add Chinese pinyin, English IPA, Japanese kana or Korean romanization. Listen to the word or hear the entire script read aloud with synchronized highlighting. Your hints appear above the text as you speak. They don’t change how the system voice pronounces a word. After rehearsal, you can revisit the original line and check a word. These are review aids, not a speaking score, and they do not automatically decide that a word was mispronounced.
 
 Voice following is designed to wait when you pause. If you stop before a word to think about its pronunciation, the prompt waits with you. That does not mean it can judge whether your pronunciation is correct. If you go off script and it recognizes clear words from the script, it will try to return to that line or nearby later text. It does not guarantee a jump to an arbitrary distant paragraph. You can also choose a line yourself, and a manual choice takes priority. Voice following requires microphone permission and a supported Apple on-device speech model that is installed on the device. See the [voice following guide](https://oralo.fun/en/voice-following/) for the steps.
 
-To prepare scripts and keep pronunciation hints, in regions where the app is available, open [Oralo on the App Store](https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605). This is an ordinary download link; it does not send the script from the article or the web tools to the app. Under the same Apple Account, one get can be used on iPhone, iPad, and Mac, where available (follow the store’s universal-purchase wording). Scripts stay on the device and do not sync automatically. Availability follows the App Store in your region. Oralo is not yet available on the App Store in mainland China, because the required filing is not complete.
+To prepare scripts and keep pronunciation hints, in regions where the app is available, open [Oralo on the App Store](https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605). This is an ordinary download link; it does not send the script from the article or the web tools to the app. With the same Apple Account, you can use Oralo on iPhone, iPad, and Mac where the App Store offers universal purchase. Scripts are saved locally by default. Turn on iCloud sync on each device to share scripts and pronunciation hints. Rehearsal records stay on the device where you practiced. Availability follows the App Store in your region. Oralo is not yet available on the App Store in mainland China, because the required filing is not complete.
 
 ## Questions that come up in practice
 

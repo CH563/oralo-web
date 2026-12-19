@@ -6,7 +6,7 @@ const read = file => readFileSync(new URL('../public/' + file, import.meta.url),
 const origin = 'https://oralo.fun';
 const locales = {zh:'zh-Hans','zh-hant':'zh-Hant',en:'en',ja:'ja',ko:'ko'};
 const headings = {ja:'プロンプターアプリ',ko:'프롬프터 앱','zh-hant':'提詞機 App'};
-const preview = {ja:/日本語.*1\.1.*予定/,ko:/한국어.*1\.1.*예정/,'zh-hant':/現已支援繁體中文.*預計.*1\.1/};
+const localFeatures = {ja:/日本語.*声に合わせて/,ko:/한국어.*대본이 넘어갑니다/,'zh-hant':/繁體中文.*日語或韓語/};
 const product = JSON.parse(readFileSync(new URL('../src/content/product.json',import.meta.url),'utf8'));
 
 test('all product editions link back to one another in the head and the language menu', () => {
@@ -33,6 +33,8 @@ test('all product editions link back to one another in the head and the language
     assert.deepEqual(new Set(graph.find(node=>node['@type']==='WebSite').inLanguage),new Set(Object.values(locales)));
     const app = graph.find(node=>node['@type']==='SoftwareApplication');
     assert.equal(app.installUrl,product.appStoreUrl);
+    assert.equal(app.softwareVersion,'1.1.0');
+    assert.deepEqual(new Set(app.inLanguage),new Set(Object.values(locales)));
     const content = html.split('<body>')[1];
     assert.ok(content.includes(app.description));
     assert.ok(content.includes(app.softwareRequirements));
@@ -42,14 +44,16 @@ test('all product editions link back to one another in the head and the language
     for (const id of ['inside','floating','mirror','macos','languages','faq','download']) {
       assert.ok(content.includes('id="'+id+'"'),slug+'/'+id);
     }
-    const notice = {zh:'即将推出','zh-hant':'即將推出',ja:'近日公開',ko:'곧 출시',en:'is coming soon'}[slug];
+    const notice = {zh:'已上线','zh-hant':'現已推出',ja:'公開中',ko:'출시',en:'is available now'}[slug];
     const hero = content.match(/<a class="version-link" href="#languages">(.*?)<\/a>/)[1];
-    assert.ok(hero.includes('Oralo 1.1 '+notice));
-    const upcoming = content.match(/<div class="version-preview">([\s\S]*?)<\/div>/)[1];
-    assert.ok(upcoming.includes(notice) && upcoming.includes('iCloud'));
+    const label = 'Oralo '+product.softwareVersion+' '+notice;
+    assert.ok(hero.includes(label));
+    const notes = content.match(/<div class="release-notes">([\s\S]*?)<\/div>/)[1];
+    assert.ok(notes.includes(label) && notes.includes('iCloud'));
+    assert.doesNotMatch(html,/coming soon|upcoming|will add|planned for Oralo|即将推出|即將推出|預計|近日公開|対応予定|곧 출시|지원할 예정/i);
     if (!headings[slug]) continue;
     assert.ok(head.match(/<title>(.*)<\/title>/)[1].includes(headings[slug]));
-    assert.match(content.match(/class="locale-release">(.*?)<\/p>/)[1],preview[slug]);
+    assert.match(content.match(/class="locale-release">(.*?)<\/p>/)[1],localFeatures[slug]);
     assert.doesNotMatch(content,/href="\/(?:ja|ko|zh-hant)\/[^"#?]+/);
     assert.doesNotMatch(head,/src="\/(?:app|translations)\.js"/);
     for (const [,ref] of content.matchAll(/(?:href|src)="([^"]+)"/g)){

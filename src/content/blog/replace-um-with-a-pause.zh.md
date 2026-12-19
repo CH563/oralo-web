@@ -12,7 +12,7 @@ canonical: https://oralo.fun/zh/blog/replace-um-with-a-pause/
 translationUrl: https://oralo.fun/en/blog/replace-um-with-a-pause/
 draftedAt: 2026-12-08
 datePublished: 2026-12-08T11:38:09+08:00
-dateModified: 2026-12-08T11:38:09+08:00
+dateModified: 2026-12-19T16:12:03+08:00
 author: null
 publisher: Oralo
 heroImage: null
@@ -91,7 +91,7 @@ heroImage: null
 
 如果这次是对着镜头讲，空隙里的声音会更明显，因为听众看着你的脸。入口句更要短，好让你停住之后还能看向镜头，见[《对着镜头讲，怎样备稿和看向镜头》](https://oralo.fun/zh/blog/on-camera-update/)。
 
-要在可用地区用 iPhone、iPad 或 Mac 对着标好停顿的稿排练，可打开 [App Store 上的 Oralo](https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605)。这是普通的下载链接，不会把文章或网页工具里的讲稿传到 App。同一 Apple 账户下的一次获取可用于这三种设备（以商店「通用购买」说明为准）；讲稿保存在本机，不会自动在设备之间同步。请以所在地区 App Store 的可用情况为准。暂未在中国大陆 App Store 提供，原因是尚未完成备案。
+要在可用地区用 iPhone、iPad 或 Mac 对着标好停顿的稿排练，可打开 [App Store 上的 Oralo](https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605)。这是普通的下载链接，不会把文章或网页工具里的讲稿传到 App。同一 Apple 账户下的一次获取可用于这三种设备（以商店「通用购买」说明为准）。讲稿默认保存在本机。在各台设备上开启 iCloud 同步后，讲稿和注音会同步，排练记录仍留在本机。请以所在地区 App Store 的可用情况为准。暂未在中国大陆 App Store 提供，原因是尚未完成备案。
 
 ## 几个实际会碰到的问题
 

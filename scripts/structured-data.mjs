@@ -31,6 +31,8 @@ export function structuredData({canonical, title, description, language, kind, p
       '@type': 'SoftwareApplication', '@id': applicationId,
       name: product.name, url: `${origin}/`,
       identifier: product.appStoreId,
+      softwareVersion: product.softwareVersion,
+      inLanguage: product.interfaceLanguages,
       description: copy.productSummary,
       applicationCategory: product.applicationCategory,
       operatingSystem: product.operatingSystem,

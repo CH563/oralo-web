@@ -12,7 +12,7 @@ canonical: https://oralo.fun/en/blog/start-a-short-presentation/
 translationUrl: https://oralo.fun/zh/blog/start-a-short-presentation/
 draftedAt: 2026-11-30
 datePublished: 2026-11-30T11:08:45+08:00
-dateModified: 2026-11-30T11:08:45+08:00
+dateModified: 2026-12-19T16:12:03+08:00
 author: null
 publisher: Oralo
 heroImage: null
@@ -94,7 +94,7 @@ If you need to keep the script visible while you switch apps, follow the [floati
 
 If the talk is on camera, [How to prepare a script you can deliver to the camera](https://oralo.fun/en/blog/on-camera-update/) covers how to place the next line and look at the lens. To check whether the current browser can see a picture or hear a voice, you can use the [online webcam test](https://oralo.fun/en/tools/camera-test/) and the [online microphone test](https://oralo.fun/en/tools/microphone-test/). They only check input in that browser. After you stop, select the devices again in the meeting app and do a short check there.
 
-To rehearse your own opening on iPhone, iPad, or Mac where the app is available, [view Oralo on the App Store](https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605). This is an ordinary download link. It does not send the script from the article or the tools to the app. Under the same Apple Account, one purchase can be used on these three devices where the store offers universal purchase; scripts stay on the device and do not sync automatically. Check availability in your region’s App Store.
+To rehearse your own opening on iPhone, iPad, or Mac where the app is available, [view Oralo on the App Store](https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605). This is an ordinary download link. It does not send the script from the article or the tools to the app. With the same Apple Account, you can use Oralo on iPhone, iPad, and Mac where the App Store offers universal purchase. Scripts are saved locally by default. Turn on iCloud sync on each device to share scripts and pronunciation hints. Rehearsal records stay on the device where you practiced. Check availability in your region’s App Store.
 
 ## A few practical questions
 

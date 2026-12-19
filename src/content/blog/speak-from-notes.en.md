@@ -12,7 +12,7 @@ canonical: https://oralo.fun/en/blog/speak-from-notes/
 translationUrl: https://oralo.fun/zh/blog/speak-from-notes/
 draftedAt: 2026-12-07
 datePublished: 2026-12-07T10:35:42+08:00
-dateModified: 2026-12-07T10:35:42+08:00
+dateModified: 2026-12-19T16:12:03+08:00
 author: null
 publisher: Oralo
 heroImage: null
@@ -96,7 +96,7 @@ If you want the notes in a floating window while you switch apps, follow the [fl
 
 If you are speaking to camera, keep the notes short enough that you still have time to look at the lens. See [How to prepare a script you can deliver to the camera](https://oralo.fun/en/blog/on-camera-update/). To check whether the current browser can reach your camera or microphone, use the [camera test](https://oralo.fun/en/tools/camera-test/) and the [microphone test](https://oralo.fun/en/tools/microphone-test/). They only check input in that browser. When you stop, select the device again in your meeting app and do a short check there.
 
-To rehearse from your notes, in regions where the app is available, open [Oralo on the App Store](https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605). This is an ordinary download link; it does not send the script from the article or the web tools to the app. Under the same Apple Account, one get can be used on iPhone, iPad, and Mac, where available (follow the store’s universal-purchase wording). Scripts stay on the device and do not sync automatically. Availability follows the App Store in your region. Oralo is not yet available on the App Store in mainland China, because the required filing is not complete.
+To rehearse from your notes, in regions where the app is available, open [Oralo on the App Store](https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605). This is an ordinary download link; it does not send the script from the article or the web tools to the app. With the same Apple Account, you can use Oralo on iPhone, iPad, and Mac where the App Store offers universal purchase. Scripts are saved locally by default. Turn on iCloud sync on each device to share scripts and pronunciation hints. Rehearsal records stay on the device where you practiced. Availability follows the App Store in your region. Oralo is not yet available on the App Store in mainland China, because the required filing is not complete.
 
 ## Questions that come up in practice
 

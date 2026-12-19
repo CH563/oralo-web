@@ -12,7 +12,7 @@ canonical: https://oralo.fun/zh/blog/pronunciation-notes-for-your-script/
 translationUrl: https://oralo.fun/en/blog/pronunciation-notes-for-your-script/
 draftedAt: 2026-12-10
 datePublished: 2026-12-10T11:18:38+08:00
-dateModified: 2026-12-10T17:06:43+08:00
+dateModified: 2026-12-19T16:12:03+08:00
 author: null
 publisher: Oralo
 heroImage: null
@@ -98,11 +98,11 @@ heroImage: null
 
 网页上的[在线提词器](https://oralo.fun/zh/tools/teleprompter/)可以在讲稿编辑区选中需要提示的字词，添加中文拼音或美式英文音标参考，核对、修改并保存。只标注选中的这一处，原稿不被改写；姓名、多音字和英文的不同读法仍需你自己确认。修改被标注的文字会移除对应标注。它按你设定的速度滚动，不收音，也不能悬浮在其他 App 上方。讲稿只留在当前页面，离开或刷新后会清空。
 
-在可用地区，也可以在 iPhone、iPad 或 Mac 上的 Oralo 里备稿。按官网当前说明，你可以在备稿时选中中文或英文词，添加、核对并保存拼音或音标；开讲后，注音显示在对应字词上方。App 在备稿时提供英文原词的参考试听，演讲时仅显示注音。排练之后，可以回看原句、主动核对读音；这些记录帮助复盘，不是演讲评分，也不会自动判定某个词读错。
+在可用地区，也可以在 iPhone、iPad 或 Mac 上的 Oralo 里备稿。选中难读的词，添加中文拼音、英文音标、日语假名或韩语罗马字。备稿时可以试听原词，也可以全文试听，跟着高亮核对容易卡住的句子。注音不会改变系统朗读的发音。开讲时，读音显示在对应字词上方。排练之后，可以回看原句、主动核对读音；这些记录帮助复盘，不是演讲评分，也不会自动判定某个词读错。
 
 语音跟随在设计上会于停顿时等待。如果你在某个词前停下来想读音，提示会停在那里等你；但这不等于它能替你判断读音是否正确。离稿后识别到明确的原稿内容时，会尝试接回原句或附近后文，不保证能跳到任意较远的段落；也可以手动选一句，手动选择优先。语音跟随需要麦克风权限，以及设备支持并已安装的 Apple 本机语音模型。具体步骤见[语音跟随说明](https://oralo.fun/zh/voice-following/)。
 
-要在可用地区用 iPhone、iPad 或 Mac 备稿并保留读音提示，可打开 [App Store 上的 Oralo](https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605)。这是普通的下载链接，不会把文章或网页工具里的讲稿传到 App。同一 Apple 账户下的一次获取可用于这三种设备（以商店「通用购买」说明为准）；讲稿保存在本机，不会自动在设备之间同步。请以所在地区 App Store 的可用情况为准。暂未在中国大陆 App Store 提供，原因是尚未完成备案。
+要在可用地区用 iPhone、iPad 或 Mac 备稿并保留读音提示，可打开 [App Store 上的 Oralo](https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605)。这是普通的下载链接，不会把文章或网页工具里的讲稿传到 App。同一 Apple 账户下的一次获取可用于这三种设备（以商店「通用购买」说明为准）。讲稿默认保存在本机。在各台设备上开启 iCloud 同步后，讲稿和注音会同步，排练记录仍留在本机。请以所在地区 App Store 的可用情况为准。暂未在中国大陆 App Store 提供，原因是尚未完成备案。
 
 ## 几个实际会碰到的问题
 

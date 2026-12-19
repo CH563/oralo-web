@@ -33,8 +33,8 @@ const recallPublishedAt = '2026-12-09T10:39:08+08:00';
 const recallPublishedPattern = recallPublishedAt.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const pronunciationPublishedAt = '2026-12-10T11:18:38+08:00';
 const pronunciationPublishedPattern = pronunciationPublishedAt.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const pronunciationModifiedAt = '2026-12-10T17:06:43+08:00';
-const pronunciationModifiedPattern = pronunciationModifiedAt.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const releaseModifiedAt = '2026-12-19T16:12:03+08:00';
+const releaseModifiedPattern = releaseModifiedAt.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const publishedSlugs = ['five-minute-work-update', 'get-back-on-script', 'dingtalk-window-casting-teleprompter', 'from-slides-to-script', 'on-camera-update', 'one-minute-standup', 'start-a-short-presentation', 'teleprompter-for-podcasts', 'teleprompter-for-presentations', 'teleprompter-for-youtube', 'teleprompter-for-zoom', 'end-a-short-presentation', 'cut-a-speech-to-time', 'speak-from-notes', 'replace-um-with-a-pause', 'remember-a-speech-without-memorizing', 'pronunciation-notes-for-your-script'];
 const draftSlugHeader = '/:lang(zh|en)/blog/:slug((?!(?:five-minute-work-update|get-back-on-script|dingtalk-window-casting-teleprompter|from-slides-to-script|on-camera-update|one-minute-standup|start-a-short-presentation|teleprompter-for-youtube|teleprompter-for-presentations|teleprompter-for-podcasts|teleprompter-for-zoom|end-a-short-presentation|cut-a-speech-to-time|speak-from-notes|replace-um-with-a-pause|remember-a-speech-without-memorizing|pronunciation-notes-for-your-script)(?:/|$))[a-z0-9-]+)';
 
@@ -837,7 +837,7 @@ test('the short-presentation article is published with its Shanghai time and the
   const store = 'https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605';
   const copy = {
     zh: {
-      hash: '7082e3b3931ec2ef7e3e2f048b3c0c127e3a836b76f061ed4be423fecb60e157',
+      hash: '0d42ab7e464a3e26dd88b5ef502bbf008607db8dde9012ece70d9f406762466b',
       title: '短分享怎样开场，让人马上听出这次要解决什么',
       seoTitle: '短分享怎样开场：先说出判断和请求 · Oralo',
       excerpt: '开场不是一段更热闹的开场白。先让人听见这次要解决什么、你的判断是什么、需要大家做什么，再展开理由和方案。',
@@ -877,7 +877,7 @@ test('the short-presentation article is published with its Shanghai time and the
       ]
     },
     en: {
-      hash: '10bc7ecf4def00031b9ac5227ad5a8394ac0c0852e8891c1d0bf055ed12b61ad',
+      hash: '7431cbae88ef85d504f54e27b7bec9dd38d8e175b88b31e34a9ab265eda31553',
       title: 'How to start a short presentation without a long warm-up',
       seoTitle: 'How to start a short presentation so the room gets the point · Oralo',
       excerpt: 'An opening is not a warmer introduction. Let people hear what this talk is for, what you have concluded, and what you need, before you expand on the reasoning.',
@@ -897,7 +897,7 @@ test('the short-presentation article is published with its Shanghai time and the
         'System Camera photo preview was checked on iPhone 15 Pro / iOS 18.1.',
         'This article does not include a new screen recording or device test, and it does not treat the published scope as proof that every meeting app works.',
         'This is an ordinary download link. It does not send the script from the article or the tools to the app.',
-        'where the store offers universal purchase',
+        'on iPhone, iPad, and Mac where the App Store offers universal purchase',
         'Hear your script before you speak'
       ],
       links: [
@@ -924,7 +924,7 @@ test('the short-presentation article is published with its Shanghai time and the
     assert.match(source, /^reviewStatus: approved$/m);
     assert.match(source, /^draftedAt: 2026-11-30$/m);
     assert.match(source, new RegExp(`^datePublished: ${openingPublishedPattern}$`, 'm'));
-    assert.match(source, new RegExp(`^dateModified: ${openingPublishedPattern}$`, 'm'));
+    assert.match(source, new RegExp(`^dateModified: ${releaseModifiedPattern}$`, 'm'));
     assert.notEqual(openingPublishedAt, '2026-11-30');
     assert.match(source, /^author: null$/m);
     assert.match(source, /^heroImage: null$/m);
@@ -950,8 +950,8 @@ test('the short-presentation article is published with its Shanghai time and the
     assert.match(article, /https:\/\/github\.com\/CH563"/);
     const expectedLabel = publicationLabel(openingPublishedAt, lang);
     const times = [...article.matchAll(/<time datetime="([^"]+)">([^<]+)<\/time>/g)];
-    assert.deepEqual(times.map(match => match[1]), [openingPublishedAt, openingPublishedAt], lang);
-    assert.deepEqual(times.map(match => match[2]), [expectedLabel, expectedLabel], lang);
+    assert.deepEqual(times.map(match => match[1]), [openingPublishedAt, releaseModifiedAt], lang);
+    assert.deepEqual(times.map(match => match[2]), [expectedLabel, publicationLabel(releaseModifiedAt, lang)], lang);
     for (const label of times.map(match => match[2])) assert.doesNotMatch(label, /\+08:00|CST|UTC|GMT|时区/);
     assert.match(article, lang === 'zh' ? /发布于/ : /Published/);
     assert.match(article, lang === 'zh' ? /更新于/ : /Updated/);
@@ -981,7 +981,7 @@ test('the short-presentation article is published with its Shanghai time and the
     assert.equal(posting.headline, copy[lang].title);
     assert.equal(posting.description, html.match(/<meta name="description" content="([^"]+)"/)[1]);
     assert.equal(posting.datePublished, openingPublishedAt);
-    assert.equal(posting.dateModified, openingPublishedAt);
+    assert.equal(posting.dateModified, releaseModifiedAt);
     assert.deepEqual(posting.author, publisher);
     assert.equal(posting.url, `${origin}${route}`);
     assert.equal(posting.image, undefined);
@@ -997,7 +997,7 @@ test('the short-presentation article is published with its Shanghai time and the
     assert.ok(card.includes(`<time datetime="${openingPublishedAt}">${publicationLabel(openingPublishedAt, lang)}</time>`));
     assert.doesNotMatch(card, /blog-draft-banner|blog-byline|<time datetime="2026-11-30">/);
     assert.ok(cards.findIndex(item => item.includes("one-minute-standup")) < cards.findIndex(item => item.includes(`href="${route}"`)));
-    assert.match(read('public/sitemap.xml'), new RegExp(`<loc>${origin}${route}</loc><lastmod>${openingPublishedPattern}</lastmod>`));
+    assert.match(read('public/sitemap.xml'), new RegExp(`<loc>${origin}${route}</loc><lastmod>${releaseModifiedPattern}</lastmod>`));
     assert.doesNotMatch(read('public/sitemap.xml'), /<lastmod>2026-11-30<\/lastmod>|status: draft|noindex/);
   }
   assert.ok(read('public/sitemap.xml').includes(`<loc>${origin}/zh/blog/</loc><lastmod>${read('src/content/blog/pronunciation-notes-for-your-script.zh.md').match(/^datePublished: (.+)$/m)[1]}</lastmod>`));
@@ -1010,7 +1010,7 @@ test('the closing article is published with its Shanghai time and the site publi
   const store = 'https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605';
   const copy = {
     zh: {
-      hash: 'c24dba2697862fa0e15abd535de6879032ba92cd6018c73bf6b80b7dfc3649cb',
+      hash: '850b87222cba5977506d3874b6e6fcf5e46d390b2ae1622b89113d694685c443',
       title: '短分享怎样收尾，让人听清结论和下一步',
       seoTitle: '短分享怎样收尾：先说出结论和请求 · Oralo',
       excerpt: '收尾不是再补一段感谢。先让人再听见你的判断、今天要决定什么，以及接下来谁在什么时候跟进，再用自己的声音把这几句计时说完。',
@@ -1053,7 +1053,7 @@ test('the closing article is published with its Shanghai time and the site publi
       ]
     },
     en: {
-      hash: '8d99e617f951bc4511d61e7f5e64847de29c0df70eaad3ff70573b5a0ca7e65c',
+      hash: 'f18ad34b36458344cf8ba593968d949e6a223db2d2cd733b9c7e426075fb85af',
       title: 'How to end a short presentation without just saying thank you',
       seoTitle: 'How to end a short presentation: close with the decision · Oralo',
       excerpt: 'A close is not a longer thank-you. Let people hear your judgment again, what you need today, and who will follow up, then time those lines in your own voice.',
@@ -1074,7 +1074,7 @@ test('the closing article is published with its Shanghai time and the site publi
         'System Camera photo preview was checked on iPhone 15 Pro / iOS 18.1.',
         'This article does not include a new screen recording or device test, and it does not treat the published scope as proof that every meeting app works.',
         'This is an ordinary download link; it does not carry the article or a script from a web tool into the app.',
-        'according to the store’s universal-purchase terms'
+        'on iPhone, iPad, and Mac where the App Store offers universal purchase'
       ],
       links: [
         'https://oralo.fun/en/blog/five-minute-work-update/',
@@ -1103,7 +1103,7 @@ test('the closing article is published with its Shanghai time and the site publi
     assert.match(source, /^reviewStatus: approved$/m);
     assert.match(source, /^draftedAt: 2026-12-02$/m);
     assert.match(source, new RegExp(`^datePublished: ${closingPublishedPattern}$`, 'm'));
-    assert.match(source, new RegExp(`^dateModified: ${closingPublishedPattern}$`, 'm'));
+    assert.match(source, new RegExp(`^dateModified: ${releaseModifiedPattern}$`, 'm'));
     assert.notEqual(closingPublishedAt, '2026-12-02');
     assert.match(source, /^author: null$/m);
     assert.match(source, /^heroImage: null$/m);
@@ -1129,8 +1129,8 @@ test('the closing article is published with its Shanghai time and the site publi
     assert.match(article, /https:\/\/github\.com\/CH563"/);
     const expectedLabel = publicationLabel(closingPublishedAt, lang);
     const times = [...article.matchAll(/<time datetime="([^"]+)">([^<]+)<\/time>/g)];
-    assert.deepEqual(times.map(match => match[1]), [closingPublishedAt, closingPublishedAt], lang);
-    assert.deepEqual(times.map(match => match[2]), [expectedLabel, expectedLabel], lang);
+    assert.deepEqual(times.map(match => match[1]), [closingPublishedAt, releaseModifiedAt], lang);
+    assert.deepEqual(times.map(match => match[2]), [expectedLabel, publicationLabel(releaseModifiedAt, lang)], lang);
     for (const label of times.map(match => match[2])) assert.doesNotMatch(label, /\+08:00|CST|UTC|GMT|时区/);
     assert.match(article, lang === 'zh' ? /发布于/ : /Published/);
     assert.match(article, lang === 'zh' ? /更新于/ : /Updated/);
@@ -1161,7 +1161,7 @@ test('the closing article is published with its Shanghai time and the site publi
     assert.equal(posting.headline, copy[lang].title);
     assert.equal(posting.description, html.match(/<meta name="description" content="([^"]+)"/)[1]);
     assert.equal(posting.datePublished, closingPublishedAt);
-    assert.equal(posting.dateModified, closingPublishedAt);
+    assert.equal(posting.dateModified, releaseModifiedAt);
     assert.deepEqual(posting.author, publisher);
     assert.equal(posting.url, `${origin}${route}`);
     assert.equal(posting.image, undefined);
@@ -1180,7 +1180,7 @@ test('the closing article is published with its Shanghai time and the site publi
     assert.doesNotMatch(card, /blog-draft-banner|blog-byline|更新于|Updated|<time datetime="2026-12-02">/);
     assert.ok(cards.findIndex(item => item.includes('teleprompter-for-zoom')) < cards.findIndex(item => item.includes(`href="${route}"`)));
     assert.ok(cards.findIndex(item => item.includes(`href="${route}"`)) < cards.length - 1);
-    assert.match(read('public/sitemap.xml'), new RegExp(`<loc>${origin}${route}</loc><lastmod>${closingPublishedPattern}</lastmod>`));
+    assert.match(read('public/sitemap.xml'), new RegExp(`<loc>${origin}${route}</loc><lastmod>${releaseModifiedPattern}</lastmod>`));
     assert.doesNotMatch(read('public/sitemap.xml'), /<lastmod>2026-12-02<\/lastmod>|status: draft|noindex/);
   }
   assert.ok(read('public/sitemap.xml').includes(`<loc>${origin}/zh/blog/</loc><lastmod>${read('src/content/blog/pronunciation-notes-for-your-script.zh.md').match(/^datePublished: (.+)$/m)[1]}</lastmod>`));
@@ -1193,7 +1193,7 @@ test('the cutting article is published with its Shanghai time and the site publi
   const store = 'https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605';
   const copy = {
     zh: {
-      hash: '7e308029ce5fd0f1178498552218dd386b0af45cbbe4dc814bf5667435276292',
+      hash: '9ea676f2f811f7525fbc61289e4be94356afe6133a4f399f990fe0816a4f90fb',
       title: '时间不够时，怎样把讲稿删到能讲完',
       seoTitle: '讲稿超时了怎么办：先删重复，再自己计时 · Oralo',
       excerpt: '不要靠加快语速把超时的稿塞进时限。先保护判断和请求，再删重复总结、已知背景和只适合扫一眼的清单，然后用自己的声音把删后的稿计时讲完。',
@@ -1237,7 +1237,7 @@ test('the cutting article is published with its Shanghai time and the site publi
       ]
     },
     en: {
-      hash: '16a166c11c802d59b5820dc4be1399d5bc94ddd578a5d574b87a7f07d0b85358',
+      hash: '77286999b4d00493d0e3f711d02ee8663f48738c4c3cb925ca587ae6e9b21bcf',
       title: 'How to cut a talk so it fits the time you have',
       seoTitle: 'How to cut a talk that runs too long · Oralo',
       excerpt: 'Do not rely on talking faster to fit a long draft into a short slot. Protect the judgment and the request, cut repeated summaries and lists that belong on a slide, then time the shortened script in your own voice.',
@@ -1257,7 +1257,7 @@ test('the cutting article is published with its Shanghai time and the site publi
         'System Camera photo preview was checked on iPhone 15 Pro / iOS 18.1.',
         'This article includes no new screen recording or device test, and it does not treat the published scope as support for every meeting app.',
         'This is an ordinary download link; it does not send the article or any script from the web tools to the app.',
-        'where universal purchase is offered'
+        'on iPhone, iPad, and Mac where the App Store offers universal purchase'
       ],
       links: [
         'https://oralo.fun/en/blog/five-minute-work-update/',
@@ -1288,7 +1288,7 @@ test('the cutting article is published with its Shanghai time and the site publi
     assert.match(source, /^reviewStatus: approved$/m);
     assert.match(source, /^draftedAt: 2026-12-03$/m);
     assert.match(source, new RegExp(`^datePublished: ${cuttingPublishedPattern}$`, 'm'));
-    assert.match(source, new RegExp(`^dateModified: ${cuttingPublishedPattern}$`, 'm'));
+    assert.match(source, new RegExp(`^dateModified: ${releaseModifiedPattern}$`, 'm'));
     assert.notEqual(cuttingPublishedAt, '2026-12-03');
     assert.match(source, /^author: null$/m);
     assert.match(source, /^heroImage: null$/m);
@@ -1314,8 +1314,8 @@ test('the cutting article is published with its Shanghai time and the site publi
     assert.match(article, /https:\/\/github\.com\/CH563"/);
     const expectedLabel = publicationLabel(cuttingPublishedAt, lang);
     const times = [...article.matchAll(/<time datetime="([^"]+)">([^<]+)<\/time>/g)];
-    assert.deepEqual(times.map(match => match[1]), [cuttingPublishedAt, cuttingPublishedAt], lang);
-    assert.deepEqual(times.map(match => match[2]), [expectedLabel, expectedLabel], lang);
+    assert.deepEqual(times.map(match => match[1]), [cuttingPublishedAt, releaseModifiedAt], lang);
+    assert.deepEqual(times.map(match => match[2]), [expectedLabel, publicationLabel(releaseModifiedAt, lang)], lang);
     for (const label of times.map(match => match[2])) assert.doesNotMatch(label, /\+08:00|CST|UTC|GMT|时区/);
     assert.match(article, lang === 'zh' ? /发布于/ : /Published/);
     assert.match(article, lang === 'zh' ? /更新于/ : /Updated/);
@@ -1346,7 +1346,7 @@ test('the cutting article is published with its Shanghai time and the site publi
     assert.equal(posting.headline, copy[lang].title);
     assert.equal(posting.description, html.match(/<meta name="description" content="([^"]+)"/)[1]);
     assert.equal(posting.datePublished, cuttingPublishedAt);
-    assert.equal(posting.dateModified, cuttingPublishedAt);
+    assert.equal(posting.dateModified, releaseModifiedAt);
     assert.deepEqual(posting.author, publisher);
     assert.equal(posting.url, `${origin}${route}`);
     assert.equal(posting.image, undefined);
@@ -1365,7 +1365,7 @@ test('the cutting article is published with its Shanghai time and the site publi
     assert.doesNotMatch(card, /blog-draft-banner|blog-byline|更新于|Updated|<time datetime="2026-12-03">/);
     assert.ok(cards.findIndex(item => item.includes('end-a-short-presentation')) < cards.findIndex(item => item.includes(`href="${route}"`)));
     assert.ok(cards.findIndex(item => item.includes(`href="${route}"`)) < cards.length - 1);
-    assert.match(read('public/sitemap.xml'), new RegExp(`<loc>${origin}${route}</loc><lastmod>${cuttingPublishedPattern}</lastmod>`));
+    assert.match(read('public/sitemap.xml'), new RegExp(`<loc>${origin}${route}</loc><lastmod>${releaseModifiedPattern}</lastmod>`));
     assert.doesNotMatch(read('public/sitemap.xml'), /<lastmod>2026-12-03<\/lastmod>|status: draft|noindex/);
   }
   assert.ok(read('public/sitemap.xml').includes(`<loc>${origin}/zh/blog/</loc><lastmod>${read('src/content/blog/pronunciation-notes-for-your-script.zh.md').match(/^datePublished: (.+)$/m)[1]}</lastmod>`));
@@ -1378,7 +1378,7 @@ test('the speak-from-notes article is published with its Shanghai time and the s
   const store = 'https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605';
   const copy = {
     zh: {
-      hash: '16fc3fcad041dba9bf8c83b496a1834f594ca6658f46b589fad9bc8ce27f8c00',
+      hash: '81c95004b2e2f11d5a924982199bc216008641b007d6fc5d267e12a1d3dff4f2',
       title: '怎样按要点讲，而不是把稿子念完',
       seoTitle: '按要点讲，不把整篇稿念完：把判断、数字和请求写成能扫一眼的提示 · Oralo',
       excerpt: '不要把完整稿直接拿去现场宣读。先把判断、数字和请求收成能扫一眼的要点，再用自己的声音按这份要点把同一段讲完。',
@@ -1416,7 +1416,7 @@ test('the speak-from-notes article is published with its Shanghai time and the s
       ]
     },
     en: {
-      hash: '76a858fe951fbc6b8a588a16dfa9a1053680e5d75d42f6a93b84e4f9212a3b5a',
+      hash: '4d9dcd64d798d181f29c00bf682729ebc97643bf1bfe640440d7d2f9e5c08af5',
       title: 'How to speak from notes instead of reading the script',
       seoTitle: 'How to speak from notes in a work update · Oralo',
       excerpt: 'Do not take a full script into the room and read it end to end. Reduce it to notes you can glance at, then time a full pass from those notes in your own voice.',
@@ -1432,7 +1432,7 @@ test('the speak-from-notes article is published with its Shanghai time and the s
         'the system Camera photo preview has been verified on iPhone 15 Pro / iOS 18.1.',
         'This article has no new screen recording or device test, and it does not treat the published range as proof that every meeting app will work.',
         'This is an ordinary download link; it does not send the script from the article or the web tools to the app.',
-        'one get can be used on iPhone, iPad, and Mac, where available',
+        'on iPhone, iPad, and Mac where the App Store offers universal purchase',
         'Oralo is not yet available on the App Store in mainland China, because the required filing is not complete.'
       ],
       links: [
@@ -1461,7 +1461,7 @@ test('the speak-from-notes article is published with its Shanghai time and the s
     assert.match(source, /^reviewStatus: approved$/m);
     assert.match(source, /^draftedAt: 2026-12-07$/m);
     assert.match(source, new RegExp(`^datePublished: ${notesPublishedPattern}$`, 'm'));
-    assert.match(source, new RegExp(`^dateModified: ${notesPublishedPattern}$`, 'm'));
+    assert.match(source, new RegExp(`^dateModified: ${releaseModifiedPattern}$`, 'm'));
     assert.notEqual(notesPublishedAt, '2026-12-07');
     assert.match(source, /^author: null$/m);
     assert.match(source, /^heroImage: null$/m);
@@ -1487,8 +1487,8 @@ test('the speak-from-notes article is published with its Shanghai time and the s
     assert.match(article, /https:\/\/github\.com\/CH563"/);
     const expectedLabel = publicationLabel(notesPublishedAt, lang);
     const times = [...article.matchAll(/<time datetime="([^"]+)">([^<]+)<\/time>/g)];
-    assert.deepEqual(times.map(match => match[1]), [notesPublishedAt, notesPublishedAt], lang);
-    assert.deepEqual(times.map(match => match[2]), [expectedLabel, expectedLabel], lang);
+    assert.deepEqual(times.map(match => match[1]), [notesPublishedAt, releaseModifiedAt], lang);
+    assert.deepEqual(times.map(match => match[2]), [expectedLabel, publicationLabel(releaseModifiedAt, lang)], lang);
     for (const label of times.map(match => match[2])) assert.doesNotMatch(label, /\+08:00|CST|UTC|GMT|时区/);
     assert.match(article, lang === 'zh' ? /发布于/ : /Published/);
     assert.match(article, lang === 'zh' ? /更新于/ : /Updated/);
@@ -1514,7 +1514,7 @@ test('the speak-from-notes article is published with its Shanghai time and the s
     assert.equal(posting.headline, copy[lang].title);
     assert.equal(posting.description, html.match(/<meta name="description" content="([^"]+)"/)[1]);
     assert.equal(posting.datePublished, notesPublishedAt);
-    assert.equal(posting.dateModified, notesPublishedAt);
+    assert.equal(posting.dateModified, releaseModifiedAt);
     assert.deepEqual(posting.author, publisher);
     assert.equal(posting.url, `${origin}${route}`);
     assert.equal(posting.image, undefined);
@@ -1536,7 +1536,7 @@ test('the speak-from-notes article is published with its Shanghai time and the s
     assert.match(cards.at(-3), /replace-um-with-a-pause/);
     assert.match(cards.at(-2), /remember-a-speech-without-memorizing/);
     assert.match(cards.at(-1), /pronunciation-notes-for-your-script/);
-    assert.match(read('public/sitemap.xml'), new RegExp(`<loc>${origin}${route}</loc><lastmod>${notesPublishedPattern}</lastmod>`));
+    assert.match(read('public/sitemap.xml'), new RegExp(`<loc>${origin}${route}</loc><lastmod>${releaseModifiedPattern}</lastmod>`));
     assert.doesNotMatch(read('public/sitemap.xml'), /<lastmod>2026-12-07<\/lastmod>|status: draft|noindex|talk-slower/);
   }
   assert.ok(read('public/sitemap.xml').includes(`<loc>${origin}/zh/blog/</loc><lastmod>${read('src/content/blog/pronunciation-notes-for-your-script.zh.md').match(/^datePublished: (.+)$/m)[1]}</lastmod>`));
@@ -1551,7 +1551,7 @@ test('the replace-um-with-a-pause article is published with its Shanghai time an
   const store = 'https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605';
   const copy = {
     zh: {
-      hash: '14fb66dbe0344c8d8e26948e292ece373120a9f1cbd1b623481ea5d62dc314d8',
+      hash: '83ea6309c15bc0b4131eb5fa09e370b3ecf286fa0eb5afd1f4f25ef3822307b9',
       title: '汇报时嘴里的「嗯」「那个」，怎样换成停顿',
       seoTitle: '汇报时总说「嗯」「那个」：先标出空隙，再把下一句的开头写在眼前 · Oralo',
       excerpt: '不要靠临场提醒自己「别嗯」。先标出「嗯」「那个」出现的空隙，把下一句的开头写在那里，再用自己的声音练一次：到了空隙就停住，看着下一句再开口。',
@@ -1587,7 +1587,7 @@ test('the replace-um-with-a-pause article is published with its Shanghai time an
       ]
     },
     en: {
-      hash: 'b59fc8f16ca4944d10de79018b0bb5274c490537731d69ea854ebb554c6f57f1',
+      hash: '1611727d36ca499acb306afecce7bf3b8154161bdc0f547a06e7e41385b76104',
       title: 'How to replace “um” with a pause in a work update',
       seoTitle: 'How to stop saying “um” in a presentation: mark the gap and keep the next line in view · Oralo',
       excerpt: 'Do not rely on telling yourself not to say “um.” Mark the gap where it appears, write the start of the next sentence there, and rehearse stopping in that gap before you continue.',
@@ -1602,7 +1602,7 @@ test('the replace-um-with-a-pause article is published with its Shanghai time an
         'the system Camera photo preview has been verified on iPhone 15 Pro / iOS 18.1.',
         'This article has no new screen recording or device test, and it does not treat the published range as proof that every meeting app will work.',
         'This is an ordinary download link; it does not send the script from the article or the web tools to the app.',
-        'one get can be used on iPhone, iPad, and Mac, where available',
+        'on iPhone, iPad, and Mac where the App Store offers universal purchase',
         'Oralo is not yet available on the App Store in mainland China, because the required filing is not complete.',
         'Do not read that mark out loud, and do not replace it with “um.”'
       ],
@@ -1630,7 +1630,7 @@ test('the replace-um-with-a-pause article is published with its Shanghai time an
     assert.match(source, /^reviewStatus: approved$/m);
     assert.match(source, /^draftedAt: 2026-12-08$/m);
     assert.match(source, new RegExp(`^datePublished: ${pausePublishedPattern}$`, 'm'));
-    assert.match(source, new RegExp(`^dateModified: ${pausePublishedPattern}$`, 'm'));
+    assert.match(source, new RegExp(`^dateModified: ${releaseModifiedPattern}$`, 'm'));
     assert.notEqual(pausePublishedAt, '2026-12-08');
     assert.match(source, /^author: null$/m);
     assert.match(source, /^heroImage: null$/m);
@@ -1656,8 +1656,8 @@ test('the replace-um-with-a-pause article is published with its Shanghai time an
     assert.match(article, /https:\/\/github\.com\/CH563"/);
     const expectedLabel = publicationLabel(pausePublishedAt, lang);
     const times = [...article.matchAll(/<time datetime="([^"]+)">([^<]+)<\/time>/g)];
-    assert.deepEqual(times.map(match => match[1]), [pausePublishedAt, pausePublishedAt], lang);
-    assert.deepEqual(times.map(match => match[2]), [expectedLabel, expectedLabel], lang);
+    assert.deepEqual(times.map(match => match[1]), [pausePublishedAt, releaseModifiedAt], lang);
+    assert.deepEqual(times.map(match => match[2]), [expectedLabel, publicationLabel(releaseModifiedAt, lang)], lang);
     for (const label of times.map(match => match[2])) assert.doesNotMatch(label, /\+08:00|CST|UTC|GMT|时区/);
     assert.match(article, lang === 'zh' ? /发布于/ : /Published/);
     assert.match(article, lang === 'zh' ? /更新于/ : /Updated/);
@@ -1683,7 +1683,7 @@ test('the replace-um-with-a-pause article is published with its Shanghai time an
     assert.equal(posting.headline, copy[lang].title);
     assert.equal(posting.description, html.match(/<meta name="description" content="([^"]+)"/)[1]);
     assert.equal(posting.datePublished, pausePublishedAt);
-    assert.equal(posting.dateModified, pausePublishedAt);
+    assert.equal(posting.dateModified, releaseModifiedAt);
     assert.deepEqual(posting.author, publisher);
     assert.equal(posting.url, `${origin}${route}`);
     assert.equal(posting.image, undefined);
@@ -1703,7 +1703,7 @@ test('the replace-um-with-a-pause article is published with its Shanghai time an
     assert.match(cards.at(-2), /remember-a-speech-without-memorizing/);
     assert.match(cards.at(-1), /pronunciation-notes-for-your-script/);
     const sitemap = read('public/sitemap.xml');
-    assert.match(sitemap, new RegExp(`<loc>${origin}${route}</loc><lastmod>${pausePublishedPattern}</lastmod>`));
+    assert.match(sitemap, new RegExp(`<loc>${origin}${route}</loc><lastmod>${releaseModifiedPattern}</lastmod>`));
     assert.doesNotMatch(sitemap, /<lastmod>2026-12-08<\/lastmod>|talk-slower|replace-um-with-a-pause\/[^<]/);
   }
   assert.ok(read('public/sitemap.xml').includes(`<loc>${origin}/zh/blog/</loc><lastmod>${read('src/content/blog/pronunciation-notes-for-your-script.zh.md').match(/^datePublished: (.+)$/m)[1]}</lastmod>`));
@@ -1719,7 +1719,7 @@ test('the remember-a-speech-without-memorizing article is published with its Sha
   const store = 'https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605';
   const copy = {
     zh: {
-      hash: 'afe62d6efba9ef1389ee377afdd70ec6d4d624a8a2cecff8c28d85e86ab60cbf',
+      hash: '8fd6b75c95f59ab29d5cc960ebbee499d4ee05fcbb07ed2917ddbc8cd42ae438',
       title: '演讲前想把稿子背下来，不如先记住顺序：用回忆卡和遮稿回想来排练',
       seoTitle: '演讲前想背稿？先记住顺序，再用遮稿回想检查 · Oralo',
       excerpt: '背下每一句，不等于记住了要讲的顺序。先分段、写下每段开头和必须说准的内容，再用遮稿回想讲一遍，看哪一段接不上。',
@@ -1745,7 +1745,7 @@ test('the remember-a-speech-without-memorizing article is published with its Sha
       ]
     },
     en: {
-      hash: '43782c12fd201aba5fe7f814cf426c63eb7f929713342419241e8c2723ded6db',
+      hash: '9ca828f66583afc0905583d4fd35073a08ad42a96a5739d204cb2f9b559f16f8',
       title: 'How to remember a speech without memorizing every line: recall cards and covered-script practice',
       seoTitle: 'How to remember a speech without memorizing it word for word · Oralo',
       excerpt: 'Knowing every sentence is not the same as knowing the order. Split the talk into parts, write the opening of each part and the lines that must be exact, then cover the script and speak from the recall card.',
@@ -1781,7 +1781,7 @@ test('the remember-a-speech-without-memorizing article is published with its Sha
     assert.match(source, /^reviewStatus: approved$/m);
     assert.match(source, /^draftedAt: 2026-12-09$/m);
     assert.match(source, new RegExp(`^datePublished: ${recallPublishedPattern}$`, 'm'));
-    assert.match(source, new RegExp(`^dateModified: ${recallPublishedPattern}$`, 'm'));
+    assert.match(source, new RegExp(`^dateModified: ${releaseModifiedPattern}$`, 'm'));
     assert.notEqual(recallPublishedAt, '2026-12-09');
     assert.match(source, /^author: null$/m);
     assert.match(source, /^heroImage: null$/m);
@@ -1807,8 +1807,8 @@ test('the remember-a-speech-without-memorizing article is published with its Sha
     assert.match(article, /https:\/\/github\.com\/CH563"/);
     const expectedLabel = publicationLabel(recallPublishedAt, lang);
     const times = [...article.matchAll(/<time datetime="([^"]+)">([^<]+)<\/time>/g)];
-    assert.deepEqual(times.map(match => match[1]), [recallPublishedAt, recallPublishedAt], lang);
-    assert.deepEqual(times.map(match => match[2]), [expectedLabel, expectedLabel], lang);
+    assert.deepEqual(times.map(match => match[1]), [recallPublishedAt, releaseModifiedAt], lang);
+    assert.deepEqual(times.map(match => match[2]), [expectedLabel, publicationLabel(releaseModifiedAt, lang)], lang);
     for (const label of times.map(match => match[2])) assert.doesNotMatch(label, /\+08:00|CST|UTC|GMT|时区/);
     assert.match(article, lang === 'zh' ? /发布于/ : /Published/);
     assert.match(article, lang === 'zh' ? /更新于/ : /Updated/);
@@ -1834,7 +1834,7 @@ test('the remember-a-speech-without-memorizing article is published with its Sha
     assert.equal(posting.headline, copy[lang].title);
     assert.equal(posting.description, html.match(/<meta name="description" content="([^"]+)"/)[1]);
     assert.equal(posting.datePublished, recallPublishedAt);
-    assert.equal(posting.dateModified, recallPublishedAt);
+    assert.equal(posting.dateModified, releaseModifiedAt);
     assert.deepEqual(posting.author, publisher);
     assert.equal(posting.url, `${origin}${route}`);
     assert.equal(posting.image, undefined);
@@ -1853,7 +1853,7 @@ test('the remember-a-speech-without-memorizing article is published with its Sha
     assert.match(cards.at(-3), /replace-um-with-a-pause/);
     assert.match(cards.at(-1), /pronunciation-notes-for-your-script/);
     const sitemap = read('public/sitemap.xml');
-    assert.match(sitemap, new RegExp(`<loc>${origin}${route}</loc><lastmod>${recallPublishedPattern}</lastmod>`));
+    assert.match(sitemap, new RegExp(`<loc>${origin}${route}</loc><lastmod>${releaseModifiedPattern}</lastmod>`));
     assert.doesNotMatch(sitemap, /<lastmod>2026-12-09<\/lastmod>|talk-slower|remember-a-speech-without-memorizing\/[^<]/);
   }
   assert.ok(read('public/sitemap.xml').includes(`<loc>${origin}/zh/blog/</loc><lastmod>${read('src/content/blog/pronunciation-notes-for-your-script.zh.md').match(/^datePublished: (.+)$/m)[1]}</lastmod>`));
@@ -1869,7 +1869,7 @@ test('the pronunciation-notes-for-your-script article is published with its Shan
   const store = 'https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605';
   const copy = {
     zh: {
-      hash: 'aabf0529c4b5fe1feb566777919f77691974bf7b19a03dd0f0e2424ec441b6bc',
+      hash: '88ce80a5984e633bedc8ead423827aff83626767399e735b1e1d33864874732a',
       title: '汇报前拿不准的读音，怎样在稿上标出来：人名、多音字和英文术语',
       seoTitle: '汇报前给讲稿标读音：人名、多音字和英文术语 · Oralo',
       excerpt: '不要给整篇稿注音。先找出开口会犹豫的人名、多音字、术语和缩写，确认采用哪种读法，只标这几处，再把含这些词的句子单独出声练一遍。',
@@ -1891,7 +1891,7 @@ test('the pronunciation-notes-for-your-script article is published with its Shan
       ]
     },
     en: {
-      hash: 'b8f7660061ce00b5eb3b7c893c9e2ae7cede6b57c01167ae782f27bca3deecae',
+      hash: '5863136d6105766aed687ee0bd358baa43cee8e5a5706d4f139352f753bcd8c0',
       title: 'How to mark pronunciation in your script: names, tricky words, and acronyms before a presentation',
       seoTitle: 'How to mark pronunciation in your script before a presentation · Oralo',
       excerpt: 'Do not add pronunciation notes to the whole script. Find the names, terms, and acronyms that make you hesitate, decide how you will say them, mark only those words, and rehearse the sentences that contain them.',
@@ -1921,7 +1921,7 @@ test('the pronunciation-notes-for-your-script article is published with its Shan
     assert.match(source, /^reviewStatus: approved$/m);
     assert.match(source, /^draftedAt: 2026-12-10$/m);
     assert.match(source, new RegExp(`^datePublished: ${pronunciationPublishedPattern}$`, 'm'));
-    assert.match(source, new RegExp(`^dateModified: ${pronunciationModifiedPattern}$`, 'm'));
+    assert.match(source, new RegExp(`^dateModified: ${releaseModifiedPattern}$`, 'm'));
     assert.notEqual(pronunciationPublishedAt, '2026-12-10');
     assert.match(source, /^author: null$/m);
     assert.match(source, /^heroImage: null$/m);
@@ -1949,9 +1949,9 @@ test('the pronunciation-notes-for-your-script article is published with its Shan
     assert.match(article, /https:\/\/x\.com\/LiWen563/);
     assert.match(article, /https:\/\/github\.com\/CH563"/);
     const expectedLabel = publicationLabel(pronunciationPublishedAt, lang);
-    const modifiedLabel = publicationLabel(pronunciationModifiedAt, lang);
+    const modifiedLabel = publicationLabel(releaseModifiedAt, lang);
     const times = [...article.matchAll(/<time datetime="([^"]+)">([^<]+)<\/time>/g)];
-    assert.deepEqual(times.map(match => match[1]), [pronunciationPublishedAt, pronunciationModifiedAt], lang);
+    assert.deepEqual(times.map(match => match[1]), [pronunciationPublishedAt, releaseModifiedAt], lang);
     assert.deepEqual(times.map(match => match[2]), [expectedLabel, modifiedLabel], lang);
     for (const label of times.map(match => match[2])) assert.doesNotMatch(label, /\+08:00|CST|UTC|GMT|时区/);
     assert.match(article, lang === 'zh' ? /发布于/ : /Published/);
@@ -1981,7 +1981,7 @@ test('the pronunciation-notes-for-your-script article is published with its Shan
     assert.equal(posting.headline, copy[lang].title);
     assert.equal(posting.description, html.match(/<meta name="description" content="([^"]+)"/)[1]);
     assert.equal(posting.datePublished, pronunciationPublishedAt);
-    assert.equal(posting.dateModified, pronunciationModifiedAt);
+    assert.equal(posting.dateModified, releaseModifiedAt);
     assert.deepEqual(posting.author, publisher);
     assert.equal(posting.url, `${origin}${route}`);
     assert.equal(posting.image, undefined);
@@ -1999,7 +1999,7 @@ test('the pronunciation-notes-for-your-script article is published with its Shan
     assert.doesNotMatch(cards.at(-1), /blog-draft-banner|blog-byline|更新于|Updated|<time datetime="2026-12-10">/);
     assert.match(cards.at(-2), /remember-a-speech-without-memorizing/);
     const sitemap = read('public/sitemap.xml');
-    assert.match(sitemap, new RegExp(`<loc>${origin}${route}</loc><lastmod>${pronunciationModifiedPattern}</lastmod>`));
+    assert.match(sitemap, new RegExp(`<loc>${origin}${route}</loc><lastmod>${releaseModifiedPattern}</lastmod>`));
     assert.doesNotMatch(sitemap, /<lastmod>2026-12-10<\/lastmod>|talk-slower|pronunciation-notes-for-your-script\/[^<]/);
   }
   assert.ok(read('public/sitemap.xml').includes(`<loc>${origin}/zh/blog/</loc><lastmod>${read('src/content/blog/pronunciation-notes-for-your-script.zh.md').match(/^datePublished: (.+)$/m)[1]}</lastmod>`));

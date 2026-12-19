@@ -12,7 +12,7 @@ canonical: https://oralo.fun/en/blog/replace-um-with-a-pause/
 translationUrl: https://oralo.fun/zh/blog/replace-um-with-a-pause/
 draftedAt: 2026-12-08
 datePublished: 2026-12-08T11:38:09+08:00
-dateModified: 2026-12-08T11:38:09+08:00
+dateModified: 2026-12-19T16:12:03+08:00
 author: null
 publisher: Oralo
 heroImage: null
@@ -91,7 +91,7 @@ If you want those opening cues in a floating window while you switch apps, follo
 
 If you are speaking to camera, a sound in the gap is easier to notice, because people are watching your face. Keep the opening cue short enough that you can stop and still look at the lens. See [How to prepare a script you can deliver to the camera](https://oralo.fun/en/blog/on-camera-update/).
 
-To rehearse a draft with those pauses marked, in regions where the app is available, open [Oralo on the App Store](https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605). This is an ordinary download link; it does not send the script from the article or the web tools to the app. Under the same Apple Account, one get can be used on iPhone, iPad, and Mac, where available (follow the store’s universal-purchase wording). Scripts stay on the device and do not sync automatically. Availability follows the App Store in your region. Oralo is not yet available on the App Store in mainland China, because the required filing is not complete.
+To rehearse a draft with those pauses marked, in regions where the app is available, open [Oralo on the App Store](https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605). This is an ordinary download link; it does not send the script from the article or the web tools to the app. With the same Apple Account, you can use Oralo on iPhone, iPad, and Mac where the App Store offers universal purchase. Scripts are saved locally by default. Turn on iCloud sync on each device to share scripts and pronunciation hints. Rehearsal records stay on the device where you practiced. Availability follows the App Store in your region. Oralo is not yet available on the App Store in mainland China, because the required filing is not complete.
 
 ## Questions that come up in practice
 

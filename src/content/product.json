@@ -1,5 +1,7 @@
 {
   "name": "Oralo: AI Teleprompter",
+  "softwareVersion": "1.1.0",
+  "interfaceLanguages": ["zh-Hans", "zh-Hant", "en", "ja", "ko"],
   "appStoreId": "6835449605",
   "applicationCategory": "Productivity",
   "operatingSystem": [

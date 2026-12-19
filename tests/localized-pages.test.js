@@ -38,14 +38,15 @@ test('all six pages contain localized content and reciprocal SEO metadata withou
   }
 });
 
-test('homepages distinguish optional sync, language models and read-aloud in 1.1 from the current release', () => {
+test('homepages describe optional sync, language models and read-aloud in the current release', () => {
   for (const lang of ['zh', 'en']) {
     const html = read(`public/${lang}/index.html`);
     const field = key => html.match(new RegExp(`<p[^>]*data-i18n="${key}">([^<]+)</p>`))[1];
     const zh = lang === 'zh';
-    assert.match(field('a8'), zh ? /Oralo 1\.0.*1\.1 发布后.*同一 Apple 账户.*iCloud.*开启同步.*讲稿和注音.*排练记录只留在/ : /Oralo 1\.0.*Once 1\.1 is available.*iCloud.*same Apple Account.*turn on sync.*scripts and pronunciation hints.*Rehearsal records will stay/);
-    assert.match(field('a4'), zh ? /1\.1 将.*日语和韩语.*本机语音模型/ : /1\.1 will.*Japanese and Korean.*speech model/);
-    assert.match(field('pronSmall'), zh ? /1\.1 还将.*全文试听.*高亮.*无需打开麦克风/ : /1\.1 will.*entire script aloud.*highlighting.*no microphone/);
+    assert.match(field('a8'), zh ? /默认关闭.*同一 Apple 账户.*iCloud.*开启同步.*讲稿和注音.*排练记录只留在/ : /off by default.*iCloud.*same Apple Account.*turn on sync.*scripts and pronunciation hints.*Rehearsal records stay/);
+    assert.match(field('a4'), zh ? /普通话.*英语.*日语和韩语.*本机语音模型/ : /US English, Mandarin, Japanese and Korean.*speech model/);
+    assert.match(field('pronSmall'), zh ? /全文试听.*高亮.*无需打开麦克风/ : /entire script aloud.*highlighting.*no microphone/);
+    assert.match(field('pronDesc'), zh ? /日语假名.*韩语罗马字/ : /Japanese kana.*Korean romanization/);
     assert.doesNotMatch(html, /不会自动(?:在设备之间)?同步|do not sync automatically/);
   }
 });

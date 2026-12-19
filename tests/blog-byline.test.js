@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {blogPublisher, publicationLabel, publisherMarkup, shanghaiParts} from '../scripts/blog-byline.mjs';
 
+const modified = '2026-12-19T16:12:03+08:00';
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url));
 const pages = [
   ['zh', 'five-minute-work-update', '2026-11-23T18:06:07+08:00', '2026年11月23日 18:06'],
@@ -86,13 +87,13 @@ test('the short-presentation pages name LiWen Chen and show the Shanghai publica
     assert.ok(visible.includes(publisherMarkup(lang)), lang);
     assert.ok(visible.includes(title), lang);
     const times = [...visible.matchAll(/<time datetime="([^"]+)">([^<]+)<\/time>/g)];
-    assert.deepEqual(times.map(match => [match[1], match[2]]), [[iso, label], [iso, label]], lang);
+    assert.deepEqual(times.map(match => [match[1], match[2]]), [[iso, label], [modified, publicationLabel(modified, lang)]], lang);
     for (const match of times) assert.doesNotMatch(match[2], /\+08:00|CST|UTC|GMT|时区/);
     const graph = JSON.parse(html.match(/<script id="site-structured-data" type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
     const posting = graph['@graph'].find(node => node['@type'] === 'BlogPosting');
     assert.equal(posting.headline, title);
     assert.equal(posting.datePublished, iso);
-    assert.equal(posting.dateModified, iso);
+    assert.equal(posting.dateModified, modified);
     assert.deepEqual(posting.author, {
       '@type': 'Person',
       name: 'LiWen Chen',
@@ -116,7 +117,7 @@ test('the closing pages name LiWen Chen and show the Shanghai publication time',
     assert.ok(visible.includes(publisherMarkup(lang)), lang);
     assert.ok(visible.includes(title), lang);
     const times = [...visible.matchAll(/<time datetime="([^"]+)">([^<]+)<\/time>/g)];
-    assert.deepEqual(times.map(match => [match[1], match[2]]), [[iso, label], [iso, label]], lang);
+    assert.deepEqual(times.map(match => [match[1], match[2]]), [[iso, label], [modified, publicationLabel(modified, lang)]], lang);
     for (const match of times) assert.doesNotMatch(match[2], /\+08:00|CST|UTC|GMT|时区/);
     assert.match(html, /data-drafted-at="2026-12-02"/);
     assert.doesNotMatch(html, /<time datetime="2026-12-02">/);
@@ -124,7 +125,7 @@ test('the closing pages name LiWen Chen and show the Shanghai publication time',
     const posting = graph['@graph'].find(node => node['@type'] === 'BlogPosting');
     assert.equal(posting.headline, title);
     assert.equal(posting.datePublished, iso);
-    assert.equal(posting.dateModified, iso);
+    assert.equal(posting.dateModified, modified);
     assert.deepEqual(posting.author, {
       '@type': 'Person',
       name: 'LiWen Chen',
@@ -148,7 +149,7 @@ test('the cutting pages name LiWen Chen and show the Shanghai publication time',
     assert.ok(visible.includes(publisherMarkup(lang)), lang);
     assert.ok(visible.includes(title), lang);
     const times = [...visible.matchAll(/<time datetime="([^"]+)">([^<]+)<\/time>/g)];
-    assert.deepEqual(times.map(match => [match[1], match[2]]), [[iso, label], [iso, label]], lang);
+    assert.deepEqual(times.map(match => [match[1], match[2]]), [[iso, label], [modified, publicationLabel(modified, lang)]], lang);
     for (const match of times) assert.doesNotMatch(match[2], /\+08:00|CST|UTC|GMT|时区/);
     assert.match(html, /data-drafted-at="2026-12-03"/);
     assert.doesNotMatch(html, /<time datetime="2026-12-03">/);
@@ -156,7 +157,7 @@ test('the cutting pages name LiWen Chen and show the Shanghai publication time',
     const posting = graph['@graph'].find(node => node['@type'] === 'BlogPosting');
     assert.equal(posting.headline, title);
     assert.equal(posting.datePublished, iso);
-    assert.equal(posting.dateModified, iso);
+    assert.equal(posting.dateModified, modified);
     assert.deepEqual(posting.author, {
       '@type': 'Person',
       name: 'LiWen Chen',
@@ -180,7 +181,7 @@ test('the speak-from-notes pages name LiWen Chen and show the Shanghai publicati
     assert.ok(visible.includes(publisherMarkup(lang)), lang);
     assert.ok(visible.includes(title), lang);
     const times = [...visible.matchAll(/<time datetime="([^"]+)">([^<]+)<\/time>/g)];
-    assert.deepEqual(times.map(match => [match[1], match[2]]), [[iso, label], [iso, label]], lang);
+    assert.deepEqual(times.map(match => [match[1], match[2]]), [[iso, label], [modified, publicationLabel(modified, lang)]], lang);
     for (const match of times) assert.doesNotMatch(match[2], /\+08:00|CST|UTC|GMT|时区/);
     assert.match(html, /data-drafted-at="2026-12-07"/);
     assert.doesNotMatch(html, /<time datetime="2026-12-07">/);
@@ -188,7 +189,7 @@ test('the speak-from-notes pages name LiWen Chen and show the Shanghai publicati
     const posting = graph['@graph'].find(node => node['@type'] === 'BlogPosting');
     assert.equal(posting.headline, title);
     assert.equal(posting.datePublished, iso);
-    assert.equal(posting.dateModified, iso);
+    assert.equal(posting.dateModified, modified);
     assert.deepEqual(posting.author, {
       '@type': 'Person',
       name: 'LiWen Chen',
@@ -212,7 +213,7 @@ test('the remember-a-speech-without-memorizing pages name LiWen Chen and show th
     assert.ok(visible.includes(publisherMarkup(lang)), lang);
     assert.ok(visible.includes(title), lang);
     const times = [...visible.matchAll(/<time datetime="([^"]+)">([^<]+)<\/time>/g)];
-    assert.deepEqual(times.map(match => [match[1], match[2]]), [[iso, label], [iso, label]], lang);
+    assert.deepEqual(times.map(match => [match[1], match[2]]), [[iso, label], [modified, publicationLabel(modified, lang)]], lang);
     for (const match of times) assert.doesNotMatch(match[2], /\+08:00|CST|UTC|GMT|时区/);
     assert.match(html, /data-drafted-at="2026-12-09"/);
     assert.match(html, /data-review-status="approved"/);
@@ -221,7 +222,7 @@ test('the remember-a-speech-without-memorizing pages name LiWen Chen and show th
     const posting = graph['@graph'].find(node => node['@type'] === 'BlogPosting');
     assert.equal(posting.headline, title);
     assert.equal(posting.datePublished, iso);
-    assert.equal(posting.dateModified, iso);
+    assert.equal(posting.dateModified, modified);
     assert.deepEqual(posting.author, {
       '@type': 'Person',
       name: 'LiWen Chen',
@@ -235,7 +236,6 @@ test('the remember-a-speech-without-memorizing pages name LiWen Chen and show th
 
 test('the pronunciation-notes-for-your-script pages name LiWen Chen and show the Shanghai publication time', () => {
   const iso = '2026-12-10T11:18:38+08:00';
-  const modified = '2026-12-10T17:06:43+08:00';
   for (const [lang, title] of [
     ['zh', '汇报前拿不准的读音，怎样在稿上标出来：人名、多音字和英文术语'],
     ['en', 'How to mark pronunciation in your script: names, tricky words, and acronyms before a presentation']
@@ -280,7 +280,7 @@ test('the replace-um-with-a-pause pages name LiWen Chen and show the Shanghai pu
     assert.ok(visible.includes(publisherMarkup(lang)), lang);
     assert.ok(visible.includes(title), lang);
     const times = [...visible.matchAll(/<time datetime="([^"]+)">([^<]+)<\/time>/g)];
-    assert.deepEqual(times.map(match => [match[1], match[2]]), [[iso, label], [iso, label]], lang);
+    assert.deepEqual(times.map(match => [match[1], match[2]]), [[iso, label], [modified, publicationLabel(modified, lang)]], lang);
     for (const match of times) assert.doesNotMatch(match[2], /\+08:00|CST|UTC|GMT|时区/);
     assert.match(html, /data-drafted-at="2026-12-08"/);
     assert.match(html, /data-review-status="approved"/);
@@ -289,7 +289,7 @@ test('the replace-um-with-a-pause pages name LiWen Chen and show the Shanghai pu
     const posting = graph['@graph'].find(node => node['@type'] === 'BlogPosting');
     assert.equal(posting.headline, title);
     assert.equal(posting.datePublished, iso);
-    assert.equal(posting.dateModified, iso);
+    assert.equal(posting.dateModified, modified);
     assert.deepEqual(posting.author, {
       '@type': 'Person',
       name: 'LiWen Chen',

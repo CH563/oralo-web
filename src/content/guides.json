@@ -38,7 +38,7 @@
               },
               {
                 "title": "选对识别语言",
-                "text": "在「备稿」页点右上角「…」→「识别语言」，按实际要说的内容选择「普通话」或「英语（美国）」。"
+                "text": "在「备稿」页点右上角「…」→「识别语言」，按讲稿内容选择「普通话」「英语（美国）」「日语」或「韩语」。每篇讲稿可以单独设置。"
               }
             ],
             "image": {
@@ -177,7 +177,7 @@
               },
               {
                 "title": "Match the speech language",
-                "text": "On the Prepare screen, open the top-right (…) menu → Speech language. Choose Mandarin or English (US) to match what you will say."
+                "text": "On the Prepare screen, open the top-right (…) menu → Speech language. Choose Mandarin, English (US), Japanese or Korean to match the script. You can set a different language for each script."
               }
             ],
             "image": {

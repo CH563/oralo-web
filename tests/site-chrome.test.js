@@ -100,8 +100,8 @@ test('shared navigation and footer use the current language, include Blog, and l
   for (const slug of ['privacy', 'support']) {
     const html = read(`public/${slug}/index.html`);
     assert.equal(createHash('sha256').update(html.match(/<main[\s\S]*<\/main>/)[0]).digest('hex'), slug === 'privacy'
-      ? '6ae7b1dcfaac2c9958b7ce2a9032a6ccb29b787916e4c2712abb6f578bb57b8a'
-      : 'f442b3a5625adcb8484875793de87cb03264d60fc482cb69bc0a7e90374b87e4');
+      ? 'd396952a58929d39b05773c791d46af9cbcdf7557d95fd8a75ac28eefefedd09'
+      : '6ed38e2f95bd6d88ea8385e6e7484d9d975b7c26822f3c097e107ed1e530e565');
     assert.doesNotMatch(html, /info-header|info-footer|data-page-language/);
     assert.doesNotMatch(html, /navigation\.js/);
     for (const lang of ['zh', 'en']) {
@@ -166,16 +166,15 @@ test('both languages explain sync, deletion and microphone-free previews for 1.1
     const privacy = localizedMain('privacy');
     const support = localizedMain('support');
     for (const copy of [privacy, support]) {
-      assert.match(copy, /1\.0/);
-      assert.match(copy, /1\.1/);
+      assert.match(copy, /Oralo 1\.1\.0/);
+      assert.doesNotMatch(copy, /Oralo 1\.0|coming soon|upcoming|Once Oralo|即将推出|尚未开放|发布后/);
       assert.match(copy, /iCloud/);
+      assert.match(copy, lang === 'en' ? /off by default/ : /默认关闭/);
       assert.match(copy, lang === 'en' ? /Unsynced/ : /未同步/);
       assert.match(copy, lang === 'en' ? /microphone or speech recognition/ : /麦克风或语音识别/);
     }
-    assert.match(support, lang === 'en' ? /1\.1 is coming soon/ : /1\.1 即将推出/);
-    assert.match(privacy, lang === 'en' ? /coming soon in Oralo 1\.1/ : /1\.1 推出，目前尚未开放/);
+    assert.match(support, lang === 'en' ? /Japanese kana or Korean romanization/ : /日语假名或韩语罗马字/);
     assert.match(privacy, /CloudKit/);
-    assert.match(privacy, lang === 'en' ? /off by default/ : /默认关闭/);
     assert.ok(support.includes('/privacy/?lang=' + lang + '#' + lang + '-04'));
     const links = hrefs(privacy).filter(link => link.startsWith('#')).map(link => link.slice(1));
     assert.ok(links.includes(lang + '-icloud'));

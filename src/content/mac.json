@@ -1,7 +1,7 @@
 {
   "en": {
     "pageTitle": "Teleprompter for Mac & MacBook — Floating Script | Oralo",
-    "pageDescription": "Native teleprompter for Mac & MacBook. Float a voice-following script near your camera with no subscription. Local scripts, macOS 15+, on the App Store.",
+    "pageDescription": "Use Oralo as a floating teleprompter on Mac or MacBook. Follow your voice in four languages, hear your script aloud and sync with iPhone or iPad via iCloud.",
     "pageName": "Teleprompter for Mac",
     "lead": "Teleprompter for Mac & MacBook that ",
     "accent": "follows your voice.",
@@ -43,11 +43,11 @@
       },
       {
         "title": "Pronunciation hints while you read",
-        "text": "Add Chinese pinyin or English IPA hints above tricky names and terms so you can glance at them mid-sentence."
+        "text": "Add Chinese pinyin, English IPA, Japanese kana or Korean romanization above tricky names and terms. Listen to the full script with synchronized highlighting before you present."
       },
       {
         "title": "Local storage by default",
-        "text": "Scripts and pronunciation hints stay on your Mac. Oralo does not upload your scripts or microphone audio to our servers."
+        "text": "Scripts stay on your Mac by default. You can sync scripts and pronunciation hints through your private iCloud account. Oralo does not upload scripts or microphone audio to our servers."
       },
       {
         "title": "One purchase across Apple devices",
@@ -74,17 +74,17 @@
       },
       {
         "question": "What macOS version is required, and do scripts sync with iPhone or iPad?",
-        "answer": "Oralo for Mac requires macOS 15 or later. In Oralo 1.0 (the current App Store version), scripts are saved separately on each device. Optional iCloud sync for scripts and pronunciation hints is coming soon in Oralo 1.1."
+        "answer": "Oralo requires macOS 15 or later. To keep scripts and pronunciation hints in sync, sign in with the same Apple Account and enable iCloud sync in Oralo settings on each device. Sync is off by default. Rehearsal records stay on the device where you practiced."
       }
     ]
   },
   "zh": {
     "pageTitle": "Mac 提词器｜悬浮提词窗与语音跟随 · Oralo 接着讲",
-    "pageDescription": "在 MacBook 摄像头旁悬浮显示讲稿。用 Oralo 随语音提词、定速滚动或手动翻句，在线会议和视频口播时都能看清下一句。支持 macOS 15 及以上。",
+    "pageDescription": "在 MacBook 摄像头旁悬浮显示讲稿，用 Oralo 跟随语速提词。支持普通话、英语、日语和韩语，可通过 iCloud 和 iPhone、iPad 同步讲稿与注音。适用于 macOS 15 及以上。",
     "pageName": "Mac 提词器",
     "lead": "Mac 提词器，",
     "accent": "跟着你讲。",
-    "intro": "把讲稿放在摄像头下方，下一句就浮在幻灯片上。开会、演讲或录口播时，抬眼就能看到提示。",
+    "intro": "开会、演讲或录口播时，把讲稿悬浮在摄像头下方。可在 Mac 上全文试听，再用 iCloud 把讲稿和注音同步到 iPhone 或 iPad。",
     "system": "macOS 15 及以上 · 无订阅、无 App 内购买",
     "floatAlt": "Mac 悬浮提词窗中的当前句高亮和注音",
     "position": "摆放窗口",
@@ -95,7 +95,7 @@
     "pace": "提词模式",
     "paceHeading": "停下来想一想，再接着讲",
     "modeVoice": "语音跟随",
-    "voiceText": "Mac 在设备上匹配你的声音和讲稿。停顿后，念出下一句的几个字，帮 Oralo 找回位置。",
+    "voiceText": "为讲稿选择普通话、英语（美国）、日语或韩语，Mac 在本机识别你的声音。停顿后，念出下一句的几个字，帮 Oralo 找回位置。",
     "modePaced": "定速滚动",
     "pacedText": "为限时录制选好速度。即使暂停讲话，讲稿也会继续滚动。",
     "modeManual": "手动提词",
