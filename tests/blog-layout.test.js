@@ -120,6 +120,7 @@ test('the shared blog index uses the site column and keeps the published card or
       assert.deepEqual(hrefs, [
         '/en/blog/five-minute-work-update/',
         '/en/blog/get-back-on-script/',
+        '/en/blog/dingtalk-window-casting-teleprompter/',
         '/en/blog/from-slides-to-script/',
         '/en/blog/on-camera-update/',
         '/en/blog/one-minute-standup/',

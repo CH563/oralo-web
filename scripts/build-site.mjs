@@ -1,3 +1,4 @@
+import { localizeSite } from './localize-site.mjs';
 import { readFileSync } from 'node:fs';
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import path from 'node:path';
@@ -12,7 +13,6 @@ import { PREVIEW_RATES } from '../public/tools/speech-preview-core.js';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = name => readFile(path.join(root, name), 'utf8');
 const locales = Object.fromEntries(await Promise.all(['zh', 'en'].map(async lang => [lang, JSON.parse(await read(`src/content/${lang}.json`))])));
-const localeHomes = JSON.parse(await read('src/content/locale-homes.json'));
 const homeEntries = Object.entries(homeLocales);
 const guides = JSON.parse(await read('src/content/guides.json'));
 const englishScreenshots = JSON.parse(await read('src/content/english-screenshots.json'));
@@ -26,7 +26,7 @@ const readers = JSON.parse(await read('src/content/text-to-speech.json'));
 const macPages = JSON.parse(await read('src/content/mac.json'));
 const macSlug = 'teleprompter-for-mac';
 const prompters = JSON.parse(await read('src/content/teleprompter.json'));
-const templates = Object.fromEntries(await Promise.all(['home', 'locale-home', 'home-languages', 'language-links', 'mac', 'header', 'footer', 'floating', 'speech-length', 'speech-preview', 'text-to-speech', 'phonetics', 'device-tool', 'teleprompter'].map(async name => [name, await read(`src/templates/${name}.html`)])));
+const templates = Object.fromEntries(await Promise.all(['home', 'home-languages', 'language-links', 'mac', 'header', 'footer', 'floating', 'speech-length', 'speech-preview', 'text-to-speech', 'phonetics', 'device-tool', 'teleprompter'].map(async name => [name, await read(`src/templates/${name}.html`)])));
 const homeHeader = templates.header;
 templates.header = templates.header.replace('{{{languageLinks}}}', templates['language-links'].trim());
 const blogIndexCopy = JSON.parse(await read('src/content/blog-index.json'));
@@ -142,7 +142,7 @@ ${ogLocales}
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png"><link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/download.css"><script type="module" src="/download.js"></script>${tool === 'device' ? '<link rel="stylesheet" href="/tools/speech-length.css"><link rel="stylesheet" href="/tools/device-tool.css">' : tool === 'blog' ? '<link rel="stylesheet" href="/guides.css"><link rel="stylesheet" href="/blog.css">' : tool ? '<link rel="stylesheet" href="/tools/speech-length.css">' : home ? '<link rel="stylesheet" href="/macos.css">' : '<link rel="stylesheet" href="/guides.css">'}
   ${tool === 'phonetics' ? '<link rel="stylesheet" href="/tools/phonetics.css"><script type="module" src="/tools/phonetics.js"></script>' : tool === 'tts' ? '<link rel="stylesheet" href="/tools/text-to-speech.css"><script type="module" src="/tools/text-to-speech.js"></script>' : tool === 'prompter' ? '<link rel="stylesheet" href="/tools/teleprompter.css"><script type="module" src="/tools/teleprompter.js"></script>' : tool === 'preview' ? '<link rel="stylesheet" href="/tools/speech-preview.css"><script type="module" src="/tools/speech-preview.js"></script>' : tool === 'device' ? '<script type="module" src="/tools/device-tool.js"></script>' : tool === 'blog' ? '<script src="/navigation.js" defer></script>' : tool ? '<script type="module" src="/tools/speech-tool.js"></script>' : '<script src="/navigation.js" defer></script>'}
-  ${extras.kind === 'mac' ? '<link rel="stylesheet" href="/mac-page.css">\n  ' : ''}${home ? '<link rel="stylesheet" href="/home-locales.css">' : ''}${home && !localeHomes[context.language] ? '<script src="/translations.js" defer></script><script src="/app.js" defer></script><script src="/mirror-demo.js" defer></script>' : ''}
+  ${extras.kind === 'mac' ? '<link rel="stylesheet" href="/mac-page.css">\n  ' : ''}${home ? '<link rel="stylesheet" href="/home-locales.css">' : ''}${home ? '<script src="/translations.js" defer></script><script src="/app.js" defer></script><script src="/mirror-demo.js" defer></script>' : ''}
   ${extras.robots?.includes('noindex') ? '' : analyticsMarkup}
 </head>
 <body>${body}</body>
@@ -167,7 +167,7 @@ function guideSection(section, lang) {
   </div>${section.image ? guideImage(section.image, lang) : ''}</section>`;
 }
 function desktopDownload(lang, {home = false} = {}) {
-  const copy = downloads[lang] ?? localeHomes[lang].download;
+  const copy = downloads[lang];
   const scan = home
     ? escape(copy.homeScan)
     : `${escape(copy.scan)}<br>${escape(copy.macLead)}<a class="download-mac-link" href="${escape(product.macStoreUrl)}">${escape(product.macStoreUrl)}</a>`;
@@ -377,31 +377,7 @@ for (const lang of ['zh', 'en']) {
   await writeFile(path.join(directory, 'index.html'), document(context, render(templates.teleprompter, context), false, 'prompter', {robots:'index, follow, max-image-preview:large'}));
   urls.push(c.canonical);
 }
-// Keep product-only locales out of the bilingual tools, articles and guide renderer.
-for (const [language, copy] of Object.entries(localeHomes)) {
-  const {tag, og} = homeLocales[language];
-  const homePath = `/${language}/`;
-  const c = {
-    ...copy, homePath, canonical:origin + homePath, language, htmlLang:tag, ogLocale:og,
-    appStoreUrl, macStoreUrl:product.macStoreUrl, sourceUrl:product.sourceUrl,
-    developerName:product.developer.name, developerUrl:product.developer.url,
-    blogPath:`/${copy.fallback}/blog/`, desktopDownload:desktopDownload(language,{home:true}),
-    ...homeRelease(copy),
-    linesHtml:copy.lines.map((line,i) =>
-      `<label><input type="radio" name="read-line" value="${i}"${i === 1 ? ' checked' : ''}><span>${escape(line)}</span></label>`
-    ).join('\n'),
-    sectionsHtml:copy.sections.map(([title,body],i) =>
-      `<div id="${['floating','macos','mirror'][i]}"><span>0${i+1}</span><h3>${escape(title)}</h3><p>${escape(body)}</p></div>`
-    ).join('\n'),
-    faqHtml:copy.faqs.map(([q,a]) => `<details><summary>${escape(q)}</summary><p>${escape(a)}</p></details>`).join('\n')
-  };
-  const html = document(c, render(templates['locale-home'], {...c,siteHeader:renderHomeHeader(c)}), true);
-  await mkdir(path.join(root, 'public', language), {recursive:true});
-  await writeFile(path.join(root, 'public', language, 'index.html'), html);
-  urls.push(c.canonical);
-  lastmod.set(c.canonical, '2026-12-19');
-}
-await writeFile(path.join(root,'public/translations.js'),`// Generated by scripts/build-site.mjs from src/content/.\nconst translations = ${JSON.stringify(locales)};\n`);
+// Localized pages are generated from the same complete product and tool layouts below.
 await writeFile(path.join(root,'public/index.html'),'<!doctype html>\n<html lang="zh-Hans"><head><meta charset="UTF-8"><meta http-equiv="refresh" content="0;url=/zh/"><title>Oralo</title><link rel="canonical" href="https://oralo.fun/zh/"></head><body><a href="/zh/">Oralo</a></body></html>\n');
 // These bilingual information pages are authored as static HTML. Replace only
 // the managed data block, so repeated builds cannot duplicate schema or page copy.
@@ -418,6 +394,7 @@ for (const slug of ['privacy', 'support']) {
   const headerMarkup = `<!-- shared-header -->${shared.map(item => item.header).join('')}<!-- /shared-header -->`;
   const footerMarkup = `<!-- shared-footer -->${shared.map(item => item.footer).join('')}<!-- /shared-footer -->`;
   const html = (await read(file))
+    .replace(/<meta name="robots" content="noindex, follow">/g, '')
     .replace(/<link rel="stylesheet" href="\/analytics\.css"><script src="\/analytics\.js" defer><\/script>/g, '')
     .replace(/\n?<script id="site-structured-data" type="application\/ld\+json">[\s\S]*?<\/script>/g, '')
     .replace(/<!-- shared-header -->[\s\S]*?<!-- \/shared-header -->|<header class="header info-header[\s\S]*?<\/header>/, headerMarkup)
@@ -427,8 +404,8 @@ for (const slug of ['privacy', 'support']) {
   const alternateName = html.match(/data-zh-title="([^"]+)"/)[1];
   const schema = structuredData({canonical: `${origin}/${slug}/`, title, description,
     language: ['en', 'zh-Hans'], kind: slug, alternateName});
-  await writeFile(path.join(root, file), html.replace('</head>', `\n${structuredDataScript(schema)}${analyticsMarkup}</head>`));
-  urls.push(`${origin}/${slug}/`);
+  await writeFile(path.join(root, file), html.replace('</head>', `<meta name="robots" content="noindex, follow">\n${structuredDataScript(schema)}${analyticsMarkup}</head>`));
+  // Keep the legacy bilingual entry point for old app links. Clean locale URLs go in the index.
 }
 function parseFrontMatter(raw, name) {
   const match = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
@@ -556,7 +533,7 @@ ${chrome(templates.footer)}`;
     const rendered = renderMarkdown(article.markdown, {
       resolveImage: filename => {
         const shared = /^app-[a-z-]+-(?:en|zh)-\d+\.webp$/.test(filename);
-        const source = shared ? `/assets/${filename}` : `/${lang}/blog/${article.meta.slug}/${filename}`;
+        const source = shared ? `/assets/${filename}` : `/${article.meta.slug === "dingtalk-window-casting-teleprompter" ? "zh" : lang}/blog/${article.meta.slug}/${filename}`;
         const imageFile = path.join(root, 'public', source);
         let buffer;
         try { buffer = readFileSync(imageFile); }
@@ -656,6 +633,7 @@ for (const kind of ['microphone', 'camera']) {
     lastmod.set(base.canonical, '2026-11-23');
   }
 }
+await localizeSite({root, urls, lastmod, locales, samples, product});
 await writeFile(path.join(root,'public/sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(url=>`  <url><loc>${url}</loc>${lastmod.has(url) ? `<lastmod>${lastmod.get(url)}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
 // Track discovery of App Store landing pages separately from the full site.
 // Selecting from the canonical list keeps drafts and redirects out of both maps.

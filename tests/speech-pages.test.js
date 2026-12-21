@@ -31,13 +31,13 @@ test('both tool pages expose complete localized text and working links without J
 test('tool routes load local scripts, allow only GA endpoints and prohibit form submission', () => {
   for(const lang of ['zh','en']) {
     const html=read(`public/${lang}/tools/speech-length/index.html`);
-    assert.deepEqual([...html.matchAll(/<script\b[^>]*src="([^"]+)"/g)].map(x=>x[1]),['/download.js','/tools/speech-tool.js','/analytics.js']);
+    assert.deepEqual([...html.matchAll(/<script\b[^>]*src="([^"]+)"/g)].map(x=>x[1]),['/download.js','/tools/speech-tool.js','/analytics.js','/navigation.js']);
     assert.doesNotMatch(html,/<script(?![^>]*(?:src=|type="application\/(?:ld\+)?json"))[^>]*>/);
     assert.ok(html.includes('autocomplete="off"'));
     assert.doesNotMatch(html,/maxlength=/);
   }
   const config=JSON.parse(read('vercel.json'));
-  const route=config.headers.find(entry=>entry.source==='/(zh|en)/tools/speech-length(.*)');
+  const route=config.headers.find(entry=>entry.source==='/(zh|en|zh-hant|ja|ko)/tools/speech-length(.*)');
   assert.ok(route);
   const policy=route.headers.find(header=>header.key==='Content-Security-Policy').value;
   assert.ok(policy.includes("connect-src https://www.googletagmanager.com https://*.google-analytics.com;"));assert.ok(policy.includes("form-action 'none'"));

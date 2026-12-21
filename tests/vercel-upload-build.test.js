@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
-import {mkdtempSync, mkdirSync, copyFileSync, rmSync, readFileSync, existsSync} from 'node:fs';
+import {mkdtempSync, mkdirSync, symlinkSync, copyFileSync, rmSync, readFileSync, existsSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 
@@ -50,6 +50,7 @@ test('the Vercel upload keeps every file npm run build imports and still builds'
       'public/tools/speech-preview-core.js',
       'scripts/blog-byline.mjs',
       'scripts/build-site.mjs',
+      'scripts/localize-site.mjs',
       'scripts/phonetics.mjs',
       'scripts/render-markdown.mjs',
       'scripts/structured-data.mjs',
@@ -60,7 +61,8 @@ test('the Vercel upload keeps every file npm run build imports and still builds'
     for (const file of [
       'src/content/locale-homes.json',
       'src/templates/home-languages.html',
-      'src/templates/locale-home.html',
+      'src/content/i18n/markets.json', 'src/content/i18n/titles.json',
+      ...['zh-hant','ja','ko'].map(lang=>'src/content/i18n/'+lang+'.json'),
       'src/templates/language-links.html',
       'public/home-locales.css',
       'src/content/phonetics.json',
@@ -120,6 +122,9 @@ test('the Vercel upload keeps every file npm run build imports and still builds'
       assert.ok(files.includes(file), `${file} is not tracked, so the ignore rule is untested`);
       assert.equal(kept.includes(file), false, `${file} is still in the Vercel upload`);
     }
+    // Vercel installs production dependencies from the uploaded lockfile.
+    assert.ok(JSON.parse(readFileSync(path.join(directory,'package.json'))).dependencies.parse5);
+    symlinkSync(path.join(root,'node_modules'),path.join(directory,'node_modules'),'dir');
     execFileSync(process.execPath, ['scripts/build-site.mjs'], {cwd: directory, stdio: 'pipe'});
     for (const page of [
       'public/zh/blog/index.html',
@@ -139,11 +144,11 @@ test('the Vercel upload keeps every file npm run build imports and still builds'
     assert.match(second, /离稿发挥之后，怎样接回下一句/);
     assert.match(second, /虚构的内部分享教学示例/);
     const uploadedConfig = JSON.parse(readFileSync(path.join(directory, 'vercel.json'), 'utf8'));
-    assert.ok(uploadedConfig.headers.some(entry => entry.source === '/:lang(zh|en)/blog/:slug((?!(?:five-minute-work-update|get-back-on-script|dingtalk-window-casting-teleprompter|from-slides-to-script|on-camera-update|one-minute-standup|start-a-short-presentation|teleprompter-for-youtube|teleprompter-for-presentations|teleprompter-for-podcasts|teleprompter-for-zoom|end-a-short-presentation|cut-a-speech-to-time|speak-from-notes|replace-um-with-a-pause|remember-a-speech-without-memorizing|pronunciation-notes-for-your-script)(?:/|$))[a-z0-9-]+)'));
+    assert.ok(uploadedConfig.headers.some(entry => entry.source === '/:lang(zh|en|zh-hant|ja|ko)/blog/:slug((?!(?:five-minute-work-update|get-back-on-script|dingtalk-window-casting-teleprompter|from-slides-to-script|on-camera-update|one-minute-standup|start-a-short-presentation|teleprompter-for-youtube|teleprompter-for-presentations|teleprompter-for-podcasts|teleprompter-for-zoom|end-a-short-presentation|cut-a-speech-to-time|speak-from-notes|replace-um-with-a-pause|remember-a-speech-without-memorizing|pronunciation-notes-for-your-script)(?:/|$))[a-z0-9-]+)'));
     const dingtalk = readFileSync(path.join(directory, 'public/zh/blog/dingtalk-window-casting-teleprompter/index.html'), 'utf8');
     assert.doesNotMatch(dingtalk, /noindex, nofollow/);
     assert.match(dingtalk, /2026-11-24T19:22:47\+08:00/);
-    assert.equal(existsSync(path.join(directory, 'public/en/blog/dingtalk-window-casting-teleprompter/index.html')), false);
+    assert.equal(existsSync(path.join(directory, 'public/en/blog/dingtalk-window-casting-teleprompter/index.html')), true);
     for (const lang of ['zh', 'en']) {
       const slides = readFileSync(path.join(directory, `public/${lang}/blog/from-slides-to-script/index.html`), 'utf8');
       assert.doesNotMatch(slides, /noindex, nofollow|内部交付说明|内部编辑说明|ready-for-publication|已测试成功|\bnull\b/);

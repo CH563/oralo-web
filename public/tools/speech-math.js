@@ -15,7 +15,7 @@ function includes(table, point) {
   }
   return false;
 }
-export function countScript(original) {
+export function countScript(original, locale='zh') {
   let length = 0, unassigned = false;
   for (const char of original) {
     if (++length > MAX_CODE_POINTS) return { errors: ['tooLong'] };
@@ -37,7 +37,8 @@ export function countScript(original) {
     else if (blockedSymbols.has(char) || includes(ranges.symbols, point)) errors.add('symbols');
     else if (char === '\n' || char === '\t' || includes(ranges.spaces, point)) { /* allowed spacing */ }
     else if (includes(ranges.hidden, point)) errors.add('hidden');
-    else if (han) H++;
+    else if (han || (locale==='ja' && /[\p{Script=Hiragana}\p{Script=Katakana}ー]/u.test(char))
+      || (locale==='ko' && /\p{Script=Hangul}/u.test(char))) H++;
     else if (/[A-Za-z]/.test(char)) {
       words.lastIndex = index;
       const word = words.exec(text);
@@ -63,8 +64,8 @@ function minutesInTenths(value) {
   const tenths = Number(whole) * 10 + Number(fraction);
   return Number.isSafeInteger(tenths) && tenths >= 1 && tenths <= 1800 ? tenths : null;
 }
-export function estimateTime({ script = '', Rc, Re, P }) {
-  const counts = countScript(script);
+export function estimateTime({ script = '', Rc, Re, P, locale }) {
+  const counts = countScript(script, locale);
   const errors = {};
   if (counts.errors.length) errors.script = counts.errors;
   const allowance = integer(P, 0, 3600);

@@ -1,4 +1,23 @@
-
-const buttons=[...document.querySelectorAll('[data-page-language]')];
-function setLanguage(value){const lang=value==='zh'?'zh':'en';document.documentElement.lang=lang==='zh'?'zh-CN':'en';document.querySelectorAll('[data-content-language]').forEach(el=>{el.hidden=el.dataset.contentLanguage!==lang});buttons.forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.pageLanguage===lang)));document.title=document.body.dataset[lang+'Title'];document.querySelectorAll('[data-label-en]').forEach(el=>el.textContent=lang==='zh'?el.dataset.labelZh:el.dataset.labelEn);document.querySelectorAll('a[data-local-link]').forEach(a=>{const u=new URL(a.href);u.searchParams.set('lang',lang);a.href=u.href});const u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u);try{localStorage.setItem('oralo-language',lang)}catch{}}
-let preferred=new URL(location.href).searchParams.get('lang');try{preferred??=localStorage.getItem('oralo-language')}catch{}setLanguage(preferred??(navigator.language.startsWith('zh')?'zh':'en'));buttons.forEach(b=>b.addEventListener('click',()=>setLanguage(b.dataset.pageLanguage)));
+// Older app releases link to the bilingual URLs. Use the browser's locale to
+// recover the original language when the old app can only send "zh" or "en".
+(() => {
+  const url = new URL(location.href);
+  const page = url.pathname.match(/^\/(support|privacy)(?:\/index\.html|\/)?$/)?.[1];
+  if (!page) return;
+  function edition(tag) {
+    const normalized = tag?.toLowerCase();
+    if (/^zh-(hant|tw|hk|mo)(-|$)/.test(normalized)) return 'zh-hant';
+    const lang = normalized?.split('-')[0];
+    return ['zh','ja','ko','en'].includes(lang) ? lang : null;
+  }
+  let saved;
+  try { saved = localStorage.getItem('oralo-language'); } catch {}
+  const preferred = edition(saved) || edition(navigator.language) || 'en';
+  const requested = edition(url.searchParams.get('lang'));
+  const fallback = {'zh-hant':'zh',ja:'en',ko:'en'};
+  const lang = !requested || fallback[preferred] === requested ? preferred : requested;
+  url.pathname = '/' + lang + '/' + page + '/';
+  url.searchParams.delete('lang');
+  url.hash = url.hash.replace(/^#(?:zh|en)-/, lang.startsWith('zh') ? '#zh-' : '#en-');
+  location.replace(url.href);
+})();

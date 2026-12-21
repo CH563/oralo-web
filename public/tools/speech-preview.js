@@ -1,4 +1,4 @@
-import {SpeechPreviewController} from './speech-preview-core.js';
+import {SpeechPreviewController, voiceLanguage, containsOtherScript} from './speech-preview-core.js';
 
 const copy=JSON.parse(document.getElementById('preview-copy').textContent);
 const get=id=>document.getElementById(id);
@@ -8,7 +8,7 @@ const language=get('preview-language');
 const voice=get('preview-voice');
 const rate=get('preview-rate');
 const sampleButton=get('preview-use-sample');
-const pageLanguage=document.documentElement.lang.startsWith('zh')?'zh':'en';
+const pageLanguage=voiceLanguage(document.documentElement.lang) || 'en';
 const dialog=get('preview-language-dialog');
 const format=(key,values)=>copy[key].replace(/\{(\w+)\}/g,(_,name)=>String(values[name]));
 let optionsKey=null, lastAnnouncement=-1, languageTarget=null, languageTrigger=null;
@@ -49,7 +49,7 @@ function clearErrors() {
   for (const error of form.querySelectorAll('.tool-error')) { error.textContent=''; error.hidden=true; }
 }
 function updateMixedHelp() {
-  get('preview-mixed-help').hidden=!(language.value==='zh' ? /\p{Script=Latin}/u.test(script.value) : /\p{Script=Han}/u.test(script.value));
+  get('preview-mixed-help').hidden=!containsOtherScript(script.value,language.value);
 }
 function updateSampleButton() {
   sampleButton.disabled=script.value.length>0;

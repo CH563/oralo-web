@@ -1,4 +1,4 @@
-const language=document.documentElement.lang.startsWith('zh')?'zh':'en';let mode='follow';let resumed=false;let speaking=false;
+const language=document.documentElement.lang==='zh-Hans'?'zh':document.documentElement.lang.toLowerCase();let mode='follow';let resumed=false;let speaking=false;
 const t=key=>translations[language][key]??translations.zh[key]??key;
 function renderDemo(){
   const tele=document.querySelector('.teleprompter');tele.dataset.state=mode;

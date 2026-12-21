@@ -2,7 +2,7 @@ import {PrompterClock, formatElapsed} from './teleprompter-clock.js';
 import {annotateScript,tokenAtOffset} from './teleprompter-pronunciation.js';
 import {tokensWithAnnotations,reconcileAnnotations,upsertAnnotation} from './teleprompter-marks.js';
 import {PALETTES,contrastRatio} from './teleprompter-colors.js';
-import {SpeechPreviewController} from './speech-preview-core.js';
+import {SpeechPreviewController, voiceLanguage, containsOtherScript} from './speech-preview-core.js';
 const $ = id => document.getElementById(id);
 const copy = JSON.parse($('prompter-copy').textContent);
 const input = $('prompter-script');
@@ -318,7 +318,7 @@ for (const link of document.querySelectorAll('[data-language-link]')) {
 }
 function updateMixedSpeech() {
   const language=player.querySelector('[name="prompter-speech-language"]:checked')?.value||document.documentElement.lang;
-  $('prompter-mixed').hidden=!(language==='zh'?/[A-Za-z]/.test(input.value):/\p{Script=Han}/u.test(input.value));
+  $('prompter-mixed').hidden=!containsOtherScript(input.value,language);
 }
 for(const [id,name,label] of [
   ['prompter-annotate','annotation',copy.annotateSelection],['prompter-reset','reset',copy.reset],['prompter-expand','page',copy.pageScreen],['prompter-fullscreen','fullscreen',copy.fullscreen],
@@ -339,7 +339,7 @@ for(const key of Object.keys(colors))$(`prompter-color-${key}`).addEventListener
 });
 let synth;try{synth=window.speechSynthesis;}catch{}
 speech=new SpeechPreviewController({synth,Utterance:window.SpeechSynthesisUtterance,
-  language:document.documentElement.lang.startsWith('zh')?'zh':'en',
+  language:voiceLanguage(document.documentElement.lang) || 'en',
   segmentation:{limit:30000,allowMarkup:true,segmentLimit:200},
   onChange:paintSpeech,onPosition:speechPosition,isVisible:()=>!document.hidden});
 $('prompter-voices').addEventListener('change',event=>{if(event.target.matches('input'))speech.selectVoice(event.target.value);});

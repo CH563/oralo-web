@@ -37,7 +37,7 @@
       ]
     },
     {
-      "source": "/(zh|en)/tools/speech-length(.*)",
+      "source": "/(zh|en|zh-hant|ja|ko)/tools/speech-length(.*)",
       "headers": [
         {
           "key": "Content-Security-Policy",
@@ -50,7 +50,7 @@
       ]
     },
     {
-      "source": "/(zh|en)/tools/speech-preview(.*)",
+      "source": "/(zh|en|zh-hant|ja|ko)/tools/speech-preview(.*)",
       "headers": [
         {
           "key": "Content-Security-Policy",
@@ -63,7 +63,7 @@
       ]
     },
     {
-      "source": "/(zh|en)/tools/text-to-speech(.*)",
+      "source": "/(zh|en|zh-hant|ja|ko)/tools/text-to-speech(.*)",
       "headers": [
         {
           "key": "Content-Security-Policy",
@@ -76,7 +76,7 @@
       ]
     },
     {
-      "source": "/(zh|en)/tools/phonetics(.*)",
+      "source": "/(zh|en|zh-hant|ja|ko)/tools/phonetics(.*)",
       "headers": [
         {
           "key": "Content-Security-Policy",
@@ -89,7 +89,7 @@
       ]
     },
     {
-      "source": "/(zh|en)/tools/teleprompter(.*)",
+      "source": "/(zh|en|zh-hant|ja|ko)/tools/teleprompter(.*)",
       "headers": [
         {
           "key": "Content-Security-Policy",
@@ -102,7 +102,7 @@
       ]
     },
     {
-      "source": "/(zh|en)/tools/microphone-test(.*)",
+      "source": "/(zh|en|zh-hant|ja|ko)/tools/microphone-test(.*)",
       "headers": [
         {
           "key": "Content-Security-Policy",
@@ -119,7 +119,7 @@
       ]
     },
     {
-      "source": "/(zh|en)/tools/camera-test(.*)",
+      "source": "/(zh|en|zh-hant|ja|ko)/tools/camera-test(.*)",
       "headers": [
         {
           "key": "Content-Security-Policy",
@@ -136,7 +136,7 @@
       ]
     },
     {
-      "source": "/:lang(zh|en)/blog/:slug((?!(?:five-minute-work-update|get-back-on-script|dingtalk-window-casting-teleprompter|from-slides-to-script|on-camera-update|one-minute-standup|start-a-short-presentation|teleprompter-for-youtube|teleprompter-for-presentations|teleprompter-for-podcasts|teleprompter-for-zoom|end-a-short-presentation|cut-a-speech-to-time|speak-from-notes|replace-um-with-a-pause|remember-a-speech-without-memorizing|pronunciation-notes-for-your-script)(?:/|$))[a-z0-9-]+)",
+      "source": "/:lang(zh|en|zh-hant|ja|ko)/blog/:slug((?!(?:five-minute-work-update|get-back-on-script|dingtalk-window-casting-teleprompter|from-slides-to-script|on-camera-update|one-minute-standup|start-a-short-presentation|teleprompter-for-youtube|teleprompter-for-presentations|teleprompter-for-podcasts|teleprompter-for-zoom|end-a-short-presentation|cut-a-speech-to-time|speak-from-notes|replace-um-with-a-pause|remember-a-speech-without-memorizing|pronunciation-notes-for-your-script)(?:/|$))[a-z0-9-]+)",
       "headers": [
         {
           "key": "X-Robots-Tag",
@@ -145,7 +145,7 @@
       ]
     },
     {
-      "source": "/:lang(zh|en)/blog/index.html",
+      "source": "/:lang(zh|en|zh-hant|ja|ko)/blog/index.html",
       "headers": [
         {
           "key": "X-Robots-Tag",
@@ -154,7 +154,7 @@
       ]
     },
     {
-      "source": "/:lang(zh|en)/blog/:slug/:rest+",
+      "source": "/:lang(zh|en|zh-hant|ja|ko)/blog/:slug/:rest+",
       "headers": [
         {
           "key": "X-Robots-Tag",

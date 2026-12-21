@@ -76,8 +76,8 @@ test('shared navigation and footer use the current language, include Blog, and l
     assert.match(footer, new RegExp(`href="/${lang}/blog/"[^>]*>${lang === 'zh' ? '博客' : 'Blog'}</a>`));
     assert.match(footer, new RegExp(`href="/${lang}/tools/speech-length/"`));
     assert.match(footer, new RegExp(`href="/${lang}/tools/speech-preview/"`));
-    assert.match(footer, new RegExp(`href="/support/\\?lang=${lang}"`));
-    assert.match(footer, new RegExp(`href="/privacy/\\?lang=${lang}"`));
+    assert.match(footer, new RegExp(`href="/${lang}/support/"`));
+    assert.match(footer, new RegExp(`href="/${lang}/privacy/"`));
     assert.match(footer, /<span class="footer-icons"><a class="footer-icon" href="https:\/\/github\.com\/CH563\/oralo"[\s\S]*?<\/a><a class="footer-icon" href="https:\/\/x\.com\/LiWen563"[\s\S]*?<\/a><\/span>/);
     const github = footer.match(/<a class="footer-icon" href="https:\/\/github\.com\/CH563\/oralo" target="_blank" rel="noopener" aria-label="GitHub ↗">[\s\S]*?<\/a>/);
     assert.ok(github, route);

@@ -84,7 +84,7 @@ form.addEventListener('submit', event => {
   event.preventDefault();
   clearErrors(); clearResult();
   const values = Object.fromEntries(Object.entries(fields[mode]).map(([key, id]) => [key, get(id).value]));
-  const result = mode === 'script' ? estimateTime(values) : estimateBudget(values);
+  const result = mode === 'script' ? estimateTime({...values, locale:document.documentElement.lang}) : estimateBudget(values);
   if (result.errors) { showErrors(result.errors); return; }
   get('result-placeholder').hidden = true;
   get('result-content').hidden = false;

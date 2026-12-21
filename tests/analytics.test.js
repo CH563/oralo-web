@@ -92,7 +92,7 @@ test('local, preview and draft pages cannot initialize analytics; blocked storag
 });
 test('all published routes load exactly one local analytics entry point; drafts and root redirect do not',()=>{
   const paths=[...read('public/sitemap.xml').matchAll(/<loc>https:\/\/oralo.fun([^<]*)<\/loc>/g)].map(m=>m[1]);
-  assert.equal(paths.length,62);
+  assert.equal(paths.length,155);
   for(const path of paths){
     const html=read(`public${path}index.html`);
     assert.equal((html.match(/src="\/analytics.js"/g)||[]).length,1,path);
@@ -135,11 +135,11 @@ test('store clicks carry only known platform and placement labels, successful co
 });
 
 test('locale homepages show translated consent and keep opted-in App Store clicks distinct',()=>{
-  for (const [lang,allow,info] of [['ja','許可する','en'],['ko','허용','en'],['zh-Hant','允許統計','zh']]) {
+  for (const [lang,allow,info] of [['ja','許可する','ja'],['ko','허용','ko'],['zh-Hant','允許統計','zh-hant']]) {
     const b = browser({lang});
     assert.equal(b.commands().length,0);
     assert.ok(b.elements.some(e=>e.textContent===allow));
-    assert.ok(b.elements.some(e=>e.href==='/privacy/?lang='+info));
+    assert.ok(b.elements.some(e=>e.href==='/'+info+'/privacy/'));
     b.choose('granted');
     b.click('https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605','.hero, .mac-hero');
     const clicks = b.commands().filter(([,event])=>event==='app_store_click');

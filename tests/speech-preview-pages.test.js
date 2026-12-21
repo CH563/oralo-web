@@ -21,12 +21,12 @@ test('preview has complete static bilingual content, reciprocal metadata and ord
   }
   for(const page of [`public/${lang}/index.html`,`public/${lang}/tools/speech-length/index.html`])assert.ok(read(page).includes(`href="${route}"`));
   assert.ok(html.includes(`href="/${lang}/tools/speech-length/"`));
-  assert.deepEqual([...html.matchAll(/<script\b[^>]*src="([^"]+)"/g)].map(m=>m[1]),['/download.js','/tools/speech-preview.js','/analytics.js']);
+  assert.deepEqual([...html.matchAll(/<script\b[^>]*src="([^"]+)"/g)].map(m=>m[1]),['/download.js','/tools/speech-preview.js','/analytics.js','/navigation.js']);
   assert.doesNotMatch(html,/<script(?![^>]*(?:src=|type="application\/(?:ld\+)?json"))[^>]*>/);
  }
 });
 test('preview engine keeps scripts local while the page allows consented GA requests',()=>{
- const config=JSON.parse(read('vercel.json')),route=config.headers.find(h=>h.source==='/(zh|en)/tools/speech-preview(.*)');
+ const config=JSON.parse(read('vercel.json')),route=config.headers.find(h=>h.source==='/(zh|en|zh-hant|ja|ko)/tools/speech-preview(.*)');
  assert.ok(route);const policy=route.headers.find(h=>h.key==='Content-Security-Policy').value;
  for(const rule of ["connect-src https://www.googletagmanager.com https://*.google-analytics.com;","form-action 'none'","object-src 'none'","base-uri 'none'"])assert.ok(policy.includes(rule));
  assert.ok(route.headers.some(h=>h.key==='Cache-Control'&&h.value==='no-store'));

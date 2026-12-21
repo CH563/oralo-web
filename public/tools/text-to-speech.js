@@ -1,4 +1,4 @@
-import {SpeechPreviewController} from './speech-preview-core.js';
+import {SpeechPreviewController, voiceLanguage} from './speech-preview-core.js';
 import {TEXT_LIMIT, readingLines, readTextFile} from './text-to-speech-core.js';
 
 const get = id => document.getElementById(id);
@@ -7,7 +7,7 @@ const editor = get('tts-text'), reading = get('reading'), voice = get('voice');
 const language = get('language'), pitch = get('pitch'), play = get('play');
 const bars = [...document.querySelectorAll('.tts-wave rect')];
 const rates = [...document.querySelectorAll('input[name="speed"]')];
-const pageLanguage = document.documentElement.lang.startsWith('zh') ? 'zh' : 'en';
+const pageLanguage = voiceLanguage(document.documentElement.lang) || 'en';
 let lines = [], index = 0, offset = 0, state = 'editing', message = '';
 let generation = 0, fileRevision = 0, voiceOptions = '', charCount = 0;
 let synth;
@@ -26,9 +26,9 @@ function updateVoice(snapshot) {
       new Option((v.name || v.lang) + ' · ' + v.lang + (duplicate ? ' · '+ordinal : ''),id));
     if (!choices.length) choices.push(new Option(snapshot.voiceState==='loading' ? copy.wait : copy.noVoices,''));
     voice.replaceChildren(...choices);
-    const region = language.value==='zh' ? 'zh-cn' : 'en-us';
-    const preferred = snapshot.entries.find(e=>e.voice.default) ||
-      snapshot.entries.find(e=>e.voice.lang.toLowerCase()===region);
+    const region = {zh:document.documentElement.lang==='zh-Hant'?'zh-tw':'zh-cn',en:'en-us',ja:'ja-jp',ko:'ko-kr'}[language.value];
+    const preferred = snapshot.entries.find(e=>e.voice.lang.toLowerCase()===region) ||
+      snapshot.entries.find(e=>e.voice.default);
     voice.value = snapshot.selectedId || preferred?.id || choices[0].value;
   }
   voice.disabled = !snapshot.entries.length;

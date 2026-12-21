@@ -9,13 +9,13 @@
   const lang = ['ja','ko','zh-Hant'].includes(tag) ? tag : tag.startsWith('zh') ? 'zh' : 'en';
   const copy = lang === 'ja' ? {
     title:'Oralo サイトの改善にご協力ください', text:'訪問数とダウンロードリンクのクリック数を測るため、Google Analytics の Cookie を許可しますか？原稿、発音メモ、音声、動画は収集しません。',
-    allow:'許可する', deny:'許可しない', settings:'アクセス解析の設定', privacy:'プライバシー（英語）'
+    allow:'許可する', deny:'許可しない', settings:'アクセス解析の設定', privacy:'プライバシー'
   } : lang === 'ko' ? {
     title:'Oralo 웹사이트 개선에 참여해 주세요', text:'방문 횟수와 다운로드 링크 클릭 수를 측정하기 위해 Google Analytics 쿠키를 허용하시겠어요? 대본, 발음 메모, 음성 및 영상은 수집하지 않습니다.',
-    allow:'허용', deny:'거부', settings:'분석 설정', privacy:'개인정보 처리방침(영어)'
+    allow:'허용', deny:'거부', settings:'분석 설정', privacy:'개인정보 처리방침'
   } : lang === 'zh-Hant' ? {
     title:'協助改善 Oralo 官網', text:'允許 Google Analytics 使用 Cookie 統計瀏覽次數和下載連結點擊次數嗎？不會收集講稿、注音、音訊或影片。',
-    allow:'允許統計', deny:'不允許', settings:'統計設定', privacy:'隱私權（簡中）'
+    allow:'允許統計', deny:'不允許', settings:'統計設定', privacy:'隱私權'
   } : lang === 'zh' ? {
     title: '帮助改进 Oralo 官网', text: '允许 Google Analytics 使用 Cookie 统计页面访问和下载入口点击？不会收集讲稿、注音、音频或视频。',
     allow: '允许统计', deny: '不允许', settings: '统计设置', privacy: '隐私说明'
@@ -94,7 +94,7 @@
   const title = element('strong', copy.title);
   const explanation = element('p', copy.text);
   const privacy = element('a', copy.privacy);
-  privacy.href = `/privacy/?lang=${lang.startsWith('zh') ? 'zh' : 'en'}`;
+  privacy.href = `/${lang.toLowerCase()}/privacy/`;
   const actions = element('div', '', 'analytics-actions');
   let trigger;
   for (const [value, label] of [['denied', copy.deny], ['granted', copy.allow]]) {

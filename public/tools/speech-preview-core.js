@@ -48,7 +48,13 @@ export function voiceLanguage(tag) {
   if (typeof tag !== 'string' || !tag || tag !== tag.trim()) return null;
   try { Intl.getCanonicalLocales(tag); } catch { return null; }
   const primary = tag.split('-')[0].toLowerCase();
-  return primary === 'zh' || primary === 'en' ? primary : null;
+  return ['zh','en','ja','ko'].includes(primary) ? primary : null;
+}
+export function containsOtherScript(text, language) {
+  if(language==='ja') return /[\p{Script=Latin}\p{Script=Hangul}]/u.test(text);
+  if(language==='ko') return /[\p{Script=Latin}\p{Script=Katakana}\p{Script=Hiragana}]/u.test(text);
+  if(language==='zh') return /[\p{Script=Latin}\p{Script=Hangul}\p{Script=Katakana}\p{Script=Hiragana}]/u.test(text);
+  return /[\p{Script=Han}\p{Script=Hangul}\p{Script=Katakana}\p{Script=Hiragana}]/u.test(text);
 }
 export function isLocalVoice(voice, language) {
   return !!voice && voice.localService === true && typeof voice.name === 'string' &&

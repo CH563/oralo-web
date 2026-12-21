@@ -8,21 +8,16 @@
   <url><loc>https://oralo.fun/en/teleprompter-for-mac/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://oralo.fun/en/voice-following/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://oralo.fun/en/floating-prompt/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://oralo.fun/zh/tools/speech-length/</loc></url>
-  <url><loc>https://oralo.fun/en/tools/speech-length/</loc></url>
-  <url><loc>https://oralo.fun/zh/tools/speech-preview/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://oralo.fun/en/tools/speech-preview/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://oralo.fun/zh/tools/speech-length/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/en/tools/speech-length/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/zh/tools/speech-preview/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/en/tools/speech-preview/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://oralo.fun/zh/tools/phonetics/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://oralo.fun/en/tools/phonetics/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://oralo.fun/zh/tools/text-to-speech/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://oralo.fun/en/tools/text-to-speech/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://oralo.fun/zh/tools/teleprompter/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://oralo.fun/en/tools/teleprompter/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://oralo.fun/ja/</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://oralo.fun/ko/</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://oralo.fun/zh-hant/</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://oralo.fun/privacy/</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://oralo.fun/support/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://oralo.fun/zh/tools/text-to-speech/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/en/tools/text-to-speech/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/zh/tools/teleprompter/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/en/tools/teleprompter/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://oralo.fun/zh/blog/cut-a-speech-to-time/</loc><lastmod>2026-12-19T16:12:03+08:00</lastmod></url>
   <url><loc>https://oralo.fun/zh/blog/dingtalk-window-casting-teleprompter/</loc><lastmod>2026-11-24T19:22:47+08:00</lastmod></url>
   <url><loc>https://oralo.fun/zh/blog/end-a-short-presentation/</loc><lastmod>2026-12-19T16:12:03+08:00</lastmod></url>
@@ -42,6 +37,7 @@
   <url><loc>https://oralo.fun/zh/blog/teleprompter-for-zoom/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://oralo.fun/zh/blog/</loc><lastmod>2026-12-10T11:18:38+08:00</lastmod></url>
   <url><loc>https://oralo.fun/en/blog/cut-a-speech-to-time/</loc><lastmod>2026-12-19T16:12:03+08:00</lastmod></url>
+  <url><loc>https://oralo.fun/en/blog/dingtalk-window-casting-teleprompter/</loc><lastmod>2026-12-21T11:16:00+08:00</lastmod></url>
   <url><loc>https://oralo.fun/en/blog/end-a-short-presentation/</loc><lastmod>2026-12-19T16:12:03+08:00</lastmod></url>
   <url><loc>https://oralo.fun/en/blog/five-minute-work-update/</loc><lastmod>2026-11-23T18:06:07+08:00</lastmod></url>
   <url><loc>https://oralo.fun/en/blog/from-slides-to-script/</loc><lastmod>2026-11-25T10:42:42+08:00</lastmod></url>
@@ -57,9 +53,106 @@
   <url><loc>https://oralo.fun/en/blog/teleprompter-for-presentations/</loc><lastmod>2026-11-30T17:14:20+08:00</lastmod></url>
   <url><loc>https://oralo.fun/en/blog/teleprompter-for-youtube/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://oralo.fun/en/blog/teleprompter-for-zoom/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://oralo.fun/en/blog/</loc><lastmod>2026-12-10T11:18:38+08:00</lastmod></url>
+  <url><loc>https://oralo.fun/en/blog/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://oralo.fun/zh/tools/microphone-test/</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://oralo.fun/en/tools/microphone-test/</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://oralo.fun/zh/tools/camera-test/</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://oralo.fun/en/tools/camera-test/</loc><lastmod>2026-11-23</lastmod></url>
+  <url><loc>https://oralo.fun/zh/support/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/zh/privacy/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/zh-hant/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/zh-hant/teleprompter-for-mac/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/zh-hant/voice-following/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/zh-hant/floating-prompt/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/zh-hant/tools/speech-length/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/zh-hant/tools/speech-preview/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/zh-hant/tools/phonetics/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/zh-hant/tools/text-to-speech/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/zh-hant/tools/teleprompter/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/zh-hant/blog/cut-a-speech-to-time/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/zh-hant/blog/dingtalk-window-casting-teleprompter/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/zh-hant/blog/end-a-short-presentation/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/zh-hant/blog/five-minute-work-update/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/zh-hant/blog/from-slides-to-script/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/zh-hant/blog/get-back-on-script/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/zh-hant/blog/on-camera-update/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/zh-hant/blog/one-minute-standup/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/zh-hant/blog/pronunciation-notes-for-your-script/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/zh-hant/blog/remember-a-speech-without-memorizing/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/zh-hant/blog/replace-um-with-a-pause/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/zh-hant/blog/speak-from-notes/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/zh-hant/blog/start-a-short-presentation/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/zh-hant/blog/teleprompter-for-podcasts/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/zh-hant/blog/teleprompter-for-presentations/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/zh-hant/blog/teleprompter-for-youtube/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/zh-hant/blog/teleprompter-for-zoom/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/zh-hant/blog/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/zh-hant/tools/microphone-test/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/zh-hant/tools/camera-test/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/zh-hant/support/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/zh-hant/privacy/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/en/support/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/en/privacy/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ja/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ja/teleprompter-for-mac/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ja/voice-following/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ja/floating-prompt/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ja/tools/speech-length/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ja/tools/speech-preview/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ja/tools/phonetics/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ja/tools/text-to-speech/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ja/tools/teleprompter/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ja/blog/cut-a-speech-to-time/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ja/blog/dingtalk-window-casting-teleprompter/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ja/blog/end-a-short-presentation/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ja/blog/five-minute-work-update/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ja/blog/from-slides-to-script/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ja/blog/get-back-on-script/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ja/blog/on-camera-update/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ja/blog/one-minute-standup/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ja/blog/pronunciation-notes-for-your-script/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ja/blog/remember-a-speech-without-memorizing/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ja/blog/replace-um-with-a-pause/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ja/blog/speak-from-notes/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ja/blog/start-a-short-presentation/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ja/blog/teleprompter-for-podcasts/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ja/blog/teleprompter-for-presentations/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ja/blog/teleprompter-for-youtube/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ja/blog/teleprompter-for-zoom/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ja/blog/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ja/tools/microphone-test/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ja/tools/camera-test/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ja/support/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ja/privacy/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ko/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ko/teleprompter-for-mac/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ko/voice-following/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ko/floating-prompt/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ko/tools/speech-length/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ko/tools/speech-preview/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ko/tools/phonetics/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ko/tools/text-to-speech/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ko/tools/teleprompter/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ko/blog/cut-a-speech-to-time/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ko/blog/dingtalk-window-casting-teleprompter/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ko/blog/end-a-short-presentation/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ko/blog/five-minute-work-update/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ko/blog/from-slides-to-script/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ko/blog/get-back-on-script/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ko/blog/on-camera-update/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ko/blog/one-minute-standup/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ko/blog/pronunciation-notes-for-your-script/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ko/blog/remember-a-speech-without-memorizing/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ko/blog/replace-um-with-a-pause/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ko/blog/speak-from-notes/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ko/blog/start-a-short-presentation/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ko/blog/teleprompter-for-podcasts/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ko/blog/teleprompter-for-presentations/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ko/blog/teleprompter-for-youtube/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ko/blog/teleprompter-for-zoom/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ko/blog/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ko/tools/microphone-test/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ko/tools/camera-test/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ko/support/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://oralo.fun/ko/privacy/</loc><lastmod>2026-12-21</lastmod></url>
 </urlset>

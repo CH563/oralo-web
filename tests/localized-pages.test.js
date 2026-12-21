@@ -75,7 +75,7 @@ test('published pages link to the App Store and contain no registration forms or
 test('the app text sitemap contains localized canonical pages with live App Store links', () => {
   const full = read('public/sitemap.xml');
   const app = read('public/sitemap-app.txt').trimEnd().split('\n');
-  assert.equal(app.length, 17);
+  assert.equal(app.length, 35);
   assert.equal(new Set(app).size, app.length);
   assert.ok(read('public/robots.txt').includes(`Sitemap: ${origin}/sitemap-app.txt`));
   for (const url of app) {
@@ -92,7 +92,10 @@ test('the app text sitemap contains localized canonical pages with live App Stor
 
 test('sitemap, robots and root redirects agree with the published language routes', () => {
   const sitemap = read('public/sitemap.xml');
-  assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]).sort(), [...routes, '/ja/', '/ko/', '/zh-hant/', '/en/tools/phonetics/', '/zh/tools/phonetics/', '/en/tools/text-to-speech/', '/zh/tools/text-to-speech/', '/en/teleprompter-for-mac/', '/zh/teleprompter-for-mac/', '/en/tools/teleprompter/', '/zh/tools/teleprompter/', '/en/blog/teleprompter-for-podcasts/', '/en/blog/teleprompter-for-presentations/', '/en/blog/teleprompter-for-youtube/', '/en/blog/teleprompter-for-zoom/', '/zh/blog/teleprompter-for-podcasts/', '/zh/blog/teleprompter-for-presentations/', '/zh/blog/teleprompter-for-youtube/', '/zh/blog/teleprompter-for-zoom/', '/zh/tools/speech-length/', '/en/tools/speech-length/', '/zh/tools/speech-preview/', '/en/tools/speech-preview/', '/zh/tools/microphone-test/', '/en/tools/microphone-test/', '/zh/tools/camera-test/', '/en/tools/camera-test/', '/zh/blog/', '/en/blog/', '/zh/blog/five-minute-work-update/', '/en/blog/five-minute-work-update/', '/zh/blog/dingtalk-window-casting-teleprompter/', '/zh/blog/from-slides-to-script/', '/en/blog/from-slides-to-script/', '/zh/blog/get-back-on-script/', '/en/blog/get-back-on-script/', '/zh/blog/on-camera-update/', '/en/blog/on-camera-update/', '/zh/blog/one-minute-standup/', '/en/blog/one-minute-standup/', '/zh/blog/start-a-short-presentation/', '/en/blog/start-a-short-presentation/', '/zh/blog/end-a-short-presentation/', '/en/blog/end-a-short-presentation/', '/zh/blog/cut-a-speech-to-time/', '/en/blog/cut-a-speech-to-time/', '/zh/blog/speak-from-notes/', '/en/blog/speak-from-notes/', '/zh/blog/replace-um-with-a-pause/', '/en/blog/replace-um-with-a-pause/', '/zh/blog/remember-a-speech-without-memorizing/', '/en/blog/remember-a-speech-without-memorizing/', '/zh/blog/pronunciation-notes-for-your-script/', '/en/blog/pronunciation-notes-for-your-script/', '/privacy/', '/support/'].map(p => origin + p).sort());
+  const slugs = Object.keys(JSON.parse(read('src/content/i18n/titles.json')));
+  assert.equal(slugs.length,31);
+  const expected = ['zh','en','zh-hant','ja','ko'].flatMap(lang=>slugs.map(slug=>origin+'/'+lang+'/'+slug));
+  assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]).sort(), expected.sort());
   const robots = read('public/robots.txt');
   assert.match(robots, /Allow: \/\s/);
   assert.ok(robots.includes(`Sitemap: ${origin}/sitemap.xml`));

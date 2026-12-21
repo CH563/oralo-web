@@ -1,8 +1,8 @@
 {
   "zh": {
     "pageName": "文字转语音",
-    "pageTitle": "免费文字转语音｜中英文在线朗读与逐句跟读 · Oralo",
-    "pageDescription": "粘贴文字或打开 TXT 文件，在线朗读中文和英文。用设备上的声音调整语速和音调，逐句高亮，随时暂停、续读或跳到下一句。无需注册。",
+    "pageTitle": "免费文字转语音｜中英日韩在线朗读与逐句跟读 · Oralo",
+    "pageDescription": "粘贴文字或打开 TXT 文件，在线朗读中文、英文、日文或韩文。选择设备上的声音，调整语速和音调，逐句高亮，随时暂停、续读或跳到下一句。无需注册。",
     "heading": "免费文字转语音",
     "intro": "把文字读给你听。选一个声音，听听每句话的节奏。",
     "editor": "朗读文本",
@@ -61,7 +61,7 @@
       ],
       [
         "选择朗读方式",
-        "选中文或英文，再挑一个设备上的声音。核对发音时可以先选 0.75 倍速。"
+        "选择中文、英语、日语或韩语，再挑一个设备上的声音。核对发音时可以先选 0.75 倍速。"
       ],
       [
         "边听边看",
@@ -79,8 +79,8 @@
         "目前支持在浏览器中播放，暂不提供音频文件下载。"
       ],
       [
-        "中英文能混着读吗？",
-        "一次使用一个声音。中英文混排时，可以分段切换朗读语言，分别听一遍。读音和音调效果取决于设备。"
+        "能混合多种语言朗读吗？",
+        "一次使用一个声音。多种语言混排时，可以分段切换朗读语言，分别听一遍。读音和音调效果取决于设备。"
       ],
       [
         "从哪里继续朗读？",
@@ -92,7 +92,7 @@
       ]
     ],
     "schemaFeatures": [
-      "中英文朗读",
+      "中文、英文、日文和韩文朗读",
       "TXT 文件导入",
       "逐句高亮与跳转",
       "语速和音调调节"
@@ -100,8 +100,8 @@
   },
   "en": {
     "pageName": "Text to speech",
-    "pageTitle": "Free Text to Speech Online | English & Chinese Reader · Oralo",
-    "pageDescription": "Read text aloud in English or Chinese for free. Paste text or open a TXT file, choose a local voice, change speed and pitch, and listen sentence by sentence.",
+    "pageTitle": "Free Text to Speech Online | Multilingual Reader · Oralo",
+    "pageDescription": "Read English, Chinese, Japanese or Korean text aloud for free. Paste text or open a TXT file, choose a local voice, and adjust speed and pitch.",
     "heading": "Free text to speech",
     "intro": "Listen to an article, check a pronunciation or hear the rhythm of a draft.",
     "editor": "Your text",
@@ -160,7 +160,7 @@
       ],
       [
         "Pick a voice",
-        "Select English or Chinese and a voice from your device. Try 0.75× speed to check pronunciation."
+        "Select English, Chinese, Japanese or Korean and a voice from your device. Try 0.75× speed to check pronunciation."
       ],
       [
         "Listen and follow",
@@ -178,7 +178,7 @@
         "This reader plays speech in your browser. Audio downloads are currently unavailable."
       ],
       [
-        "Can I mix English and Chinese?",
+        "Can I mix languages?",
         "One voice reads at a time. For mixed material, try the appropriate language for each section. Pronunciation and pitch control depend on the voice."
       ],
       [
@@ -191,7 +191,7 @@
       ]
     ],
     "schemaFeatures": [
-      "English and Chinese voices",
+      "English, Chinese, Japanese and Korean voices",
       "TXT file import",
       "Sentence highlighting and navigation",
       "Speed and pitch control"

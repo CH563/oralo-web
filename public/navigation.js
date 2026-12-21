@@ -20,8 +20,8 @@
   const links = document.querySelectorAll('[data-language-link]');
   const shared = ['#inside','#floating','#mirror','#macos','#languages','#faq','#download'];
   function syncAnchors() {
-    // Shorter product pages only share a subset of the original anchors.
-    const hash = !picker || shared.includes(location.hash) ? location.hash : '';
+    // Only carry stable, shared section ids between languages. Article headings are localized.
+    const hash = location.pathname.split('/').filter(Boolean).length === 1 && shared.includes(location.hash) ? location.hash : '';
     for (const link of links) link.hash = hash;
   }
   syncAnchors();

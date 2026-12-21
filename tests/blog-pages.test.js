@@ -36,7 +36,7 @@ const pronunciationPublishedPattern = pronunciationPublishedAt.replace(/[.*+?^${
 const releaseModifiedAt = '2026-12-19T16:12:03+08:00';
 const releaseModifiedPattern = releaseModifiedAt.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const publishedSlugs = ['five-minute-work-update', 'get-back-on-script', 'dingtalk-window-casting-teleprompter', 'from-slides-to-script', 'on-camera-update', 'one-minute-standup', 'start-a-short-presentation', 'teleprompter-for-podcasts', 'teleprompter-for-presentations', 'teleprompter-for-youtube', 'teleprompter-for-zoom', 'end-a-short-presentation', 'cut-a-speech-to-time', 'speak-from-notes', 'replace-um-with-a-pause', 'remember-a-speech-without-memorizing', 'pronunciation-notes-for-your-script'];
-const draftSlugHeader = '/:lang(zh|en)/blog/:slug((?!(?:five-minute-work-update|get-back-on-script|dingtalk-window-casting-teleprompter|from-slides-to-script|on-camera-update|one-minute-standup|start-a-short-presentation|teleprompter-for-youtube|teleprompter-for-presentations|teleprompter-for-podcasts|teleprompter-for-zoom|end-a-short-presentation|cut-a-speech-to-time|speak-from-notes|replace-um-with-a-pause|remember-a-speech-without-memorizing|pronunciation-notes-for-your-script)(?:/|$))[a-z0-9-]+)';
+const draftSlugHeader = '/:lang(zh|en|zh-hant|ja|ko)/blog/:slug((?!(?:five-minute-work-update|get-back-on-script|dingtalk-window-casting-teleprompter|from-slides-to-script|on-camera-update|one-minute-standup|start-a-short-presentation|teleprompter-for-youtube|teleprompter-for-presentations|teleprompter-for-podcasts|teleprompter-for-zoom|end-a-short-presentation|cut-a-speech-to-time|speak-from-notes|replace-um-with-a-pause|remember-a-speech-without-memorizing|pronunciation-notes-for-your-script)(?:/|$))[a-z0-9-]+)';
 
 const visibleTime = {
   zh: {
@@ -85,8 +85,8 @@ test('the reviewed blog indexes and first article are public, and other blog URL
   const robotHeaders = config.headers.filter(entry => entry.headers.some(item => item.key === 'X-Robots-Tag'));
   assert.deepEqual(robotHeaders.map(entry => entry.source), [
     draftSlugHeader,
-    '/:lang(zh|en)/blog/index.html',
-    '/:lang(zh|en)/blog/:slug/:rest+'
+    '/:lang(zh|en|zh-hant|ja|ko)/blog/index.html',
+    '/:lang(zh|en|zh-hant|ja|ko)/blog/:slug/:rest+'
   ]);
   assert.ok(robotHeaders.every(entry => entry.headers.find(item => item.key === 'X-Robots-Tag').value === 'noindex, nofollow'));
   const noindex = pathname => {
@@ -127,7 +127,7 @@ test('the reviewed blog indexes and first article are public, and other blog URL
     for (const route of [`/${lang}/blog/`, `/${lang}/blog/get-back-on-script/`]) {
       const html = read(`public${route}index.html`);
       assert.doesNotMatch(html, /<meta name="robots" content="noindex, nofollow">/);
-      const lastmod = route.endsWith('/blog/') ? read(`src/content/blog/pronunciation-notes-for-your-script.${lang}.md`).match(/^datePublished: (.+)$/m)[1].replaceAll('+', '\\+') : secondPublishedPattern;
+      const lastmod = route==='/en/blog/' ? '2026-12-21' : route.endsWith('/blog/') ? read(`src/content/blog/pronunciation-notes-for-your-script.${lang}.md`).match(/^datePublished: (.+)$/m)[1].replaceAll('+', '\\+') : secondPublishedPattern;
       assert.match(sitemap, new RegExp(`<loc>${origin}${route}</loc><lastmod>${lastmod}</lastmod>`));
       assert.equal((html.match(/<h1\b/g) || []).length, 1);
       assert.match(html, new RegExp(`<link rel="canonical" href="${origin}${route}">`));
@@ -167,7 +167,7 @@ test('the reviewed blog indexes and first article are public, and other blog URL
   const names = readdirSync(new URL('../src/content/blog', import.meta.url));
   assert.deepEqual(names.filter(name => name.endsWith('.md')).sort(), [
     'cut-a-speech-to-time.en.md', 'cut-a-speech-to-time.zh.md',
-    'dingtalk-window-casting-teleprompter.zh.md',
+    'dingtalk-window-casting-teleprompter.en.md', 'dingtalk-window-casting-teleprompter.zh.md',
     'end-a-short-presentation.en.md', 'end-a-short-presentation.zh.md',
     'five-minute-work-update.en.md', 'five-minute-work-update.zh.md',
     'from-slides-to-script.en.md', 'from-slides-to-script.zh.md',
@@ -192,43 +192,9 @@ test('the reviewed blog indexes and first article are public, and other blog URL
 test('the reviewed second article is published in both languages without draft metadata or internal notes', () => {
   const sitemap = read('public/sitemap.xml');
   const blogLocs = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]).filter(url => url.includes('/blog/'));
-  assert.deepEqual(blogLocs.sort(), [
-    `${origin}/en/blog/`,
-    `${origin}/en/blog/cut-a-speech-to-time/`,
-    `${origin}/en/blog/end-a-short-presentation/`,
-    `${origin}/en/blog/five-minute-work-update/`,
-    `${origin}/en/blog/from-slides-to-script/`,
-    `${origin}/en/blog/get-back-on-script/`,
-    `${origin}/en/blog/on-camera-update/`,
-    `${origin}/en/blog/one-minute-standup/`,
-    `${origin}/en/blog/pronunciation-notes-for-your-script/`,
-    `${origin}/en/blog/remember-a-speech-without-memorizing/`,
-    `${origin}/en/blog/replace-um-with-a-pause/`,
-    `${origin}/en/blog/speak-from-notes/`,
-    `${origin}/en/blog/start-a-short-presentation/`,
-    `${origin}/en/blog/teleprompter-for-podcasts/`,
-    `${origin}/en/blog/teleprompter-for-presentations/`,
-    `${origin}/en/blog/teleprompter-for-youtube/`,
-    `${origin}/en/blog/teleprompter-for-zoom/`,
-    `${origin}/zh/blog/`,
-    `${origin}/zh/blog/cut-a-speech-to-time/`,
-    `${origin}/zh/blog/dingtalk-window-casting-teleprompter/`,
-    `${origin}/zh/blog/end-a-short-presentation/`,
-    `${origin}/zh/blog/five-minute-work-update/`,
-    `${origin}/zh/blog/from-slides-to-script/`,
-    `${origin}/zh/blog/get-back-on-script/`,
-    `${origin}/zh/blog/on-camera-update/`,
-    `${origin}/zh/blog/one-minute-standup/`,
-    `${origin}/zh/blog/pronunciation-notes-for-your-script/`,
-    `${origin}/zh/blog/remember-a-speech-without-memorizing/`,
-    `${origin}/zh/blog/replace-um-with-a-pause/`,
-    `${origin}/zh/blog/speak-from-notes/`,
-    `${origin}/zh/blog/start-a-short-presentation/`,
-    `${origin}/zh/blog/teleprompter-for-podcasts/`,
-    `${origin}/zh/blog/teleprompter-for-presentations/`,
-    `${origin}/zh/blog/teleprompter-for-youtube/`,
-    `${origin}/zh/blog/teleprompter-for-zoom/`
-  ]);
+  const articlesBySlug = readdirSync(new URL('../src/content/blog',import.meta.url)).filter(name=>name.endsWith('.zh.md')).map(name=>name.replace('.zh.md','/'));
+  const expectedBlogs = ['en','zh','zh-hant','ja','ko'].flatMap(code=>['',...articlesBySlug].map(slug=>origin+'/'+code+'/blog/'+slug));
+  assert.deepEqual(blogLocs.sort(),expectedBlogs.sort());
   assert.doesNotMatch(sitemap, /future-draft|another-update|get-back-on-script\/[^<]/);
   const articles = {
     zh: {
@@ -320,7 +286,7 @@ test('the reviewed second article is published in both languages without draft m
     assert.ok(graph['@graph'].every(node => node['@type'] !== 'Person'));
     const index = read(`public/${lang}/blog/index.html`);
     const cards = [...index.matchAll(/<article class="blog-card">([\s\S]*?)<\/article>/g)].map(match => match[1]);
-    assert.equal(cards.length, lang === 'zh' ? 17 : 16);
+    assert.equal(cards.length, 17);
     assert.match(cards[0], new RegExp(`href="/${lang}/blog/five-minute-work-update/"`));
     assert.match(cards[0], new RegExp(`<time datetime="${publishedPattern}">`));
     assert.match(cards[1], new RegExp(`href="/${lang}/blog/get-back-on-script/"`));
@@ -336,7 +302,7 @@ test('the reviewed second article is published in both languages without draft m
   }
 });
 
-test('the approved DingTalk article is Chinese only, published, and keeps both safe images', () => {
+test('the translated DingTalk article is published, and keeps both safe images', () => {
   const slug = 'dingtalk-window-casting-teleprompter';
   const route = `/zh/blog/${slug}/`;
   const source = read(`src/content/blog/${slug}.zh.md`);
@@ -350,8 +316,8 @@ test('the approved DingTalk article is Chinese only, published, and keeps both s
   assert.match(source, /^author: null$/m);
   assert.doesNotMatch(source, /^author: (?!null$)/m);
   assert.doesNotMatch(source, /translationUrl|\/en\/blog\/dingtalk|hreflang: en/);
-  assert.equal(existsSync(new URL(`../src/content/blog/${slug}.en.md`, import.meta.url)), false);
-  assert.equal(existsSync(new URL(`../public/en/blog/${slug}/index.html`, import.meta.url)), false);
+  assert.equal(existsSync(new URL(`../src/content/blog/${slug}.en.md`, import.meta.url)), true);
+  assert.equal(existsSync(new URL(`../public/en/blog/${slug}/index.html`, import.meta.url)), true);
   for (const sentence of [
     '如果共享的是整个桌面，或做了屏幕镜像，提词窗可能一起出现在对方画面里。',
     '把背景调透明，只改变自己阅读时的观感，并不会自动把提词从共享画面中藏掉。',
@@ -373,13 +339,11 @@ test('the approved DingTalk article is Chinese only, published, and keeps both s
   assert.match(html, /data-review-status="approved"/);
   assert.doesNotMatch(html, /<meta name="robots" content="noindex, nofollow">|blog-draft-banner|编辑预览，尚未发布/);
   assert.match(html, new RegExp(`<link rel="canonical" href="${origin}${route}">`));
-  assert.deepEqual([...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map(match => [match[1], match[2]]), [
-    ['zh-Hans', `${origin}${route}`],
-    ['x-default', `${origin}${route}`]
-  ]);
-  assert.doesNotMatch(html, /hreflang="en"|og:locale:alternate|\/en\/blog\/dingtalk-window-casting-teleprompter/);
+  for (const [code,tag] of Object.entries({zh:'zh-Hans','zh-hant':'zh-Hant',en:'en',ja:'ja',ko:'ko'})) {
+    assert.ok(html.includes('hreflang="'+tag+'" href="'+origin+'/'+code+'/blog/'+slug+'/"'));
+  }
   assert.match(html, /property="og:locale" content="zh_CN"/);
-  assert.match(html, /href="\/en\/blog\/" lang="en" data-language-fallback="blog-index" title="这篇只有中文" aria-label="这篇只有中文，前往英文指南列表" data-language-link="en"/);
+  assert.ok(html.includes('href="/en/blog/'+slug+'/" lang="en" hreflang="en"'));
   assert.ok(html.includes(timeTag(thirdPublishedAt, 'zh')));
   assert.doesNotMatch(html, /<time datetime="2026-11-24">/);
   for (const [name, [checksum, alt, width, height]] of Object.entries(images)) {
@@ -403,9 +367,10 @@ test('the approved DingTalk article is Chinese only, published, and keeps both s
   assert.match(zhCards[2], new RegExp(`href="${route}"`));
   assert.match(zhCards[2], /钉钉投屏时，怎样让观众看汇报、自己看提词/);
   assert.match(zhCards[2], new RegExp(`<time datetime="${thirdPublishedPattern}">`));
-  assert.doesNotMatch(enIndex, /dingtalk-window-casting-teleprompter|钉钉投屏时/);
+  assert.match(enIndex, /dingtalk-window-casting-teleprompter/);
+  assert.doesNotMatch(enIndex, /钉钉投屏时/);
   assert.match(read('public/sitemap.xml'), new RegExp(`<loc>${origin}${route}</loc><lastmod>${thirdPublishedPattern}</lastmod>`));
-  assert.doesNotMatch(read('public/sitemap.xml'), /\/en\/blog\/dingtalk-window-casting-teleprompter/);
+  assert.match(read('public/sitemap.xml'), /\/en\/blog\/dingtalk-window-casting-teleprompter/);
   assert.match(read('src/content/product.json'), /https:\/\/github\.com\/CH563\/oralo\/releases\/tag\/macos-v0\.1\.0-beta\.12/);
   assert.match(read('public/zh/index.html'), /https:\/\/github\.com\/CH563\/oralo\/releases\/tag\/macos-v0\.1\.0-beta\.12/);
   assert.match(read('public/en/index.html'), /https:\/\/github\.com\/CH563\/oralo\/releases\/tag\/macos-v0\.1\.0-beta\.12/);
@@ -817,7 +782,7 @@ test('the approved one-minute standup article is published in both languages wit
     assert.ok(graph['@graph'].every(node => node['@type'] !== 'Person'));
     const index = read(`public/${lang}/blog/index.html`);
     const cards = [...index.matchAll(/<article class="blog-card">([\s\S]*?)<\/article>/g)].map(match => match[1]);
-    assert.equal(cards.length, lang === 'zh' ? 17 : 16);
+    assert.equal(cards.length, 17);
     const card = cards.find(item => item.includes(`href="${route}"`));
     assert.ok(card, lang);
     assert.match(card, new RegExp(copy[lang].title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
@@ -827,9 +792,9 @@ test('the approved one-minute standup article is published in both languages wit
     assert.doesNotMatch(read('public/sitemap.xml'), /one-minute-standup\/[^<]|status: draft|noindex/);
   }
   assert.ok(read('public/sitemap.xml').includes(`<loc>${origin}/zh/blog/</loc><lastmod>${read('src/content/blog/pronunciation-notes-for-your-script.zh.md').match(/^datePublished: (.+)$/m)[1]}</lastmod>`));
-  assert.ok(read('public/sitemap.xml').includes(`<loc>${origin}/en/blog/</loc><lastmod>${read('src/content/blog/pronunciation-notes-for-your-script.en.md').match(/^datePublished: (.+)$/m)[1]}</lastmod>`));
+  assert.ok(read('public/sitemap.xml').includes(`<loc>${origin}/en/blog/</loc><lastmod>2026-12-21</lastmod>`));
   assert.doesNotMatch(read('public/en/blog/one-minute-standup/index.html'), /dingtalk/);
-  assert.equal(existsSync(new URL('../public/en/blog/dingtalk-window-casting-teleprompter/index.html', import.meta.url)), false);
+  assert.equal(existsSync(new URL('../public/en/blog/dingtalk-window-casting-teleprompter/index.html', import.meta.url)), true);
 });
 
 test('the short-presentation article is published with its Shanghai time and the site publisher', () => {
@@ -989,7 +954,7 @@ test('the short-presentation article is published with its Shanghai time and the
     assert.ok(graph['@graph'].every(node => node['@type'] !== 'Person'));
     const index = read(`public/${lang}/blog/index.html`);
     const cards = [...index.matchAll(/<article class="blog-card">([\s\S]*?)<\/article>/g)].map(match => match[1]);
-    assert.equal(cards.length, lang === 'zh' ? 17 : 16);
+    assert.equal(cards.length, 17);
     const card = cards.find(item => item.includes(`href="${route}"`));
     assert.match(card, new RegExp(`href="${route}"`));
     assert.match(card, new RegExp(copy[lang].title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
@@ -1001,8 +966,8 @@ test('the short-presentation article is published with its Shanghai time and the
     assert.doesNotMatch(read('public/sitemap.xml'), /<lastmod>2026-11-30<\/lastmod>|status: draft|noindex/);
   }
   assert.ok(read('public/sitemap.xml').includes(`<loc>${origin}/zh/blog/</loc><lastmod>${read('src/content/blog/pronunciation-notes-for-your-script.zh.md').match(/^datePublished: (.+)$/m)[1]}</lastmod>`));
-  assert.ok(read('public/sitemap.xml').includes(`<loc>${origin}/en/blog/</loc><lastmod>${read('src/content/blog/pronunciation-notes-for-your-script.en.md').match(/^datePublished: (.+)$/m)[1]}</lastmod>`));
-  assert.equal(existsSync(new URL('../public/en/blog/dingtalk-window-casting-teleprompter/index.html', import.meta.url)), false);
+  assert.ok(read('public/sitemap.xml').includes(`<loc>${origin}/en/blog/</loc><lastmod>2026-12-21</lastmod>`));
+  assert.equal(existsSync(new URL('../public/en/blog/dingtalk-window-casting-teleprompter/index.html', import.meta.url)), true);
 });
 
 test('the closing article is published with its Shanghai time and the site publisher', () => {
@@ -1169,7 +1134,7 @@ test('the closing article is published with its Shanghai time and the site publi
     assert.ok(graph['@graph'].every(node => node['@type'] !== 'Person'));
     const index = read(`public/${lang}/blog/index.html`);
     const cards = [...index.matchAll(/<article class="blog-card">([\s\S]*?)<\/article>/g)].map(match => match[1]);
-    assert.equal(cards.length, lang === 'zh' ? 17 : 16);
+    assert.equal(cards.length, 17);
     const card = cards.find(item => item.includes(`href="${route}"`));
     assert.match(card, new RegExp(`href="${route}"`));
     assert.match(card, new RegExp(copy[lang].title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
@@ -1184,8 +1149,8 @@ test('the closing article is published with its Shanghai time and the site publi
     assert.doesNotMatch(read('public/sitemap.xml'), /<lastmod>2026-12-02<\/lastmod>|status: draft|noindex/);
   }
   assert.ok(read('public/sitemap.xml').includes(`<loc>${origin}/zh/blog/</loc><lastmod>${read('src/content/blog/pronunciation-notes-for-your-script.zh.md').match(/^datePublished: (.+)$/m)[1]}</lastmod>`));
-  assert.ok(read('public/sitemap.xml').includes(`<loc>${origin}/en/blog/</loc><lastmod>${read('src/content/blog/pronunciation-notes-for-your-script.en.md').match(/^datePublished: (.+)$/m)[1]}</lastmod>`));
-  assert.equal(existsSync(new URL('../public/en/blog/dingtalk-window-casting-teleprompter/index.html', import.meta.url)), false);
+  assert.ok(read('public/sitemap.xml').includes(`<loc>${origin}/en/blog/</loc><lastmod>2026-12-21</lastmod>`));
+  assert.equal(existsSync(new URL('../public/en/blog/dingtalk-window-casting-teleprompter/index.html', import.meta.url)), true);
 });
 
 test('the cutting article is published with its Shanghai time and the site publisher', () => {
@@ -1354,7 +1319,7 @@ test('the cutting article is published with its Shanghai time and the site publi
     assert.ok(graph['@graph'].every(node => node['@type'] !== 'Person'));
     const index = read(`public/${lang}/blog/index.html`);
     const cards = [...index.matchAll(/<article class="blog-card">([\s\S]*?)<\/article>/g)].map(match => match[1]);
-    assert.equal(cards.length, lang === 'zh' ? 17 : 16);
+    assert.equal(cards.length, 17);
     const card = cards.find(item => item.includes(`href="${route}"`));
     assert.match(card, new RegExp(`href="${route}"`));
     assert.match(card, new RegExp(copy[lang].title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
@@ -1369,8 +1334,8 @@ test('the cutting article is published with its Shanghai time and the site publi
     assert.doesNotMatch(read('public/sitemap.xml'), /<lastmod>2026-12-03<\/lastmod>|status: draft|noindex/);
   }
   assert.ok(read('public/sitemap.xml').includes(`<loc>${origin}/zh/blog/</loc><lastmod>${read('src/content/blog/pronunciation-notes-for-your-script.zh.md').match(/^datePublished: (.+)$/m)[1]}</lastmod>`));
-  assert.ok(read('public/sitemap.xml').includes(`<loc>${origin}/en/blog/</loc><lastmod>${read('src/content/blog/pronunciation-notes-for-your-script.en.md').match(/^datePublished: (.+)$/m)[1]}</lastmod>`));
-  assert.equal(existsSync(new URL('../public/en/blog/dingtalk-window-casting-teleprompter/index.html', import.meta.url)), false);
+  assert.ok(read('public/sitemap.xml').includes(`<loc>${origin}/en/blog/</loc><lastmod>2026-12-21</lastmod>`));
+  assert.equal(existsSync(new URL('../public/en/blog/dingtalk-window-casting-teleprompter/index.html', import.meta.url)), true);
 });
 
 test('the speak-from-notes article is published with its Shanghai time and the site publisher', () => {
@@ -1522,7 +1487,7 @@ test('the speak-from-notes article is published with its Shanghai time and the s
     assert.ok(graph['@graph'].every(node => node['@type'] !== 'Person'));
     const index = read(`public/${lang}/blog/index.html`);
     const cards = [...index.matchAll(/<article class="blog-card">([\s\S]*?)<\/article>/g)].map(match => match[1]);
-    assert.equal(cards.length, lang === 'zh' ? 17 : 16);
+    assert.equal(cards.length, 17);
     const card = cards.find(item => item.includes(`href="${route}"`));
     assert.equal(cards.at(-4), card);
     assert.match(card, new RegExp(`href="${route}"`));
@@ -1540,8 +1505,8 @@ test('the speak-from-notes article is published with its Shanghai time and the s
     assert.doesNotMatch(read('public/sitemap.xml'), /<lastmod>2026-12-07<\/lastmod>|status: draft|noindex|talk-slower/);
   }
   assert.ok(read('public/sitemap.xml').includes(`<loc>${origin}/zh/blog/</loc><lastmod>${read('src/content/blog/pronunciation-notes-for-your-script.zh.md').match(/^datePublished: (.+)$/m)[1]}</lastmod>`));
-  assert.ok(read('public/sitemap.xml').includes(`<loc>${origin}/en/blog/</loc><lastmod>${read('src/content/blog/pronunciation-notes-for-your-script.en.md').match(/^datePublished: (.+)$/m)[1]}</lastmod>`));
-  assert.equal(existsSync(new URL('../public/en/blog/dingtalk-window-casting-teleprompter/index.html', import.meta.url)), false);
+  assert.ok(read('public/sitemap.xml').includes(`<loc>${origin}/en/blog/</loc><lastmod>2026-12-21</lastmod>`));
+  assert.equal(existsSync(new URL('../public/en/blog/dingtalk-window-casting-teleprompter/index.html', import.meta.url)), true);
   assert.equal(existsSync(new URL('../public/zh/blog/talk-slower/index.html', import.meta.url)), false);
   assert.equal(existsSync(new URL('../public/en/blog/talk-slower/index.html', import.meta.url)), false);
 });
@@ -1691,7 +1656,7 @@ test('the replace-um-with-a-pause article is published with its Shanghai time an
     assert.ok(graph['@graph'].every(node => node['@type'] !== 'Person'));
     const index = read(`public/${lang}/blog/index.html`);
     const cards = [...index.matchAll(/<article class="blog-card">([\s\S]*?)<\/article>/g)].map(match => match[1]);
-    assert.equal(cards.length, lang === 'zh' ? 17 : 16);
+    assert.equal(cards.length, 17);
     assert.equal(cards.at(-3), cards.find(item => item.includes(`href="${route}"`)));
     assert.match(cards.at(-3), new RegExp(copy[lang].title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
     assert.match(cards.at(-3), new RegExp(copy[lang].excerpt.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
@@ -1707,7 +1672,7 @@ test('the replace-um-with-a-pause article is published with its Shanghai time an
     assert.doesNotMatch(sitemap, /<lastmod>2026-12-08<\/lastmod>|talk-slower|replace-um-with-a-pause\/[^<]/);
   }
   assert.ok(read('public/sitemap.xml').includes(`<loc>${origin}/zh/blog/</loc><lastmod>${read('src/content/blog/pronunciation-notes-for-your-script.zh.md').match(/^datePublished: (.+)$/m)[1]}</lastmod>`));
-  assert.ok(read('public/sitemap.xml').includes(`<loc>${origin}/en/blog/</loc><lastmod>${read('src/content/blog/pronunciation-notes-for-your-script.en.md').match(/^datePublished: (.+)$/m)[1]}</lastmod>`));
+  assert.ok(read('public/sitemap.xml').includes(`<loc>${origin}/en/blog/</loc><lastmod>2026-12-21</lastmod>`));
   assert.equal(existsSync(new URL('../src/content/blog/talk-slower.zh.md', import.meta.url)), false);
   assert.equal(existsSync(new URL('../src/content/blog/talk-slower.en.md', import.meta.url)), false);
   assert.equal(existsSync(new URL('../public/zh/blog/talk-slower/index.html', import.meta.url)), false);
@@ -1842,7 +1807,7 @@ test('the remember-a-speech-without-memorizing article is published with its Sha
     assert.ok(graph['@graph'].every(node => node['@type'] !== 'Person'));
     const index = read(`public/${lang}/blog/index.html`);
     const cards = [...index.matchAll(/<article class="blog-card">([\s\S]*?)<\/article>/g)].map(match => match[1]);
-    assert.equal(cards.length, lang === 'zh' ? 17 : 16);
+    assert.equal(cards.length, 17);
     assert.equal(cards.at(-2), cards.find(item => item.includes(`href="${route}"`)));
     assert.match(cards.at(-2), new RegExp(copy[lang].title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
     assert.match(cards.at(-2), new RegExp(copy[lang].excerpt.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
@@ -1857,7 +1822,7 @@ test('the remember-a-speech-without-memorizing article is published with its Sha
     assert.doesNotMatch(sitemap, /<lastmod>2026-12-09<\/lastmod>|talk-slower|remember-a-speech-without-memorizing\/[^<]/);
   }
   assert.ok(read('public/sitemap.xml').includes(`<loc>${origin}/zh/blog/</loc><lastmod>${read('src/content/blog/pronunciation-notes-for-your-script.zh.md').match(/^datePublished: (.+)$/m)[1]}</lastmod>`));
-  assert.ok(read('public/sitemap.xml').includes(`<loc>${origin}/en/blog/</loc><lastmod>${read('src/content/blog/pronunciation-notes-for-your-script.en.md').match(/^datePublished: (.+)$/m)[1]}</lastmod>`));
+  assert.ok(read('public/sitemap.xml').includes(`<loc>${origin}/en/blog/</loc><lastmod>2026-12-21</lastmod>`));
   assert.equal(existsSync(new URL('../src/content/blog/talk-slower.zh.md', import.meta.url)), false);
   assert.equal(existsSync(new URL('../src/content/blog/talk-slower.en.md', import.meta.url)), false);
   assert.equal(existsSync(new URL('../public/zh/blog/talk-slower/index.html', import.meta.url)), false);
@@ -1989,7 +1954,7 @@ test('the pronunciation-notes-for-your-script article is published with its Shan
     assert.ok(graph['@graph'].every(node => node['@type'] !== 'Person'));
     const index = read(`public/${lang}/blog/index.html`);
     const cards = [...index.matchAll(/<article class="blog-card">([\s\S]*?)<\/article>/g)].map(match => match[1]);
-    assert.equal(cards.length, lang === 'zh' ? 17 : 16);
+    assert.equal(cards.length, 17);
     assert.equal(cards.at(-1), cards.find(item => item.includes(`href="${route}"`)));
     assert.match(cards.at(-1), new RegExp(copy[lang].title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
     assert.match(cards.at(-1), new RegExp(copy[lang].excerpt.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
@@ -2003,8 +1968,8 @@ test('the pronunciation-notes-for-your-script article is published with its Shan
     assert.doesNotMatch(sitemap, /<lastmod>2026-12-10<\/lastmod>|talk-slower|pronunciation-notes-for-your-script\/[^<]/);
   }
   assert.ok(read('public/sitemap.xml').includes(`<loc>${origin}/zh/blog/</loc><lastmod>${read('src/content/blog/pronunciation-notes-for-your-script.zh.md').match(/^datePublished: (.+)$/m)[1]}</lastmod>`));
-  assert.ok(read('public/sitemap.xml').includes(`<loc>${origin}/en/blog/</loc><lastmod>${read('src/content/blog/pronunciation-notes-for-your-script.en.md').match(/^datePublished: (.+)$/m)[1]}</lastmod>`));
-  assert.equal((read('public/sitemap.xml').match(/<loc>/g) || []).length, 62);
+  assert.ok(read('public/sitemap.xml').includes(`<loc>${origin}/en/blog/</loc><lastmod>2026-12-21</lastmod>`));
+  assert.equal((read('public/sitemap.xml').match(/<loc>/g) || []).length, 155);
   assert.equal(existsSync(new URL('../src/content/blog/talk-slower.zh.md', import.meta.url)), false);
   assert.equal(existsSync(new URL('../src/content/blog/talk-slower.en.md', import.meta.url)), false);
   assert.equal(existsSync(new URL('../public/zh/blog/talk-slower/index.html', import.meta.url)), false);

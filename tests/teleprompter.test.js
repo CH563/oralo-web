@@ -39,7 +39,7 @@ test('the browser tool is script-local and its headers allow only GA connections
   assert.doesNotMatch(js,/fetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|indexedDB|innerHTML|getUserMedia|SpeechRecognition/);
   assert.match(js,/text\.textContent/);
   const config=JSON.parse(read('vercel.json'));
-  const headers=config.headers.find(e=>e.source==='/(zh|en)/tools/teleprompter(.*)').headers;
+  const headers=config.headers.find(e=>e.source==='/(zh|en|zh-hant|ja|ko)/tools/teleprompter(.*)').headers;
   assert.match(headers.find(e=>e.key==='Content-Security-Policy').value,/connect-src https:\/\/www\.googletagmanager\.com https:\/\/\*\.google-analytics\.com;/);
   assert.match(config.headers[0].headers.find(e=>e.key==='Permissions-Policy').value,/camera=\(\), microphone=\(\)/);
 });
