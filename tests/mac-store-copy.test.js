@@ -42,7 +42,11 @@ test('homepage Mac actions use the Mac App Store page, and the preview build sta
     }
     const heroActions = html.match(/<div class="download-actions hero-download-actions">([\s\S]*?)<\/div>/)[1];
     assert.ok(heroActions.indexOf('app-store-badge download-link') < heroActions.indexOf('app-store-badge mac-store-badge'));
-    assert.ok(heroActions.indexOf('app-store-badge mac-store-badge') < heroActions.indexOf('class="source-link"'));
+    if (lang === 'zh') assert.ok(heroActions.indexOf('app-store-badge mac-store-badge') < heroActions.indexOf('class="source-link"'));
+    else {
+      assert.doesNotMatch(heroActions, /source-link/);
+      assert.match(html, /id="about-oralo"[\s\S]*class="source-link" href="https:\/\/github\.com\/CH563\/oralo"/);
+    }
     assert.match(html, /id="download"[\s\S]*class="button download-link"[\s\S]*class="app-store-badge mac-store-badge"/);
     assert.deepEqual(hrefs(html, /class="mac-release-link" href="([^"]+)"/), [macUrl]);
     assert.deepEqual(hrefs(html, /class="button download-link" href="([^"]+)"/), [iosUrl]);
