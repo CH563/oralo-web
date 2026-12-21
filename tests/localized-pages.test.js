@@ -24,7 +24,7 @@ test('all six pages contain localized content and reciprocal SEO metadata withou
     assert.equal((html.match(/<h1\b/g) || []).length, 1);
     assert.ok(html.includes(guide ? escape(guide.fields.H1) : copy.heroTitle));
     assert.ok(html.includes(escape(guide ? guide.paragraphs[0] : copy.heroDesc)));
-    assert.equal((html.match(/<details>/g) || []).length, guide ? 3 : 8);
+    assert.equal((html.match(/<details>/g) || []).length, guide ? 3 : route === '/en/' ? 9 : 8);
     assert.doesNotMatch(html, /\{\{|googletagmanager|google-analytics|来源：|不要写成|You have confirmed/);
     for (const [, reference] of html.matchAll(/(?:href|src|poster)="([^"]+)"/g)) {
       const url = new URL(reference.replaceAll('&amp;', '&'), origin + route);

@@ -53,6 +53,41 @@ function homeRelease(copy) {
   const releaseLabel = `Oralo ${product.softwareVersion} ${copy.releaseStatus}`;
   return {releaseLabel, languageSection: render(templates['home-languages'], {...copy, releaseLabel})};
 }
+function homeSourceLink(copy) {
+  return `<a class="source-link" href="https://github.com/CH563/oralo" target="_blank" rel="noopener" aria-label="${escape(copy.sourceAria)}"><img src="/assets/github-mark.svg" alt="" width="98" height="96"><span><strong>GitHub</strong><small>${escape(copy.sourceLabel)}</small></span></a>`;
+}
+function homeMacExtended(copy) {
+  return `<div class="mac-features">
+      <div><span class="mac-feature-number" aria-hidden="true">01</span><h3>${escape(copy.macFeature1Title)}</h3><p>${escape(copy.macFeature1Desc)}</p></div>
+      <div><span class="mac-feature-number" aria-hidden="true">02</span><h3>${escape(copy.macFeature2Title)}</h3><p>${escape(copy.macFeature2Desc)}</p></div>
+      <div><span class="mac-feature-number" aria-hidden="true">03</span><h3>${escape(copy.macFeature3Title)}</h3><p>${escape(copy.macFeature3Desc)}</p></div>
+    </div>
+    <div class="mac-sharing-note"><span aria-hidden="true">↗</span><div><h3>${escape(copy.macShareTitle)}</h3><p>${escape(copy.macShareDesc)}</p></div></div>
+    <p class="mac-voice-note">${escape(copy.macVoiceNote)}</p>`;
+}
+function homePageExtras(lang, copy) {
+  const sourceLink = homeSourceLink(copy);
+  if (lang === 'en') {
+    return {
+      heroSourceLink: '',
+      aboutSourceLink: sourceLink,
+      heroDownloadNotes: `<p class="download-note">${escape(copy.heroDownloadNote)}</p>`,
+      heroJumpLinks: '',
+      ipadDownload: `<p class="ipad-download"><a class="section-link" href="${escape(appStoreUrl)}">${escape(copy.ipadDownloadLabel)}</a></p>`,
+      ipadFaq: `<details><summary data-i18n="q9">${escape(copy.q9)}</summary><p data-i18n="a9">${escape(copy.a9)}</p></details>`,
+      macExtended: ''
+    };
+  }
+  return {
+    heroSourceLink: sourceLink,
+    aboutSourceLink: '',
+    heroDownloadNotes: `<p class="download-note">${escape(copy.downloadNote)}</p><p class="download-note">${escape(copy.macDownloadNote)}</p>`,
+    heroJumpLinks: `<a class="mac-section-jump" href="#macos">${escape(copy.macLearn)} ↓</a><a class="desktop-download-jump" href="#download-transfer">${escape(lang === 'en' ? 'Scan QR code or copy link' : '扫码或复制下载链接')} ↓</a>`,
+    ipadDownload: '',
+    ipadFaq: '',
+    macExtended: homeMacExtended(copy)
+  };
+}
 function renderHomeHeader(c) {
   const current = homeLocales[c.language];
   const links = homeEntries.map(([slug, {tag, label}]) =>
@@ -206,7 +241,7 @@ for (const lang of ['zh','en']) {
   if (!homeFooter.endsWith(`${maczoneBadge}</footer>`)) throw new Error('MacZone badge was not inserted into the homepage footer');
   const homeChrome = {header: renderHomeHeader(c), footer: homeFooter};
   await mkdir(path.join(root,`public/${lang}`),{recursive:true});
-  await writeFile(path.join(root,`public/${lang}/index.html`),document(c,render(templates.home,{...c, ...homeRelease(c), desktopDownload:desktopDownload(lang,{home:true}), siteHeader:homeChrome.header, siteFooter:homeChrome.footer}),true));
+  await writeFile(path.join(root,`public/${lang}/index.html`),document(c,render(templates.home,{...c, ...homeRelease(c), ...homePageExtras(lang, c), desktopDownload:desktopDownload(lang,{home:true}), siteHeader:homeChrome.header, siteFooter:homeChrome.footer}),true));
   urls.push(c.canonical);
   lastmod.set(c.canonical, '2026-12-19');
 

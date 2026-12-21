@@ -126,7 +126,7 @@ test('teleprompter search data describes the web tool and matches visible biling
 test('the bilingual homepage links directly to its online tool beside the native download badges',()=>{
  for(const lang of ['zh','en']){
   const home=read(`public/${lang}/index.html`);
-  const hero=home.slice(home.indexOf('<section class="hero '),home.indexOf('<section id="macos"'));
+  const hero=home.slice(home.indexOf('<section class="hero '),home.indexOf('<section id="inside"'));
   const actions=hero.match(/<div class="download-actions hero-download-actions">([\s\S]*?)<\/div>/)[1];
   assert.match(actions,new RegExp(`class="hero-online-link" href="/${lang}/tools/teleprompter/"`));
   assert.match(actions,/app-store-badge/);assert.match(actions,/mac-store-badge/);
