@@ -12,7 +12,7 @@ export const websiteId = `${origin}/#website`;
 export const applicationId = `${origin}/#app`;
 export const developerId = `${origin}/#developer`;
 
-export function structuredData({canonical, title, description, language, kind, product, copy, breadcrumb, alternateName, article}) {
+export function structuredData({canonical, title, description, language, kind, product, copy, breadcrumb, alternateName, article, faqs}) {
   const page = {
     '@type': kind === 'support' ? 'ContactPage' : 'WebPage',
     '@id': `${canonical}#webpage`, url: canonical,
@@ -85,6 +85,14 @@ export function structuredData({canonical, title, description, language, kind, p
     graph.push({
       '@type': 'BreadcrumbList', '@id': id,
       itemListElement: breadcrumb.map(({name, url}, index) => ({'@type': 'ListItem', position: index + 1, name, item: url}))
+    });
+  }
+  if (faqs?.length) {
+    const faqId = `${canonical}#faq`;
+    page.hasPart = [...(page.hasPart || []), {'@id': faqId}];
+    graph.push({
+      '@type': 'FAQPage', '@id': faqId, inLanguage: language, isPartOf: {'@id': page['@id']},
+      mainEntity: faqs.map(([question, answer]) => ({'@type': 'Question', name: question, acceptedAnswer: {'@type': 'Answer', text: answer}}))
     });
   }
   return {'@context': 'https://schema.org', '@graph': graph};

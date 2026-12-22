@@ -103,7 +103,7 @@ function document(context, body, home, tool = false, extras = {}) {
   const schema = structuredData({
     canonical: context.canonical, title: context.pageTitle, description: context.pageDescription,
     language: context.htmlLang, kind: extras.kind || (home ? 'home' : tool ? 'tool' : 'guide'), product, copy: context,
-    article: extras.article, breadcrumb: extras.breadcrumb || (home ? undefined : [
+    article: extras.article, faqs: extras.faqs, breadcrumb: extras.breadcrumb || (home ? undefined : [
       {name: context.breadcrumbHome, url: `${origin}${context.homePath}`},
       {name: tool ? context.pageName : guides[context.slug][context.language].fields.H1, url: context.canonical}
     ])
@@ -156,30 +156,40 @@ function guideImage({asset, alt, caption, source: provenance}, lang) {
   const wide = asset === 'floating';
   return `<figure class="guide-capture${wide ? ' guide-capture-wide' : ''}"><a href="${source(widths[1])}" target="_blank" rel="noopener"><img src="${source(widths[0])}" srcset="${widths.map(size => `${source(size)} ${size}w`).join(', ')}" sizes="${wide ? '(max-width: 700px) calc(100vw - 48px), 380px' : '(max-width: 700px) 220px, 250px'}" width="${width}" height="${height}" loading="lazy" decoding="async" alt="${escape(alt)}"></a><figcaption>${escape(caption)}${provenance ? `<span class="guide-capture-source">${escape(provenance)}</span>` : ''}</figcaption></figure>`;
 }
+function guideRichText(value) {
+  if (!Array.isArray(value)) return escape(value);
+  return value.map(part => typeof part === 'string' ? escape(part) : `<a href="${escape(part.href)}">${escape(part.text)}</a>`).join('');
+}
 function guideSection(section, lang) {
   const entries = (items, ordered) => `<${ordered ? 'ol class="guide-steps"' : 'ul class="guide-checks"'}>${items.map(item => `<li><h3>${escape(item.title)}</h3><p>${escape(item.text)}</p></li>`).join('')}</${ordered ? 'ol' : 'ul'}>`;
   const evidence = section.evidence;
   return `<section id="${escape(section.id)}" class="guide-block${section.image ? ' guide-block-illustrated' : ''}" aria-labelledby="${escape(section.id)}-title"><div class="guide-copy"><h2 id="${escape(section.id)}-title">${escape(section.title)}</h2>
     ${section.intro ? `<p class="guide-section-intro">${escape(section.intro)}</p>` : ''}
-    ${section.steps ? entries(section.steps, true) : ''}${section.items ? entries(section.items, false) : ''}
+    ${section.steps ? entries(section.steps, true) : ''}${section.items ? entries(section.items, false) : ''}${section.macGuide ? `\n    <p class="guide-section-intro">${guideRichText(section.macGuide)}</p>` : ''}
     ${evidence ? `<div class="guide-evidence"><table><caption>${escape(section.title)}</caption><thead><tr>${evidence.headers.map(label => `<th scope="col">${escape(label)}</th>`).join('')}</tr></thead><tbody>${evidence.rows.map(row => `<tr>${row.map((cell, index) => index === 0 ? `<th scope="row">${escape(cell)}</th>` : `<td><span class="guide-evidence-label" aria-hidden="true">${escape(evidence.headers[index])}</span>${escape(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}
     ${section.note ? `<p class="guide-note">${escape(section.note)}</p>` : ''}
   </div>${section.image ? guideImage(section.image, lang) : ''}</section>`;
 }
-function desktopDownload(lang, {home = false} = {}) {
+function desktopDownload(lang, {home = false, macLinkLabel} = {}) {
   const copy = downloads[lang];
   const scan = home
     ? escape(copy.homeScan)
-    : `${escape(copy.scan)}<br>${escape(copy.macLead)}<a class="download-mac-link" href="${escape(product.macStoreUrl)}">${escape(product.macStoreUrl)}</a>`;
+    : `${escape(copy.scan)}<br>${escape(copy.macLead)}<a class="download-mac-link" href="${escape(product.macStoreUrl)}">${escape(macLinkLabel || product.macStoreUrl)}</a>`;
   return `<section id="download-transfer" class="desktop-download" aria-labelledby="download-transfer-title" data-download>
     <div class="download-scan"><a href="${escape(appStoreUrl)}"><img src="/assets/app-store-qr.png" width="164" height="164" loading="lazy" alt="${escape(copy.alt)}"></a><div><h3 id="download-transfer-title">${escape(copy.title)}</h3><p>${scan}</p></div></div>
     <label for="app-store-link">${escape(copy.linkLabel)}</label><div class="download-copy-row"><input id="app-store-link" data-download-link type="url" value="${escape(appStoreUrl)}" readonly spellcheck="false" autocomplete="off"><button type="button" data-copy-download data-copied="${escape(copy.copied)}" data-fallback="${escape(copy.fallback)}" hidden>${escape(copy.copy)}</button></div>
     <p class="download-copy-status" data-copy-status role="status" aria-live="polite" aria-atomic="true"></p><p class="download-transfer-note">${escape(copy.note)}</p>
   </section>`;
 }
-function guideSample(lang) {
+function guideSample(lang, transition) {
   const sample = samples[lang];
-  return `<section id="sample" class="guide-sample" aria-labelledby="sample-title"><div><span class="kicker">${lang === 'en' ? 'PRACTICE SCRIPT' : '练习讲稿'}</span><h2 id="sample-title">${escape(sample.title)}</h2><p>${escape(sample.intro)}</p><a class="section-link" href="/samples/work-update-${lang}.txt" download="oralo-work-update-${lang}.txt">${escape(sample.download)} ↓</a></div><div class="guide-sample-text">${sample.paragraphs.map(text => `<p>${escape(text)}</p>`).join('')}</div><p class="guide-sample-note">${escape(sample.note)}</p></section>`;
+  return `<section id="sample" class="guide-sample" aria-labelledby="sample-title"><div>${transition ? `<p class="guide-sample-transition">${escape(transition)}</p>` : ''}<span class="kicker">${lang === 'en' ? 'PRACTICE SCRIPT' : '练习讲稿'}</span><h2 id="sample-title">${escape(sample.title)}</h2><p>${escape(sample.intro)}</p><a class="section-link" href="/samples/work-update-${lang}.txt" download="oralo-work-update-${lang}.txt">${escape(sample.download)} ↓</a></div><div class="guide-sample-text">${sample.paragraphs.map(text => `<p>${escape(text)}</p>`).join('')}</div><p class="guide-sample-note">${escape(sample.note)}</p></section>`;
+}
+function guideDecision(decision) {
+  if (!decision) return '';
+  return `<section id="why-voice" class="guide-block guide-decision" aria-labelledby="why-voice-title"><div class="guide-copy"><h2 id="why-voice-title">${escape(decision.title)}</h2>
+    <ul class="guide-checks">${decision.points.map(point => `<li><h3>${escape(point.title)}</h3><p>${guideRichText(point.text)}</p></li>`).join('')}</ul>
+  </div></section>`;
 }
 function guideBody(lang, slug, c) {
   const page = guides[slug][lang];
@@ -188,17 +198,20 @@ function guideBody(lang, slug, c) {
   const otherPath = floating ? c.voicePath : c.floatingPath;
   const otherLabel = floating ? c.voiceLearn : c.floatingLearn;
   const badge = `<a class="app-store-badge" href="${c.appStoreUrl}"><img src="/assets/app-store-badge.svg" alt="${escape(c.downloadLabel)}" width="120" height="40"></a>`;
+  const macBadge = page.macStoreLabel ? `<a class="app-store-badge mac-store-badge" href="${escape(c.macStoreUrl)}"><img src="/assets/badge-download-on-the-mac-app-store.svg" alt="Download on the Mac App Store" width="156" height="40"></a>` : '';
+  const specBar = page.specBar ? `<p class="guide-spec">${escape(page.specBar)}</p>` : '';
+  const related = page.relatedLinks ? `<nav class="guide-related" aria-label="${escape(c.guideRelated)}">${page.relatedLinks.map(link => `<a class="section-link" href="${escape(link.href)}">${escape(link.label)}</a>`).join('')}</nav>` : '';
   const chrome = html => render(html,c).replace(/href="#(.*?)"/g,`href="${c.homePath}#$1"`);
   return `
 <a class="skip" href="#main">${escape(c.skip)}</a>
 ${chrome(templates.header)}
 <main id="main" class="wrap guide-page">
-  <div class="guide-heading"><nav class="guide-back guide-breadcrumb" aria-label="${escape(c.breadcrumbLabel)}"><a href="${c.homePath}">${escape(c.breadcrumbHome)}</a><span aria-hidden="true">›</span><span aria-current="page">${escape(page.fields.H1)}</span></nav><span class="kicker">${escape(guide.label)}</span><h1>${escape(page.fields.H1)}</h1><p class="guide-intro">${escape(page.paragraphs[0])}</p><div class="guide-actions">${badge}<a class="section-link" href="#sample">${escape(guide.startLabel)} ↓</a></div></div>
+  <div class="guide-heading"><nav class="guide-back guide-breadcrumb" aria-label="${escape(c.breadcrumbLabel)}"><a href="${c.homePath}">${escape(c.breadcrumbHome)}</a><span aria-hidden="true">›</span><span aria-current="page">${escape(page.fields.H1)}</span></nav><span class="kicker">${escape(guide.label)}</span><h1>${escape(page.fields.H1)}</h1><p class="guide-intro">${escape(page.paragraphs[0])}</p><div class="guide-actions">${badge}${macBadge}<a class="section-link" href="#sample">${escape(guide.startLabel)} ↓</a></div>${specBar}</div>${page.decision ? `\n  ${guideDecision(page.decision)}` : ''}
   <nav class="guide-contents" aria-label="${escape(guide.contentsLabel)}"><span>${escape(guide.contentsLabel)}</span><ul><li><a href="#sample">${escape(samples[lang].title)}</a></li>${guide.sections.map(section => `<li><a href="#${escape(section.id)}">${escape(section.title)}</a></li>`).join('')}</ul></nav>
-  ${guideSample(lang)}
+  ${guideSample(lang, page.sampleTransition)}
   <article class="guide-article">${guide.sections.map(section => guideSection(section, lang)).join('\n')}</article>
   <section id="faq" class="guide-faq"><h2>${escape(c.guideFaqTitle)}</h2><div class="faq-list">${page.faqs.map(([q,a])=>`<details><summary>${escape(q)}</summary><p>${escape(a)}</p></details>`).join('\n')}</div></section>
-  <section class="guide-cta"><span class="kicker">${escape(c.guideRelated)}</span><h2>${escape(c.guideCtaTitle)}</h2>${badge}<p>${escape(c.guideCtaNote)}</p>${desktopDownload(lang)}<a class="section-link" href="${otherPath}">${escape(otherLabel)} ↗</a></section>
+  <section class="guide-cta"><span class="kicker">${escape(c.guideRelated)}</span><h2>${escape(c.guideCtaTitle)}</h2>${badge}<p>${escape(c.guideCtaNote)}</p>${desktopDownload(lang, {macLinkLabel: page.macStoreLabel})}${related}<a class="section-link" href="${otherPath}">${escape(otherLabel)} ↗</a></section>
 </main>
 ${chrome(templates.footer)}
 `;
@@ -258,11 +271,12 @@ for (const lang of ['zh','en']) {
   urls.push(mac.canonical);
   lastmod.set(mac.canonical, '2026-12-19');
   for (const slug of ['voice-following','floating-prompt']) {
-    const context={...contextFor(lang,slug),pageTitle:guides[slug][lang].fields.title,pageDescription:guides[slug][lang].fields.description,guideCtaNote:downloads[lang].guideNote};
+    const page = guides[slug][lang];
+    const context={...contextFor(lang,slug),pageTitle:page.fields.title,pageDescription:page.fields.description,guideCtaNote:downloads[lang].guideNote};
     await mkdir(path.join(root,`public/${lang}/${slug}`),{recursive:true});
-    await writeFile(path.join(root,`public/${lang}/${slug}/index.html`),document(context,guideBody(lang,slug,context),false));
+    await writeFile(path.join(root,`public/${lang}/${slug}/index.html`),document(context,guideBody(lang,slug,context),false,false, lang === 'en' && slug === 'voice-following' ? {faqs: page.faqs} : {}));
     urls.push(context.canonical);
-    lastmod.set(context.canonical, slug === 'voice-following' ? '2026-12-19' : '2026-12-15');
+    lastmod.set(context.canonical, slug === 'voice-following' ? (lang === 'en' ? '2026-12-22' : '2026-12-19') : '2026-12-15');
   }
 }
 for (const lang of ['zh', 'en']) {

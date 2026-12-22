@@ -72,7 +72,12 @@ test('tool and guide download areas name iPhone, iPad, and Mac, plus the mainlan
       const transfer = html.match(/<section id="download-transfer"[\s\S]*?<\/section>/)[0];
       assert.ok(transfer.includes(copy[lang].scan), slug);
       assert.ok(transfer.includes(copy[lang].macLead), slug);
-      assert.equal((transfer.match(new RegExp(`<a class="download-mac-link" href="${mac.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}">${mac.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</a>`, 'g')) || []).length, 1, slug);
+      if (lang === 'en' && slug === 'voice-following/') {
+        assert.equal((transfer.match(new RegExp(`<a class="download-mac-link" href="${mac.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}">Download Oralo on the Mac App Store</a>`, 'g')) || []).length, 1, slug);
+        assert.equal(transfer.includes(`>${mac}<`), false, slug);
+      } else {
+        assert.equal((transfer.match(new RegExp(`<a class="download-mac-link" href="${mac.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}">${mac.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</a>`, 'g')) || []).length, 1, slug);
+      }
       assert.equal((transfer.match(/href="https:\/\/apps\.apple\.com\/app\/oralo-ai-teleprompter\/id6835449605"/g) || []).length, 1, slug);
       assert.ok(transfer.includes(`value="${store}"`), slug);
       assert.doesNotMatch(transfer, /platform=macos|\?mt=12|mac-store-badge/);

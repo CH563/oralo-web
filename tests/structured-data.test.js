@@ -18,13 +18,16 @@ const graphFor = route => {
 
 test('all canonical pages have one coherent JSON-LD graph with correct language and resolvable entity IDs', () => {
   const definitions = new Set(routes.flatMap(route => graphFor(route).graph.map(node => node['@id'])));
-  const visit = value => {
+  const visit = (value, route) => {
     if (!value || typeof value !== 'object') return;
     if (value['@id']) assert.ok(definitions.has(value['@id']), `unresolved entity: ${value['@id']}`);
     for (const [key, child] of Object.entries(value)) {
       assert.ok(!['offers','price','aggregateRating','review','ratingCount','downloadCount','interactionStatistic'].includes(key), `unsupported claim: ${key}`);
-      if (key === '@type') assert.ok(!['FAQPage','HowTo','WebApplication'].includes(child));
-      visit(child);
+      if (key === '@type') {
+        const allowedFaq = route === '/en/voice-following/' && child === 'FAQPage';
+        assert.ok(allowedFaq || !['FAQPage','HowTo','WebApplication'].includes(child));
+      }
+      visit(child, route);
     }
   };
   for (const route of routes) {
@@ -40,7 +43,15 @@ test('all canonical pages have one coherent JSON-LD graph with correct language 
     else assert.deepEqual(page.inLanguage,['en','zh-Hans']);
     const website=graph.find(node=>node['@type']==='WebSite');
     assert.equal(website['@id'], `${origin}/#website`);assert.equal(website.name,'Oralo');
-    visit(graph);
+    visit(graph, route);
+    if (route === '/en/voice-following/') {
+      const faq = graph.find(node => node['@type'] === 'FAQPage');
+      const visible = [...html.matchAll(/<details><summary>(.*?)<\/summary><p>(.*?)<\/p><\/details>/g)].map(([, q, a]) => [q, a]);
+      assert.ok(faq);
+      assert.deepEqual(faq.mainEntity.map(item => [item.name, item.acceptedAnswer.text]), visible);
+    } else {
+      assert.equal(graph.some(node => node['@type'] === 'FAQPage'), false, route);
+    }
   }
 });
 
