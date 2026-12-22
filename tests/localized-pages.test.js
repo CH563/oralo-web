@@ -24,6 +24,26 @@ test('all six pages contain localized content and reciprocal SEO metadata withou
     assert.equal((html.match(/<h1\b/g) || []).length, 1);
     assert.ok(html.includes(guide ? escape(guide.fields.H1) : copy.heroTitle));
     assert.ok(html.includes(escape(guide ? guide.paragraphs[0] : copy.heroDesc)));
+    if (route === '/en/voice-following/') {
+      assert.ok(html.includes(`<title>${escape(guide.fields.title)}</title>`));
+      assert.ok(html.includes(`property="og:title" content="${escape(guide.fields.title)}"`));
+      assert.ok(html.includes(`property="og:description" content="${escape(guide.fields.description)}"`));
+      assert.ok(html.includes(`name="twitter:title" content="${escape(guide.fields.title)}"`));
+      assert.ok(html.includes(`name="twitter:description" content="${escape(guide.fields.description)}"`));
+      assert.ok(html.includes('VOICE-ACTIVATED TELEPROMPTER'));
+      assert.ok(html.includes('See the 3-sentence setup walkthrough ↓'));
+      assert.ok(html.includes('href="https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605?platform=mac"'));
+      assert.ok(html.includes(escape(guide.specBar)));
+      assert.ok(html.includes(escape(guide.decision.title)));
+      assert.ok(html.includes(escape(guide.sampleTransition)));
+      assert.ok(html.includes('href="/en/teleprompter-for-mac/"'));
+      assert.ok(html.includes('href="/en/floating-prompt/"'));
+      assert.ok(html.includes('href="/en/tools/teleprompter/"'));
+      assert.ok(html.includes('href="/en/"'));
+      assert.ok(html.includes('Download Oralo on the Mac App Store'));
+      assert.ok(html.includes('The app is not currently available on the App Store in mainland China, because the required filing has not been completed.'));
+      assert.ok(html.includes('Availability and pricing are those shown in your local store.'));
+    }
     assert.equal((html.match(/<details>/g) || []).length, guide ? 3 : route === '/en/' ? 9 : 8);
     assert.doesNotMatch(html, /\{\{|googletagmanager|google-analytics|来源：|不要写成|You have confirmed/);
     for (const [, reference] of html.matchAll(/(?:href|src|poster)="([^"]+)"/g)) {

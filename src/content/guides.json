@@ -141,13 +141,43 @@
     },
     "en": {
       "fields": {
-        "title": "Voice-Activated Teleprompter for iPhone & iPad | Oralo",
-        "description": "Set up a voice-activated teleprompter on iPhone or iPad. Check your microphone, pause between lines and pick up your script after an ad-lib.",
-        "H1": "Voice-following teleprompter for iPhone & iPad"
+        "title": "Voice-Activated Teleprompter for iPhone, iPad & Mac | Oralo",
+        "description": "A voice-activated teleprompter for iPhone, iPad and Mac. Oralo follows your voice in four languages, waits when you pause, and uses no subscriptions.",
+        "H1": "Voice-activated teleprompter that follows your pace."
       },
       "paragraphs": [
-        "Try two lines in Oralo. Read the first, pause to look at the camera, then say the second. The app matches your words to the script, so you can change pace without adjusting a scroll speed."
+        "Oralo listens to the words you say and moves your script with you on iPhone, iPad, and Mac. Pause for a breath, slow down for a key point, or jump back with Pick up—without speaking voice commands or fighting a fixed scroll speed."
       ],
+      "specBar": "iOS 18, iPadOS 18 & macOS 15 or later · US English, Mandarin, Japanese & Korean · On-device speech model · No default cloud audio upload · No subscriptions",
+      "sampleTransition": "Already installed Oralo—or want to see how setup works before downloading? Follow this three-sentence walkthrough.",
+      "macStoreLabel": "Download Oralo on the Mac App Store",
+      "relatedLinks": [
+        {"href": "/en/", "label": "Teleprompter app for iPhone, iPad & Mac"},
+        {"href": "/en/teleprompter-for-mac/", "label": "Teleprompter for Mac & MacBook"},
+        {"href": "/en/floating-prompt/", "label": "Floating prompt guide"},
+        {"href": "/en/tools/teleprompter/", "label": "Free online teleprompter"}
+      ],
+      "decision": {
+        "title": "Why use a voice-activated teleprompter instead of fixed-speed scrolling?",
+        "points": [
+          {
+            "title": "Wait when you pause, move when you speak",
+            "text": "Fixed-speed scrollers keep moving if you take a breath, laugh, or answer a question. Oralo's voice following is designed to wait while you pause and advance as you read the next words."
+          },
+          {
+            "title": "Recover after going off script",
+            "text": "Add a brief aside in your own words, then return to the wording on screen—or tap Pick up to jump directly to the sentence you want next. (A jump to a distant paragraph is not guaranteed automatically, so Pick up keeps you in control.)"
+          },
+          {
+            "title": "On-device speech recognition, with a manual fallback",
+            "text": [
+              "Voice following uses an on-device speech recognizer and language model for US English, Mandarin, Japanese, and Korean. The first model download may need internet access, and unavailable recognition does not switch to cloud audio upload. If you are recording in another app that needs the microphone, switch to Fixed pace in the ",
+              {"href": "/en/floating-prompt/", "text": "floating prompt guide"},
+              " or start manually."
+            ]
+          }
+        ]
+      },
       "faqs": [
         [
           "How does a voice-activated teleprompter follow my script?",
@@ -163,9 +193,9 @@
         ]
       ],
       "guide": {
-        "label": "STEP-BY-STEP GUIDE",
+        "label": "VOICE-ACTIVATED TELEPROMPTER",
         "contentsLabel": "In this guide",
-        "startLabel": "Start with the sample",
+        "startLabel": "See the 3-sentence setup walkthrough",
         "sections": [
           {
             "id": "prepare",
@@ -179,6 +209,11 @@
                 "title": "Match the speech language",
                 "text": "On the Prepare screen, open the top-right (…) menu → Speech language. Choose Mandarin, English (US), Japanese or Korean to match the script. You can set a different language for each script."
               }
+            ],
+            "macGuide": [
+              "If you use a Mac, see ",
+              {"href": "/en/teleprompter-for-mac/", "text": "Teleprompter for Mac & MacBook"},
+              " to see how the desktop floating window works."
             ],
             "image": {
               "asset": "library",
