@@ -71,11 +71,18 @@ test('tool and guide download areas name iPhone, iPad, and Mac, plus the mainlan
       const html = read(`public/${lang}/${slug}index.html`);
       const transfer = html.match(/<section id="download-transfer"[\s\S]*?<\/section>/)[0];
       assert.ok(transfer.includes(copy[lang].scan), slug);
-      assert.ok(transfer.includes(copy[lang].macLead), slug);
+      if (lang === 'en' && slug === 'tools/teleprompter/') {
+        assert.ok(transfer.includes('On a Mac, open '), slug);
+        assert.equal((transfer.match(new RegExp(`<a class="download-mac-link" href="${mac.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}">Oralo on the Mac App Store ↗</a>`, 'g')) || []).length, 1, slug);
+        assert.equal(transfer.includes(`>${mac}<`), false, slug);
+        assert.equal(transfer.includes(copy[lang].macLead), false, slug);
+      } else {
+        assert.ok(transfer.includes(copy[lang].macLead), slug);
+      }
       if (lang === 'en' && slug === 'voice-following/') {
         assert.equal((transfer.match(new RegExp(`<a class="download-mac-link" href="${mac.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}">Download Oralo on the Mac App Store</a>`, 'g')) || []).length, 1, slug);
         assert.equal(transfer.includes(`>${mac}<`), false, slug);
-      } else {
+      } else if (!(lang === 'en' && slug === 'tools/teleprompter/')) {
         assert.equal((transfer.match(new RegExp(`<a class="download-mac-link" href="${mac.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}">${mac.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</a>`, 'g')) || []).length, 1, slug);
       }
       assert.equal((transfer.match(/href="https:\/\/apps\.apple\.com\/app\/oralo-ai-teleprompter\/id6835449605"/g) || []).length, 1, slug);
@@ -91,7 +98,7 @@ test('tool and guide download areas name iPhone, iPad, and Mac, plus the mainlan
       if (slug === 'tools/teleprompter/') {
         assert.ok(html.includes(lang === 'zh'
           ? '在 iPhone、iPad 和 Mac 上使用 Oralo App，提词会随你的讲话节奏前进。'
-          : 'With Oralo for iPhone, iPad and Mac, you can pause mid-sentence and let the app follow as you speak.'));
+          : 'The browser tool scrolls at a fixed speed and clears when you close the tab.'));
       }
       if (slug === 'voice-following/' || slug === 'floating-prompt/') {
         assert.ok(html.includes(copy[lang].guide), slug);
