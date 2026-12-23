@@ -128,3 +128,10 @@ html:has(#prompter-screen[open]),html:has(.prompter-player:fullscreen){overflow:
 
 .prompter-next .mac-store-badge{margin-inline-start:16px}
 @media(max-width:480px){.prompter-next .mac-store-badge{display:block;width:fit-content;margin:10px 0 0}}
+.prompter-compare{overflow-x:auto;margin:16px 0 4px;-webkit-overflow-scrolling:touch}
+.prompter-compare table{width:100%;min-width:640px;border-collapse:collapse;font-size:13px;line-height:1.55}
+.prompter-compare th,.prompter-compare td{text-align:left;padding:10px 12px;border-bottom:1px solid #d4d0e9;vertical-align:top}
+.prompter-compare thead th{font-size:12px;font-weight:600;color:#3f3a58;background:#e4e2f7}
+.prompter-compare tbody th{font-weight:600;color:#3f3a58;width:22%}
+.prompter-compare td{color:#625d79}
+.prompter-page .tool-faq a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}

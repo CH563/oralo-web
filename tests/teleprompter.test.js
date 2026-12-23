@@ -122,6 +122,43 @@ test('teleprompter search data describes the web tool and matches visible biling
     assert.ok(html.includes(`hreflang="${lang==='en'?'zh-Hans':'en'}"`));
     assert.ok(html.includes(`<title>${c.pageTitle.replaceAll("&","&amp;")}</title>`));
   }
+  const english = read('public/en/tools/teleprompter/index.html');
+  assert.ok(english.includes('<title>Free Online Teleprompter with Mirror Mode | Oralo</title>'));
+  assert.ok(english.includes('The browser tool scrolls at a fixed speed and clears when you close the tab. If you record often or speak live, Oralo for iPhone, iPad, and Mac adds voice following, a floating window, and saved scripts—with no subscriptions or in-app purchases (check your local App Store for availability and pricing).'));
+  const next = english.match(/<section class="prompter-next">[\s\S]*?<\/section>/)[0];
+  assert.ok(next.indexOf('prompter-compare') > next.indexOf('clears when you close the tab'));
+  assert.ok(next.indexOf('prompter-compare') < next.indexOf('app-store-badge'));
+  for (const cell of [
+    'Need', 'Free online teleprompter (this page)', 'Oralo app (iPhone, iPad &amp; Mac)',
+    'Start immediately in browser', 'Yes — no sign-up or download', 'Native app on iOS 18+, iPadOS 18+, macOS 15+',
+    'Scrolling &amp; pacing', 'Fixed speed (px/s), manual pause', 'Voice-following in Mandarin, English, Japanese &amp; Korean, plus manual / fixed-pace modes',
+    'Read over Camera or Zoom', 'Separate browser window only (cannot pin on top)', 'Floating prompt window (test with your camera or meeting app before recording)',
+    'Scripts &amp; sync', 'Kept only in this tab; cleared on reload', 'Saved locally on device; optional iCloud sync across Mac, iPhone &amp; iPad',
+    'Mirror mode &amp; pronunciation', 'Mirror text + pinyin / US English IPA hints', 'Mirror mode + pinyin / English pronunciation hints',
+    'Pricing model', 'Free in browser', 'No subscriptions or in-app purchases (pricing shown in your local App Store)'
+  ]) assert.ok(english.includes(cell), cell);
+  assert.doesNotMatch(english, /one-time purchase/i);
+  assert.ok(english.includes('<a class="section-link" href="/en/">Teleprompter app for iPhone &amp; iPad ↗</a>'));
+  assert.ok(english.includes('Teleprompter for Mac ↗'));
+  assert.ok(english.includes('Voice-following guide ↗'));
+  assert.ok(english.includes('Floating prompt guide ↗'));
+  assert.ok(english.includes('On a Mac, open <a class="download-mac-link" href="https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605?platform=mac">Oralo on the Mac App Store ↗</a>'));
+  assert.ok(english.includes('Availability and pricing are those shown in your local store. The app is not currently available on the App Store in mainland China, because the required filing has not been completed.'));
+  assert.ok(english.includes('id="app-store-link"'));
+  const faqHtml = english.match(/<div class="faq-list">([\s\S]*?)<\/div>/)[1];
+  const faqText = faqHtml.replace(/<[^>]+>/g, '');
+  const faqSchema = JSON.parse(english.match(/id="site-structured-data" type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'].find(n => n['@type'] === 'FAQPage');
+  for (const [question, answer] of content.en.faqs) {
+    assert.ok(faqText.includes(question), question);
+    assert.ok(faqText.includes(answer), answer);
+    assert.equal(faqSchema.mainEntity.find(item => item.name === question).acceptedAnswer.text, answer);
+  }
+  assert.ok(english.includes('<a href="/en/">Oralo app for iPhone, iPad, and Mac</a>'));
+  assert.ok(english.includes('<a href="/en/voice-following/">voice-following guide</a>'));
+  const chinese = read('public/zh/tools/teleprompter/index.html');
+  assert.doesNotMatch(chinese, /prompter-compare|Teleprompter app for iPhone/);
+  assert.ok(chinese.includes('网页版按设定速度滚动。在 iPhone、iPad 和 Mac 上使用 Oralo App，提词会随你的讲话节奏前进。'));
+  assert.ok(chinese.includes('Mac 请使用 Mac App Store 链接：'));
 });
 test('the bilingual homepage links directly to its online tool beside the native download badges',()=>{
  for(const lang of ['zh','en']){

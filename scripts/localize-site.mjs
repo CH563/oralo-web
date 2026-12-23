@@ -205,6 +205,30 @@ function localizeDocument(source, {lang, route, base, catalog, title, heading, d
   return html;
 }
 
+function englishTeleprompterCopyForLocalization(html) {
+  const replacements = [
+    ['The browser tool scrolls at a fixed speed and clears when you close the tab. If you record often or speak live, Oralo for iPhone, iPad, and Mac adds voice following, a floating window, and saved scripts—with no subscriptions or in-app purchases (check your local App Store for availability and pricing).',
+      'The browser scrolls at a fixed speed. With Oralo for iPhone, iPad and Mac, you can pause mid-sentence and let the app follow as you speak. Use a floating window to keep your next line in view.'],
+    ['No. The text is held in the current page, not saved to browser storage or uploaded. Keep a copy before leaving, reloading or changing language. If you want to keep scripts on your device—and optionally sync them across Mac, iPhone, and iPad via iCloud—use the Oralo app for iPhone, iPad, and Mac.',
+      'No. The text is held in the current page, not saved to browser storage or uploaded. Keep a copy before leaving, reloading or changing language.'],
+    ['No. The text is held in the current page, not saved to browser storage or uploaded. Keep a copy before leaving, reloading or changing language. If you want to keep scripts on your device—and optionally sync them across Mac, iPhone, and iPad via iCloud—use the <a href="/en/">Oralo app for iPhone, iPad, and Mac</a>.',
+      'No. The text is held in the current page, not saved to browser storage or uploaded. Keep a copy before leaving, reloading or changing language.'],
+    ['Voice rehearsal reads the script with synthesized speech so you can hear its rhythm. Voice following tracks your own spoken position. This web tool does not provide microphone-based voice following; see the voice-following guide to learn how it works in the Oralo app.',
+      'Voice rehearsal reads the script with synthesized speech so you can hear its rhythm. Voice following tracks your own spoken position. This web tool does not provide microphone-based voice following; see the Oralo app guide for that feature.'],
+    ['Voice rehearsal reads the script with synthesized speech so you can hear its rhythm. Voice following tracks your own spoken position. This web tool does not provide microphone-based voice following; see the <a href="/en/voice-following/">voice-following guide</a> to learn how it works in the Oralo app.',
+      'Voice rehearsal reads the script with synthesized speech so you can hear its rhythm. Voice following tracks your own spoken position. This web tool does not provide microphone-based voice following; see the Oralo app guide for that feature.'],
+    ['On a Mac, open <a class="download-mac-link" href="https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605?platform=mac">Oralo on the Mac App Store ↗</a>',
+      'On a Mac, use this Mac App Store link: <a class="download-mac-link" href="https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605?platform=mac">https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605?platform=mac</a>']
+  ];
+  html = html.replace(/<div class="prompter-compare">[\s\S]*?<\/div>/, '');
+  html = html.replace('<a class="section-link" href="/en/">Teleprompter app for iPhone &amp; iPad ↗</a>', '');
+  for (const [from, to] of replacements) {
+    if (!html.includes(from)) throw Error('English teleprompter localization source is missing expected copy: ' + from.slice(0, 80));
+    html = html.replaceAll(from, to);
+  }
+  return html;
+}
+
 function demoCopy(source, catalog) {
   const result={};
   for(const [key,s] of Object.entries(source)) {
@@ -256,6 +280,9 @@ export async function localizeSite({root,urls,lastmod,locales,samples,product}) 
       const canonical=urlFor(lang,route);
       if(!source)throw Error('Missing source page '+canonical);
       let html=source;
+      // Japanese and Korean teleprompter pages are generated from English.
+      // Keep their original copy when the English tool page adds download-intent structure.
+      if (translated && (lang==='ja'||lang==='ko') && route==='tools/teleprompter/') html=englishTeleprompterCopyForLocalization(html);
       if(translated || isInfo){
         const headline=titles[route]?.[lang]||markets[lang]?.[route]?.[0];
         if(!headline)throw Error('Missing title '+canonical);
@@ -264,7 +291,7 @@ export async function localizeSite({root,urls,lastmod,locales,samples,product}) 
         const originalDescription=JSON.parse(source.match(/<script id="site-structured-data"[^>]*>(.*?)<\/script>/s)[1])['@graph'][1].description;
         const description=markets[lang]?.[route]?.[1]||catalog?.[originalDescription]||(!translated && originalDescription);
         if(!description)throw Error('Missing description '+canonical);
-        html=localizeDocument(source,{lang,route,base:sourceLang,catalog,title,heading,description,ui,titles});
+        html=localizeDocument(html,{lang,route,base:sourceLang,catalog,title,heading,description,ui,titles});
         urls.push(canonical);
         lastmod.set(canonical,'2026-12-21');
       }

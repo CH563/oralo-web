@@ -170,11 +170,11 @@ function guideSection(section, lang) {
     ${section.note ? `<p class="guide-note">${escape(section.note)}</p>` : ''}
   </div>${section.image ? guideImage(section.image, lang) : ''}</section>`;
 }
-function desktopDownload(lang, {home = false, macLinkLabel} = {}) {
+function desktopDownload(lang, {home = false, macLinkLabel, macLead} = {}) {
   const copy = downloads[lang];
   const scan = home
     ? escape(copy.homeScan)
-    : `${escape(copy.scan)}<br>${escape(copy.macLead)}<a class="download-mac-link" href="${escape(product.macStoreUrl)}">${escape(macLinkLabel || product.macStoreUrl)}</a>`;
+    : `${escape(copy.scan)}<br>${escape(macLead ?? copy.macLead)}<a class="download-mac-link" href="${escape(product.macStoreUrl)}">${escape(macLinkLabel || product.macStoreUrl)}</a>`;
   return `<section id="download-transfer" class="desktop-download" aria-labelledby="download-transfer-title" data-download>
     <div class="download-scan"><a href="${escape(appStoreUrl)}"><img src="/assets/app-store-qr.png" width="164" height="164" loading="lazy" alt="${escape(copy.alt)}"></a><div><h3 id="download-transfer-title">${escape(copy.title)}</h3><p>${scan}</p></div></div>
     <label for="app-store-link">${escape(copy.linkLabel)}</label><div class="download-copy-row"><input id="app-store-link" data-download-link type="url" value="${escape(appStoreUrl)}" readonly spellcheck="false" autocomplete="off"><button type="button" data-copy-download data-copied="${escape(copy.copied)}" data-fallback="${escape(copy.fallback)}" hidden>${escape(copy.copy)}</button></div>
@@ -372,10 +372,22 @@ function prompterSettings(copy) {
   };
   return copy.groups.map(group => `<fieldset class="prompter-option-group"><legend>${escape(group.label)}${group.unit ? ` <output id="prompter-${group.name}-value">${escape(group.default)}</output> <span class="prompter-unit">${escape(group.unit)}</span>` : ''}</legend><div class="prompter-segment-row"><span class="prompter-setting-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${icons[group.icon]}</svg></span><div class="prompter-segments">${group.choices.map(([value,label]) => `<label class="prompter-choice"><input type="radio" name="prompter-${group.name}" data-setting="${group.name}" value="${escape(value)}"${value === group.default ? ' checked' : ''} aria-label="${escape(label)}${group.unit ? ` · ${escape(value)} ${escape(group.unit)}` : ''}"><span>${group.name === 'theme' ? `<i class="prompter-swatch swatch-${value}" aria-hidden="true"></i>` : ''}${escape(label)}</span></label>`).join('')}</div></div></fieldset>`).join('');
 }
+const englishPrompterCompare = `<div class="prompter-compare"><table><thead><tr><th scope="col">Need</th><th scope="col">Free online teleprompter (this page)</th><th scope="col">Oralo app (iPhone, iPad &amp; Mac)</th></tr></thead><tbody><tr><th scope="row">Start immediately in browser</th><td>Yes — no sign-up or download</td><td>Native app on iOS 18+, iPadOS 18+, macOS 15+</td></tr><tr><th scope="row">Scrolling &amp; pacing</th><td>Fixed speed (px/s), manual pause</td><td>Voice-following in Mandarin, English, Japanese &amp; Korean, plus manual / fixed-pace modes</td></tr><tr><th scope="row">Read over Camera or Zoom</th><td>Separate browser window only (cannot pin on top)</td><td>Floating prompt window (test with your camera or meeting app before recording)</td></tr><tr><th scope="row">Scripts &amp; sync</th><td>Kept only in this tab; cleared on reload</td><td>Saved locally on device; optional iCloud sync across Mac, iPhone &amp; iPad</td></tr><tr><th scope="row">Mirror mode &amp; pronunciation</th><td>Mirror text + pinyin / US English IPA hints</td><td>Mirror mode + pinyin / English pronunciation hints</td></tr><tr><th scope="row">Pricing model</th><td>Free in browser</td><td>No subscriptions or in-app purchases (pricing shown in your local App Store)</td></tr></tbody></table></div>`;
+function prompterFaqHtml(lang, faqs) {
+  return faqs.map(([q, a]) => {
+    let answer = escape(a);
+    if (lang === 'en') {
+      answer = answer
+        .replace('Oralo app for iPhone, iPad, and Mac', '<a href="/en/">Oralo app for iPhone, iPad, and Mac</a>')
+        .replace('voice-following guide', '<a href="/en/voice-following/">voice-following guide</a>');
+    }
+    return `<details><summary>${escape(q)}</summary><p>${answer}</p></details>`;
+  }).join('\n');
+}
 for (const lang of ['zh', 'en']) {
   const base = contextFor(lang, 'tools/teleprompter');
   const c = {...base, ...prompters[lang]};
-  lastmod.set(c.canonical, '2026-12-15');
+  lastmod.set(c.canonical, lang === 'en' ? '2026-12-23' : '2026-12-15');
   const chrome = blogChrome(base);
   const context = {...c, settingsHtml: prompterSettings(c), iconsHtml:prompterSymbols,
     paletteHtml:c.palettes.map(([value,label])=>`<label class="prompter-palette palette-${value}"><input type="radio" name="prompter-palette" value="${value}"${value==='dark'?' checked':''}><span><b aria-hidden="true">Aa <i>▰</i></b>${escape(label)}</span></label>`).join(''),
@@ -384,7 +396,10 @@ for (const lang of ['zh', 'en']) {
     speechRateHtml:prompterChoices('speech-rate',[['0.75','0.75×'],['1','1×'],['1.25','1.25×'],['1.5','1.5×']],'1'),
     featuresHtml:c.features.map(([title,body])=>`<article><h3>${escape(title)}</h3><p>${escape(body)}</p></article>`).join(''),
     stepsHtml:c.steps.map(([title,body],index)=>`<li id="step-${index+1}"><h3>${escape(title)}</h3><p>${escape(body)}</p></li>`).join(''), siteHeader: chrome(templates.header), siteFooter: chrome(templates.footer),
-    faqHtml: c.faqs.map(([q,a]) => `<details><summary>${escape(q)}</summary><p>${escape(a)}</p></details>`).join('\n'),
+    nextCompare: lang === 'en' ? englishPrompterCompare : '',
+    iphoneAppLink: lang === 'en' ? '<a class="section-link" href="/en/">Teleprompter app for iPhone &amp; iPad ↗</a>' : '',
+    desktopDownload: lang === 'en' ? desktopDownload(lang, {macLead: 'On a Mac, open ', macLinkLabel: 'Oralo on the Mac App Store ↗'}) : desktopDownload(lang),
+    faqHtml: prompterFaqHtml(lang, c.faqs),
     runtimeCopy: JSON.stringify(prompters[lang]).replace(/</g, '\\u003c')};
   const directory = path.join(root, `public/${lang}/tools/teleprompter`);
   await mkdir(directory, {recursive:true});

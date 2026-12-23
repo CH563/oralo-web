@@ -64,7 +64,7 @@
     "zoomNote": "Place notes near the camera",
     "faqTitle": "Before you start",
     "nextTitle": "Want the script to follow your voice?",
-    "nextBody": "The browser scrolls at a fixed speed. With Oralo for iPhone, iPad and Mac, you can pause mid-sentence and let the app follow as you speak. Use a floating window to keep your next line in view.",
+    "nextBody": "The browser tool scrolls at a fixed speed and clears when you close the tab. If you record often or speak live, Oralo for iPhone, iPad, and Mac adds voice following, a floating window, and saved scripts—with no subscriptions or in-app purchases (check your local App Store for availability and pricing).",
     "nextGuide": "Voice-following guide",
     "nextFloating": "Floating prompt guide",
     "nextNote": "The download link does not transfer this script. Copy it into the app yourself.",
@@ -88,7 +88,7 @@
       ],
       [
         "Will my script still be here tomorrow?",
-        "No. The text is held in the current page, not saved to browser storage or uploaded. Keep a copy before leaving, reloading or changing language."
+        "No. The text is held in the current page, not saved to browser storage or uploaded. Keep a copy before leaving, reloading or changing language. If you want to keep scripts on your device—and optionally sync them across Mac, iPhone, and iPad via iCloud—use the Oralo app for iPhone, iPad, and Mac."
       ],
       [
         "How do I use mirror mode?",
@@ -108,7 +108,7 @@
       ],
       [
         "How is voice rehearsal different from voice following?",
-        "Voice rehearsal reads the script with synthesized speech so you can hear its rhythm. Voice following tracks your own spoken position. This web tool does not provide microphone-based voice following; see the Oralo app guide for that feature."
+        "Voice rehearsal reads the script with synthesized speech so you can hear its rhythm. Voice following tracks your own spoken position. This web tool does not provide microphone-based voice following; see the voice-following guide to learn how it works in the Oralo app."
       ]
     ],
     "openReader": "Open reading view",
