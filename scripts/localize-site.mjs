@@ -205,6 +205,13 @@ function localizeDocument(source, {lang, route, base, catalog, title, heading, d
   return html;
 }
 
+function englishYoutubeIndexCardForLocalization(html) {
+  const previous = '<article class="blog-card"><h2><a href="/en/blog/teleprompter-for-youtube/">Teleprompter for YouTube: prepare a script you can say naturally</a></h2><p>A practical YouTube teleprompter setup: write in short takes, place the text near your lens, rehearse the pace and recover from a missed line.</p><p class="blog-dates">Published <time datetime="2026-11-30T17:14:20+08:00">Nov 30, 2026, 17:14</time></p><a class="section-link" href="/en/blog/teleprompter-for-youtube/">Read the guide</a></article>';
+  const next = html.replace(/<article class="blog-card"><h2><a href="\/en\/blog\/teleprompter-for-youtube\/">[\s\S]*?<\/article>/, previous);
+  if (!next.includes(previous)) throw Error('English YouTube blog card localization source is missing the pre-revision card');
+  return next;
+}
+
 function englishTeleprompterCopyForLocalization(html) {
   const replacements = [
     ['The browser tool scrolls at a fixed speed and clears when you close the tab. If you record often or speak live, Oralo for iPhone, iPad, and Mac adds voice following, a floating window, and saved scripts—with no subscriptions or in-app purchases (check your local App Store for availability and pricing).',
@@ -283,12 +290,16 @@ export async function localizeSite({root,urls,lastmod,locales,samples,product}) 
       // Japanese and Korean teleprompter pages are generated from English.
       // Keep their original copy when the English tool page adds download-intent structure.
       if (translated && (lang==='ja'||lang==='ko') && route==='tools/teleprompter/') html=englishTeleprompterCopyForLocalization(html);
+      // Japanese and Korean YouTube pages are generated from English.
+      // Keep the pre-revision English article and blog-index card so those editions stay unchanged.
+      if (translated && (lang==='ja'||lang==='ko') && route==='blog/teleprompter-for-youtube/') html=await read('scripts/youtube-ja-ko-article-source.html');
+      if (translated && (lang==='ja'||lang==='ko') && route==='blog/') html=englishYoutubeIndexCardForLocalization(html);
       if(translated || isInfo){
         const headline=titles[route]?.[lang]||markets[lang]?.[route]?.[0];
         if(!headline)throw Error('Missing title '+canonical);
         const title=headline.includes('Oralo') ? headline:headline+' · Oralo';
         const heading=markets[lang]?.[route]?.[0]||headline;
-        const originalDescription=JSON.parse(source.match(/<script id="site-structured-data"[^>]*>(.*?)<\/script>/s)[1])['@graph'][1].description;
+        const originalDescription=JSON.parse(html.match(/<script id="site-structured-data"[^>]*>(.*?)<\/script>/s)[1])['@graph'][1].description;
         const description=markets[lang]?.[route]?.[1]||catalog?.[originalDescription]||(!translated && originalDescription);
         if(!description)throw Error('Missing description '+canonical);
         html=localizeDocument(html,{lang,route,base:sourceLang,catalog,title,heading,description,ui,titles});

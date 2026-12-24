@@ -4,23 +4,35 @@ locale: en
 slug: teleprompter-for-youtube
 status: published
 reviewStatus: approved
-title: "Teleprompter for YouTube: prepare a script you can say naturally"
-seoTitle: "Teleprompter for YouTube: prepare a script you can say naturally · Oralo"
-description: "A practical YouTube teleprompter setup: write in short takes, place the text near your lens, rehearse the pace and recover from a missed line."
-excerpt: "A practical YouTube teleprompter setup: write in short takes, place the text near your lens, rehearse the pace and recover from a missed line."
+title: "Teleprompter for YouTube Videos: Choose Your Setup on iPhone, iPad, Mac, or Browser"
+seoTitle: "Teleprompter for YouTube Videos: Browser, iPhone, iPad & Mac | Oralo"
+description: "Set up a teleprompter for YouTube videos on desktop browser, iPhone, iPad, or Mac. Compare free fixed-speed scrolling with Oralo's voice-following app."
+excerpt: "Set up a teleprompter for YouTube videos on desktop browser, iPhone, iPad, or Mac. Compare free fixed-speed scrolling with Oralo's voice-following app."
 canonical: https://oralo.fun/en/blog/teleprompter-for-youtube/
 translationUrl: https://oralo.fun/zh/blog/teleprompter-for-youtube/
 draftedAt: 2026-11-30
 datePublished: 2026-11-30T17:14:20+08:00
-dateModified: 2026-12-15
+dateModified: 2026-12-24T20:16:00+08:00
 author: null
 publisher: Oralo
 heroImage: null
 ---
 
-# Teleprompter for YouTube: prepare a script you can say naturally
+# Teleprompter for YouTube Videos: Choose Your Setup on iPhone, iPad, Mac, or Browser
 
-A useful YouTube script gives you somewhere to return when a take goes off course. It does not need to dictate every breath. Start by writing the promise of the video in one sentence, then make each section deliver a part of that promise.
+Looking for a teleprompter for YouTube videos? The right setup depends on what you film with: a desktop browser works for quick fixed-speed reads, while a dedicated app is better when you film on iPhone, use a glass rig, or want the script to wait when you pause.
+
+Below, you can compare Oralo's [free online teleprompter](https://oralo.fun/en/tools/teleprompter/) with the native [Oralo teleprompter app for iPhone, iPad, and Mac](https://oralo.fun/en/), then follow the setup steps for your camera.
+
+## Pick the right YouTube teleprompter setup for your gear
+
+| Your YouTube filming setup | Recommended option | What it does (and its limits) |
+| --- | --- | --- |
+| **Quick desk test or any browser** (Windows, Mac, tablet) | [Free online teleprompter](https://oralo.fun/en/tools/teleprompter/) | Fixed-speed scrolling, adjustable text size and width, and Mirror mode for reflective rigs. No account required. Does not float over other apps and pauses if you switch tabs. |
+| **Filming on iPhone or iPad** (single phone or iPad below camera) | [Oralo for iPhone & iPad](https://oralo.fun/en/) | [Voice-following teleprompter](https://oralo.fun/en/voice-following/) (Mandarin, English, Japanese, Korean), [floating prompt over iPhone Camera](https://oralo.fun/en/floating-prompt/), and Mirror mode for teleprompter rigs. iOS 18 / iPadOS 18+. |
+| **Talking-head or screen tutorials on Mac** | [Oralo teleprompter for Mac](https://oralo.fun/en/teleprompter-for-mac/) | Floating window near your MacBook webcam, voice following, and optional iCloud sync (off by default) to bring scripts from Mac to iPhone or iPad. macOS 15+. |
+
+> **Ready to try the app?** [Download Oralo on the App Store](https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605) — available for iPhone, iPad, and Mac with no subscriptions. (Native app is Apple-only; no Android version.)
 
 [Open the online teleprompter](https://oralo.fun/en/tools/teleprompter/) when you have a short passage ready. The browser tool scrolls at a fixed speed. Your camera or recording app handles the recording separately.
 
@@ -58,13 +70,7 @@ Choose **Normal** under **Text direction** when reading a screen directly. Choos
 
 Full screen can reduce distraction. If you need to see a recording control on the same display, keep a smaller browser window visible instead. Switching to a background tab pauses this tool; it is not a floating overlay above your recording app.
 
-## Fix a missed line without restarting the whole video
-
-Pause the prompter, find the start of the sentence, and leave yourself a moment before speaking again. Finish that thought in a clean take. Your editing workflow can decide where to cut; the teleprompter does not edit or record the video.
-
-If you repeatedly run out of time at the same sentence, shorten it. If the words keep arriving too slowly, increase the speed slightly. Make one change and rehearse again instead of changing the font, width and pace together.
-
-## Using an iPhone or iPad as a teleprompter for YouTube videos
+## Using Oralo on iPhone, iPad, or Mac for YouTube videos
 
 If you film with an iPhone and have an iPad, open the script on the iPad and place it just below the phone lens. Read the opening line and watch the clip back. If your eyes move from side to side, narrow the text or break the line in two.
 
@@ -72,12 +78,31 @@ Filming with one phone? Follow the [floating teleprompter setup for iPhone](http
 
 ![Oralo Prepare screen with the English Project update script and Start speaking button](app-prepare-en-640.webp)
 
-To try voice following, use the [setup guide](https://oralo.fun/en/voice-following/) and rehearse in your actual recording environment. Recognition can be affected by language, distance and other audio. Keep manual controls within reach.
+To try voice following, follow the [voice-following teleprompter setup guide](https://oralo.fun/en/voice-following/) and rehearse in your actual recording environment. Recognition can be affected by language, distance and other audio. Keep manual controls within reach.
 
 You can [download Oralo from the App Store](https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605). Keep your own copy of the script and transfer it yourself; the website does not send it to the app.
+
+Recording a YouTube tutorial or talking-head video on a MacBook? Open [Oralo's floating teleprompter for Mac](https://oralo.fun/en/teleprompter-for-mac/) and place the narrow window directly below your webcam. If you draft scripts on Mac and film on iPhone or iPad, you can turn on iCloud sync in Oralo's settings on each device using the same Apple Account (sync is off by default).
+
+## Fix a missed line without restarting the whole video
+
+Pause the prompter, find the start of the sentence, and leave yourself a moment before speaking again. Finish that thought in a clean take. Your editing workflow can decide where to cut; the teleprompter does not edit or record the video.
+
+If you repeatedly run out of time at the same sentence, shorten it. If the words keep arriving too slowly, increase the speed slightly. Make one change and rehearse again instead of changing the font, width and pace together.
 
 ## Before the final take
 
 Check the framing, capture a short audio sample, and make sure the script is saved somewhere outside this page. The [camera test](https://oralo.fun/en/tools/camera-test/) and [microphone test](https://oralo.fun/en/tools/microphone-test/) can help inspect browser inputs; your recording app can still use different devices or settings.
 
 For the complete take, let the thought lead the delivery. A short pause is easier to work with than rushing through a sentence just because the text is moving.
+
+## Frequently asked questions
+
+### Can I read a teleprompter on the same iPhone I use to film YouTube videos?
+Yes, with a floating window. In Oralo, open your script and start the [floating teleprompter for iPhone](https://oralo.fun/en/floating-prompt/) in **Fixed pace** first, then switch to your Camera app and record a short test clip to confirm both visibility and audio before filming a full video. If you also want voice following while recording video, test it on your own device and recording app first.
+
+### Does Oralo work with a glass beam-splitter teleprompter rig?
+Yes. Both the [free online teleprompter](https://oralo.fun/en/tools/teleprompter/) (under **Text direction → Mirrored**) and the Oralo app on iPhone and iPad support mirrored text. Always check the reflection through your lens before recording.
+
+### Does Oralo require a subscription or upload my YouTube scripts to the cloud?
+Oralo has no subscriptions on the App Store. Scripts are edited and stored locally on your device, and iCloud sync is off by default unless you turn it on. For voice following, on-device speech recognition uses supported system language models (Mandarin, English, Japanese, and Korean); if on-device recognition is unavailable, you can still scroll manually rather than uploading audio to cloud speech recognition.
