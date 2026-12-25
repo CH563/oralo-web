@@ -64,13 +64,14 @@ function languageControls(html,lang) {
 const maczoneBadge = '<a href="https://maczone.app/apps/oralo?ref=badge" target="_blank" rel="noopener"><img src="https://maczone.app/badge.svg?theme=light" alt="Featured on MacZone" width="200" height="54" /></a>';
 const macAppDirectoryBadge = '<a href="https://macapp.directory/apps/oralo-ai-teleprompter-2?ref=badge" target="_blank" rel="noopener"><img src="https://macapp.directory/badge/listed-light.svg" alt="Listed on macapp.directory" width="208" height="54" loading="lazy" /></a>';
 const macAppIndexBadge = '<a href="https://macappindex.com/apps/oralo-ai-teleprompter?ref=badge" target="_blank" title="Oralo: AI Teleprompter on Mac App Index"><img src="https://macappindex.com/apps/oralo-ai-teleprompter/badge.svg?theme=light" alt="Oralo: AI Teleprompter on Mac App Index" height="40" width="160" /></a>';
+const nativeShelfBadge = '<a href="https://nativeshelf.com?ref=badge" target="_blank" title="Featured on NativeShelf.com"><img src="https://nativeshelf.com/badge/laurel-dark.png?v=8" alt="Featured on NativeShelf.com" width="232" height="68" /></a>';
 const builtByIndiesBadge = '<a href="https://builtbyindies.com/products/oralo?utm_source=badge&amp;utm_medium=embed&amp;utm_campaign=live" target="_blank" rel="noopener"><img src="https://builtbyindies.com/badge/cffe4766-92e8-43e3-8c98-4771169e69d5.svg?count=0" alt="BuiltByIndies" width="201" height="60" loading="lazy" /></a>';
 
 // Existing editions retain their authored markup, including the hand-checked
 // punctuation, download badges and consent settings.
 function navigation(html, lang, route) {
   if (route === '') {
-    const badges = (lang === 'zh' || lang === 'en' ? maczoneBadge : '') + macAppDirectoryBadge + macAppIndexBadge + builtByIndiesBadge;
+    const badges = (lang === 'zh' || lang === 'en' ? maczoneBadge : '') + macAppDirectoryBadge + macAppIndexBadge + nativeShelfBadge + builtByIndiesBadge;
     if (!html.includes('</footer>')) throw Error('Missing homepage footer for ' + lang);
     html = html.replace('</footer>', `<span class="footer-badges">${badges}</span></footer>`);
   }
