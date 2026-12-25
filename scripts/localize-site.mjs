@@ -63,12 +63,13 @@ function languageControls(html,lang) {
 // Add directory badges after localization so each homepage gets its own set.
 const maczoneBadge = '<a href="https://maczone.app/apps/oralo?ref=badge" target="_blank" rel="noopener"><img src="https://maczone.app/badge.svg?theme=light" alt="Featured on MacZone" width="200" height="54" /></a>';
 const macAppDirectoryBadge = '<a href="https://macapp.directory/apps/oralo-ai-teleprompter?ref=badge" target="_blank" rel="noopener"><img src="https://macapp.directory/badge/listed-light.svg" alt="Listed on macapp.directory" width="208" height="54" loading="lazy" /></a>';
+const builtByIndiesBadge = '<a href="https://builtbyindies.com/products/oralo?utm_source=badge&amp;utm_medium=embed&amp;utm_campaign=live" target="_blank" rel="noopener"><img src="https://builtbyindies.com/badge/cffe4766-92e8-43e3-8c98-4771169e69d5.svg?count=0" alt="BuiltByIndies" width="201" height="60" loading="lazy" /></a>';
 
 // Existing editions retain their authored markup, including the hand-checked
 // punctuation, download badges and consent settings.
 function navigation(html, lang, route) {
   if (route === '') {
-    const badges = (lang === 'zh' || lang === 'en' ? maczoneBadge : '') + macAppDirectoryBadge;
+    const badges = (lang === 'zh' || lang === 'en' ? maczoneBadge : '') + macAppDirectoryBadge + builtByIndiesBadge;
     if (!html.includes('</footer>')) throw Error('Missing homepage footer for ' + lang);
     html = html.replace('</footer>', `<span class="footer-badges">${badges}</span></footer>`);
   }

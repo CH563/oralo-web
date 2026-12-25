@@ -32,7 +32,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://maczone.app https://macapp.directory/badge/listed-light.svg; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+          "value": "default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://maczone.app https://macapp.directory/badge/listed-light.svg https://builtbyindies.com/badge/cffe4766-92e8-43e3-8c98-4771169e69d5.svg; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
         }
       ]
     },
@@ -41,7 +41,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://macapp.directory/badge/listed-light.svg; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+          "value": "default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://macapp.directory/badge/listed-light.svg https://builtbyindies.com/badge/cffe4766-92e8-43e3-8c98-4771169e69d5.svg; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
         }
       ]
     },
