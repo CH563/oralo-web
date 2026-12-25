@@ -72,7 +72,7 @@ If you present on Zoom regularly on a MacBook or desktop Mac, a browser window t
 
 - **Choose the right mode for live calls**: Oralo supports on-device [voice-following teleprompting](https://oralo.fun/en/voice-following/) (Mandarin, English, Japanese, and Korean), fixed-pace scrolling, and manual controls (`Back`, `Resume`, `Next`).
 - **Test your microphone with Zoom first**: If you try voice following during a call, verify before the meeting that Zoom and Oralo work cleanly with your audio setup. Keep fixed-pace or manual prompting ready so you never rely on microphone behavior alone.
-- **Use iPhone or iPad as a second screen or mobile setup**: On iPhone and iPad, follow the [floating prompt guide](https://oralo.fun/en/floating-prompt/) for the Picture-in-Picture workflow, or enable iCloud sync (off by default) under the same Apple Account to edit on Mac and read on iPad or iPhone. For Mac window controls, see the [support page](/en/support/).
+- **Use iPhone or iPad as a second screen or mobile setup**: On iPhone and iPad, follow the [floating prompt guide](https://oralo.fun/en/floating-prompt/) for the Picture-in-Picture workflow, or enable iCloud sync (off by default) under the same Apple Account to edit on Mac and read on iPad or iPhone. For Mac window controls, see the [support page](https://oralo.fun/en/support/).
 
 The existing English screenshot below shows Oralo's own reading controls and the "Project update" sample. It is not a Zoom integration screenshot or evidence of meeting compatibility.
 
