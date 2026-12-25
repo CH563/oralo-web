@@ -212,6 +212,13 @@ function englishYoutubeIndexCardForLocalization(html) {
   return next;
 }
 
+function englishZoomIndexCardForLocalization(html) {
+  const previous = '<article class="blog-card"><h2><a href="/en/blog/teleprompter-for-zoom/">Teleprompter for Zoom: keep your notes near the camera</a></h2><p>Prepare a brief meeting script, arrange a visible browser window near the webcam and check exactly what the audience can see before sharing.</p><p class="blog-dates">Published <time datetime="2026-11-30T17:14:20+08:00">Nov 30, 2026, 17:14</time></p><a class="section-link" href="/en/blog/teleprompter-for-zoom/">Read the guide</a></article>';
+  const next = html.replace(/<article class="blog-card"><h2><a href="\/en\/blog\/teleprompter-for-zoom\/">[\s\S]*?<\/article>/, previous);
+  if (!next.includes(previous)) throw Error('English Zoom blog card localization source is missing the pre-revision card');
+  return next;
+}
+
 function englishTeleprompterCopyForLocalization(html) {
   const replacements = [
     ['The browser tool scrolls at a fixed speed and clears when you close the tab. If you record often or speak live, Oralo for iPhone, iPad, and Mac adds voice following, a floating window, and saved scripts—with no subscriptions or in-app purchases (check your local App Store for availability and pricing).',
@@ -294,6 +301,10 @@ export async function localizeSite({root,urls,lastmod,locales,samples,product}) 
       // Keep the pre-revision English article and blog-index card so those editions stay unchanged.
       if (translated && (lang==='ja'||lang==='ko') && route==='blog/teleprompter-for-youtube/') html=await read('scripts/youtube-ja-ko-article-source.html');
       if (translated && (lang==='ja'||lang==='ko') && route==='blog/') html=englishYoutubeIndexCardForLocalization(html);
+      // Japanese and Korean Zoom pages are generated from English.
+      // Keep the pre-revision English article and blog-index card so those editions stay unchanged.
+      if (translated && (lang==='ja'||lang==='ko') && route==='blog/teleprompter-for-zoom/') html=await read('scripts/zoom-ja-ko-article-source.html');
+      if (translated && (lang==='ja'||lang==='ko') && route==='blog/') html=englishZoomIndexCardForLocalization(html);
       if(translated || isInfo){
         const headline=titles[route]?.[lang]||markets[lang]?.[route]?.[0];
         if(!headline)throw Error('Missing title '+canonical);

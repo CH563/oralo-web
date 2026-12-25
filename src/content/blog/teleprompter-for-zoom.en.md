@@ -4,25 +4,35 @@ locale: en
 slug: teleprompter-for-zoom
 status: published
 reviewStatus: approved
-title: "Teleprompter for Zoom: keep your notes near the camera"
-seoTitle: "Teleprompter for Zoom: keep your notes near the camera · Oralo"
-description: "Prepare a brief meeting script, arrange a visible browser window near the webcam and check exactly what the audience can see before sharing."
-excerpt: "Prepare a brief meeting script, arrange a visible browser window near the webcam and check exactly what the audience can see before sharing."
+title: "Teleprompter for Zoom Meetings: Keep Your Notes Near the Camera on Mac, iPhone, or Browser"
+seoTitle: "Teleprompter for Zoom Meetings: Mac, iPhone & Browser | Oralo"
+description: "Use a teleprompter for Zoom meetings on Mac, iPhone, iPad, or desktop browser. Compare Oralo's floating Mac app with a free browser window before sharing."
+excerpt: "Use a teleprompter for Zoom meetings on Mac, iPhone, iPad, or desktop browser. Compare Oralo's floating Mac app with a free browser window before sharing."
 canonical: https://oralo.fun/en/blog/teleprompter-for-zoom/
 translationUrl: https://oralo.fun/zh/blog/teleprompter-for-zoom/
 draftedAt: 2026-11-30
 datePublished: 2026-11-30T17:14:20+08:00
-dateModified: 2026-12-15
+dateModified: 2026-12-25T10:19:00+08:00
 author: null
 publisher: Oralo
 heroImage: null
 ---
 
-# Teleprompter for Zoom: keep your notes near the camera
+# Teleprompter for Zoom Meetings: Keep Your Notes Near the Camera on Mac, iPhone, or Browser
 
-On a video call, the hardest part is often moving between the camera, your notes and the people speaking. A short script can help with the opening and the final ask. It should also be easy to pause when someone asks a question.
+On a Zoom call, reading notes from another monitor or looking down at a document breaks eye contact and makes it easy to lose your place after a question. A teleprompter for Zoom meetings keeps short talking points close to your webcam so you can deliver your opening, pause for discussion, and pick up cleanly.
 
-Start with the [online teleprompter](https://oralo.fun/en/tools/teleprompter/) in a separate visible browser window. It is a reading tool, not a Zoom plug-in or an always-on-top overlay.
+Depending on how you join Zoom, you can either use [Oralo's floating teleprompter for Mac](https://oralo.fun/en/teleprompter-for-mac/) (or iPhone and iPad) or start in a separate desktop window with our [free online teleprompter](https://oralo.fun/en/tools/teleprompter/).
+
+## Pick the right Zoom teleprompter setup for your device
+
+| Setup | Best for | Window behavior near Zoom | Reading controls | Start here |
+| --- | --- | --- | --- | --- |
+| **Oralo on Mac / MacBook** | Regular Zoom updates, demos, and slide presentations on desktop | Native floating window you can place just below the webcam over Zoom or slides (not automatically hidden from screen capture) | On-device voice following (4 languages), fixed-pace scrolling, or manual controls | [Download Oralo for Mac](https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605?platform=mac) |
+| **Oralo on iPhone / iPad** | Joining Zoom from a phone or tablet, or reading from a second Apple device | Picture-in-Picture floating prompt on iPhone and iPad | Voice following, fixed-pace, or manual controls; optional iCloud sync across Apple devices | [Download on the App Store](https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605) |
+| **Free browser teleprompter** | Quick one-off calls with no install | Separate visible browser window (not a Zoom plug-in and cannot pin itself above other apps; pauses if the tab is hidden) | Fixed-speed scrolling with adjustable text size and line width | [Open online teleprompter](https://oralo.fun/en/tools/teleprompter/) |
+
+*One App Store purchase covers Mac, iPhone, and iPad under the same Apple Account, with no subscriptions or in-app purchases. Check your local App Store for pricing and availability.*
 
 ## Write only the part you need to deliver
 
@@ -56,6 +66,20 @@ Keep notes in a separate window from the browser content you share. Sharing a br
 
 Before an important call, join a rehearsal with a second device or a colleague and check the audience view. This is a setup checklist, not a claim that a particular Zoom version has been tested with Oralo. The prompter is not automatically hidden from screen capture.
 
+## Using Oralo on Mac, iPhone, or iPad for Zoom meetings
+
+If you present on Zoom regularly on a MacBook or desktop Mac, a browser window that drops behind Zoom every time you click can get in the way. [Oralo for Mac](https://oralo.fun/en/teleprompter-for-mac/) gives you a native floating script window you can narrow and place directly under your webcam, with adjustable text size and background transparency.
+
+- **Choose the right mode for live calls**: Oralo supports on-device [voice-following teleprompting](https://oralo.fun/en/voice-following/) (Mandarin, English, Japanese, and Korean), fixed-pace scrolling, and manual controls (`Back`, `Resume`, `Next`).
+- **Test your microphone with Zoom first**: If you try voice following during a call, verify before the meeting that Zoom and Oralo work cleanly with your audio setup. Keep fixed-pace or manual prompting ready so you never rely on microphone behavior alone.
+- **Use iPhone or iPad as a second screen or mobile setup**: On iPhone and iPad, follow the [floating prompt guide](https://oralo.fun/en/floating-prompt/) for the Picture-in-Picture workflow, or enable iCloud sync (off by default) under the same Apple Account to edit on Mac and read on iPad or iPhone. For Mac window controls, see the [support page](https://oralo.fun/en/support/).
+
+The existing English screenshot below shows Oralo's own reading controls and the "Project update" sample. It is not a Zoom integration screenshot or evidence of meeting compatibility.
+
+![Oralo reading controls with the English Project update practice script](app-reader-controls-en-640.webp)
+
+[Download Oralo for Mac on the App Store](https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605?platform=mac) · [Download for iPhone & iPad](https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605) *(The download link does not carry this page's script into the app.)*
+
 ## Run the opening, then pause for the room
 
 1. Paste the opening into the online tool and adjust **Text size**, **Line width** and **Scroll speed**.
@@ -66,20 +90,19 @@ Before an important call, join a rehearsal with a second device or a colleague a
 
 The reading area supports Space for play and pause when it has focus. Do not expect that shortcut to control the prompter while Zoom or another application has keyboard focus. Use the visible buttons when in doubt.
 
-## When the app is a better fit
-
-The [Oralo teleprompter for Mac](https://oralo.fun/en/teleprompter-for-mac/) offers a native floating prompt, while iPhone and iPad use a different Picture-in-Picture workflow. These are app features; the website does not reproduce them. Use the [floating prompt guide](https://oralo.fun/en/floating-prompt/) for the iPhone and iPad flow, and the [support page](https://oralo.fun/support/?lang=en) for Mac window controls.
-
-The existing English screenshot below shows Oralo’s own reading controls and the “Project update” sample. It is not a Zoom integration screenshot or evidence of meeting compatibility.
-
-![Oralo reading controls with the English Project update practice script](app-reader-controls-en-640.webp)
-
-If you try app voice following, test whether your meeting software and Oralo can use the intended audio setup together. Keep manual prompting available; do not assume a microphone configuration works just because the reading window is visible.
-
-[Download Oralo from the App Store](https://apps.apple.com/app/oralo-ai-teleprompter/id6835449605) to use app-based prompting. The download link does not carry this page’s script into the app.
-
 ## Check the three things your audience needs
 
 Before the call, verify that people can hear you, see the intended content and understand the next action. The [microphone](https://oralo.fun/en/tools/microphone-test/) and [camera](https://oralo.fun/en/tools/camera-test/) browser tests are preparation aids, not substitutes for checking the meeting app’s own settings.
 
 Keep a saved copy of the script outside the webpage. Then let the meeting move at the speed of the discussion, even when that means leaving the prompter paused for most of the call.
+
+## Frequently asked questions
+
+### Can other people on Zoom see my teleprompter when I share my screen?
+They can if you share your entire desktop or the same browser window that holds your script. Neither the browser tool nor Oralo is automatically hidden from screen capture. When presenting slides, share only the dedicated slide show or application window in Zoom, keep your script in a separate window, and confirm the audience view on a second device or with a colleague before the call.
+
+### Can I float a teleprompter over Zoom on a MacBook?
+Yes, with the [Oralo Mac app](https://oralo.fun/en/teleprompter-for-mac/). It provides a native floating window you can place just below the MacBook webcam over Zoom or slides. The [free online teleprompter](https://oralo.fun/en/tools/teleprompter/) runs in a normal browser window, so it cannot pin itself above other apps and pauses if its tab is hidden.
+
+### Can I use voice-following while on a Zoom call?
+You can test Oralo's on-device [voice-following teleprompter](https://oralo.fun/en/voice-following/) with your Zoom audio setup before the call, but do not assume a microphone configuration works without checking first. If your room is noisy or your audio setup conflicts, switch to fixed-pace scrolling or manual controls (`Back`, `Resume`, `Next`) so you stay in control during Q&A.
