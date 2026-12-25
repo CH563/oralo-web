@@ -60,9 +60,18 @@ function languageControls(html,lang) {
     .replace(/(?:<label class="prompter-choice"><input type="radio" name="prompter-speech-language"[^>]*><span>[^<]+<\/span><\/label>)+/g,radios.join(''));
 }
 
+// Add directory badges after localization so each homepage gets its own set.
+const maczoneBadge = '<a href="https://maczone.app/apps/oralo?ref=badge" target="_blank" rel="noopener"><img src="https://maczone.app/badge.svg?theme=light" alt="Featured on MacZone" width="200" height="54" /></a>';
+const macAppDirectoryBadge = '<a href="https://macapp.directory/apps/oralo-ai-teleprompter?ref=badge" target="_blank" rel="noopener"><img src="https://macapp.directory/badge/listed-light.svg" alt="Listed on macapp.directory" width="208" height="54" loading="lazy" /></a>';
+
 // Existing editions retain their authored markup, including the hand-checked
 // punctuation, download badges and consent settings.
 function navigation(html, lang, route) {
+  if (route === '') {
+    const badges = (lang === 'zh' || lang === 'en' ? maczoneBadge : '') + macAppDirectoryBadge;
+    if (!html.includes('</footer>')) throw Error('Missing homepage footer for ' + lang);
+    html = html.replace('</footer>', `<span class="footer-badges">${badges}</span></footer>`);
+  }
   const canonical=urlFor(lang,route);
   const alternates=languages.map(code=>'<link rel="alternate" hreflang="'+editions[code].tag+'" href="'+urlFor(code,route)+'">');
   alternates.push('<link rel="alternate" hreflang="x-default" href="'+urlFor('en',route)+'">');
@@ -197,7 +206,7 @@ function localizeDocument(source, {lang, route, base, catalog, title, heading, d
     for(const child of el.childNodes||[])visit(child);
   }
   visit(doc);
-  let html=serialize(doc).replace(/<a href="https:\/\/maczone\.app\/apps\/oralo\?ref=badge"[^>]*><img [^>]+><\/a>/,'').replace(/<script src="\/information.js" defer=""><\/script>/g,'');
+  let html=serialize(doc).replace(/<script src="\/information.js" defer=""><\/script>/g,'');
   if(isInfo){
     const extra='<meta property="og:title" content="'+escape(title)+'"><meta property="og:description" content="'+escape(description)+'"><meta property="og:type" content="website">';
     html=html.replace('</head>',extra+'</head>');

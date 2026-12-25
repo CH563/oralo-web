@@ -152,11 +152,36 @@ test('MacZone badge is only in the Chinese and English homepage footers', () => 
   const homepage = policies.find(entry => entry.source === '/:lang(zh|en)(/)?');
   assert.ok(homepage);
   const homepagePolicy = homepage.headers.find(header => header.key === 'Content-Security-Policy').value;
-  assert.match(homepagePolicy, /img-src 'self' data: https:\/\/www\.googletagmanager\.com https:\/\/\*\.google-analytics\.com https:\/\/maczone\.app;/);
+  assert.match(homepagePolicy, /img-src 'self' data: https:\/\/www\.googletagmanager\.com https:\/\/\*\.google-analytics\.com https:\/\/maczone\.app https:\/\/macapp\.directory\/badge\/listed-light\.svg;/);
   for (const entry of policies) {
     if (entry === homepage) continue;
     assert.equal(entry.headers.find(header => header.key === 'Content-Security-Policy').value.includes('maczone.app'), false, entry.source);
   }
+});
+
+test('macapp.directory appears once on each homepage and only those pages can load its SVG', () => {
+  const homes = new Set(['zh', 'en', 'zh-hant', 'ja', 'ko'].map(lang => lang + '/index.html'));
+  const badge = '<a href="https://macapp.directory/apps/oralo-ai-teleprompter?ref=badge" target="_blank" rel="noopener"><img src="https://macapp.directory/badge/listed-light.svg" alt="Listed on macapp.directory" width="208" height="54" loading="lazy" /></a>';
+  for (const file of readdirSync(new URL('../public', import.meta.url), {recursive:true})) {
+    if (!file.endsWith('.html')) continue;
+    const html = read('public/' + file);
+    if (homes.delete(file.replaceAll('\\','/'))) {
+      const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0];
+      assert.ok(footer?.includes('<span class="footer-badges">') && footer.includes(badge), file);
+      assert.ok(!html.replace(badge, '').includes('macapp.directory'), file);
+    } else {
+      assert.doesNotMatch(html, /macapp\.directory|footer-badges/, file);
+    }
+  }
+  assert.equal(homes.size, 0);
+  const sources = [];
+  for (const {source,headers} of JSON.parse(read('vercel.json')).headers) {
+    const policy = headers.find(h => h.key === 'Content-Security-Policy')?.value;
+    if (!policy?.includes('macapp.directory')) continue;
+    assert.match(policy, /img-src [^;]* https:\/\/macapp\.directory\/badge\/listed-light\.svg;/);
+    sources.push(source);
+  }
+  assert.deepEqual(sources.sort(), ['/:lang(zh-hant|ja|ko)(/)?', '/:lang(zh|en)(/)?'].sort());
 });
 
 test('both languages explain sync, deletion and microphone-free previews for 1.1', () => {

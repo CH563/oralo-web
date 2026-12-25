@@ -222,7 +222,6 @@ for (const lang of ['en', 'zh']) {
 }
 const urls=[];
 const lastmod = new Map(['privacy', 'support'].map(page => [`${origin}/${page}/`, '2026-12-19']));
-const maczoneBadge = '<a href="https://maczone.app/apps/oralo?ref=badge" target="_blank" rel="noopener"><img src="https://maczone.app/badge.svg?theme=light" alt="Featured on MacZone" width="200" height="54" /></a>';
 function chromeFor(lang, paths = {}) {
   const context = {...contextFor(lang), ...paths};
   return {
@@ -250,9 +249,7 @@ function macDecisionModules(lang, copy) {
 }
 for (const lang of ['zh','en']) {
   const c=contextFor(lang);
-  const homeFooter = render(templates.footer, c).replace('</footer>', `${maczoneBadge}</footer>`);
-  if (!homeFooter.endsWith(`${maczoneBadge}</footer>`)) throw new Error('MacZone badge was not inserted into the homepage footer');
-  const homeChrome = {header: renderHomeHeader(c), footer: homeFooter};
+  const homeChrome = {header: renderHomeHeader(c), footer: render(templates.footer, c)};
   await mkdir(path.join(root,`public/${lang}`),{recursive:true});
   await writeFile(path.join(root,`public/${lang}/index.html`),document(c,render(templates.home,{...c, ...homeRelease(c), ...homePageExtras(lang, c), desktopDownload:desktopDownload(lang,{home:true}), siteHeader:homeChrome.header, siteFooter:homeChrome.footer}),true));
   urls.push(c.canonical);
