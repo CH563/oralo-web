@@ -44,7 +44,37 @@ test('all six pages contain localized content and reciprocal SEO metadata withou
       assert.ok(html.includes('The app is not currently available on the App Store in mainland China, because the required filing has not been completed.'));
       assert.ok(html.includes('Availability and pricing are those shown in your local store.'));
     }
-    assert.equal((html.match(/<details>/g) || []).length, guide ? 3 : route === '/en/' ? 9 : 8);
+    if (route === '/en/floating-prompt/') {
+      assert.ok(html.includes(`<title>${escape(guide.fields.title)}</title>`));
+      assert.ok(html.includes(`property="og:title" content="${escape(guide.fields.title)}"`));
+      assert.ok(html.includes(`property="og:description" content="${escape(guide.fields.description)}"`));
+      assert.ok(html.includes(`name="twitter:title" content="${escape(guide.fields.title)}"`));
+      assert.ok(html.includes(`name="twitter:description" content="${escape(guide.fields.description)}"`));
+      assert.ok(html.includes('FLOATING TELEPROMPTER · IPHONE &amp; IPAD'));
+      assert.ok(html.includes('Download on the App Store'));
+      assert.ok(html.includes('Jump to setup steps ↓'));
+      assert.ok(html.includes('href="#sample"'));
+      assert.ok(html.includes('<a href="/en/teleprompter-for-mac/">Teleprompter for Mac &amp; MacBook</a>'));
+      assert.ok(html.includes(escape(guide.comparison.title)));
+      assert.ok(html.includes('<a href="#compatibility">What has actually been checked</a>'));
+      assert.ok(html.includes('id="compatibility"'));
+      assert.ok(html.includes('<a href="/en/teleprompter-for-mac/">Teleprompter for Mac &amp; MacBook guide</a>'));
+      assert.ok(html.includes('Oralo 1.0 (13)'));
+      assert.ok(html.includes('iPhone 15 Pro'));
+      assert.ok(html.includes('iOS 18.1'));
+      assert.ok(html.includes('20 Nov 2026'));
+      assert.ok(html.includes('Oralo 1.0 (14)'));
+      assert.ok(html.includes('21 Nov 2026'));
+      assert.doesNotMatch(html, /\[Teleprompter for Mac/);
+      const graph = JSON.parse(html.match(/id="site-structured-data" type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+      const page = graph.find(node => node['@type'] === 'WebPage');
+      const crumbs = graph.find(node => node['@type'] === 'BreadcrumbList');
+      assert.equal(page.name, guide.fields.title);
+      assert.equal(page.description, guide.fields.description);
+      assert.equal(crumbs.itemListElement.at(-1).name, guide.fields.H1);
+      assert.equal(graph.some(node => node['@type'] === 'SoftwareApplication'), false);
+    }
+    assert.equal((html.match(/<details>/g) || []).length, route === '/en/floating-prompt/' ? 4 : guide ? 3 : route === '/en/' ? 9 : 8);
     assert.doesNotMatch(html, /\{\{|googletagmanager|google-analytics|来源：|不要写成|You have confirmed/);
     for (const [, reference] of html.matchAll(/(?:href|src|poster)="([^"]+)"/g)) {
       const url = new URL(reference.replaceAll('&amp;', '&'), origin + route);

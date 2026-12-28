@@ -167,7 +167,7 @@ function guideSection(section, lang) {
     ${section.intro ? `<p class="guide-section-intro">${escape(section.intro)}</p>` : ''}
     ${section.steps ? entries(section.steps, true) : ''}${section.items ? entries(section.items, false) : ''}${section.macGuide ? `\n    <p class="guide-section-intro">${guideRichText(section.macGuide)}</p>` : ''}
     ${evidence ? `<div class="guide-evidence"><table><caption>${escape(section.title)}</caption><thead><tr>${evidence.headers.map(label => `<th scope="col">${escape(label)}</th>`).join('')}</tr></thead><tbody>${evidence.rows.map(row => `<tr>${row.map((cell, index) => index === 0 ? `<th scope="row">${escape(cell)}</th>` : `<td><span class="guide-evidence-label" aria-hidden="true">${escape(evidence.headers[index])}</span>${escape(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}
-    ${section.note ? `<p class="guide-note">${escape(section.note)}</p>` : ''}
+    ${section.note ? `<p class="guide-note">${guideRichText(section.note)}</p>` : ''}
   </div>${section.image ? guideImage(section.image, lang) : ''}</section>`;
 }
 function desktopDownload(lang, {home = false, macLinkLabel, macLead} = {}) {
@@ -191,6 +191,16 @@ function guideDecision(decision) {
     <ul class="guide-checks">${decision.points.map(point => `<li><h3>${escape(point.title)}</h3><p>${guideRichText(point.text)}</p></li>`).join('')}</ul>
   </div></section>`;
 }
+function guideComparison(comparison) {
+  if (!comparison) return '';
+  const id = comparison.id || 'modes';
+  const headers = comparison.headers;
+  return `<section id="${escape(id)}" class="guide-block guide-comparison" aria-labelledby="${escape(id)}-title"><div class="guide-copy"><h2 id="${escape(id)}-title">${escape(comparison.title)}</h2>
+    <p class="guide-section-intro">${escape(comparison.intro)}</p>
+    <div class="guide-evidence"><table><caption>${escape(comparison.title)}</caption><thead><tr>${headers.map(label => `<th scope="col">${escape(label)}</th>`).join('')}</tr></thead><tbody>${comparison.rows.map(row => `<tr>${row.map((cell, index) => index === 0 ? `<th scope="row"><strong>${escape(cell)}</strong></th>` : `<td><span class="guide-evidence-label" aria-hidden="true">${escape(headers[index])}</span>${escape(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    ${comparison.note ? `<p class="guide-note">${guideRichText(comparison.note)}</p>` : ''}
+  </div></section>`;
+}
 function guideBody(lang, slug, c) {
   const page = guides[slug][lang];
   const floating = slug === 'floating-prompt';
@@ -199,18 +209,20 @@ function guideBody(lang, slug, c) {
   const otherLabel = floating ? c.voiceLearn : c.floatingLearn;
   const badge = `<a class="app-store-badge" href="${c.appStoreUrl}"><img src="/assets/app-store-badge.svg" alt="${escape(c.downloadLabel)}" width="120" height="40"></a>`;
   const macBadge = page.macStoreLabel ? `<a class="app-store-badge mac-store-badge" href="${escape(c.macStoreUrl)}"><img src="/assets/badge-download-on-the-mac-app-store.svg" alt="Download on the Mac App Store" width="156" height="40"></a>` : '';
+  const heroDownload = page.heroDownloadLabel ? `<a class="button" href="${c.appStoreUrl}">${escape(page.heroDownloadLabel)}</a>` : `${badge}${macBadge}`;
   const specBar = page.specBar ? `<p class="guide-spec">${escape(page.specBar)}</p>` : '';
+  const heroNote = page.heroNote ? `<p class="guide-spec">${guideRichText(page.heroNote)}</p>` : '';
   const related = page.relatedLinks ? `<nav class="guide-related" aria-label="${escape(c.guideRelated)}">${page.relatedLinks.map(link => `<a class="section-link" href="${escape(link.href)}">${escape(link.label)}</a>`).join('')}</nav>` : '';
   const chrome = html => render(html,c).replace(/href="#(.*?)"/g,`href="${c.homePath}#$1"`);
   return `
 <a class="skip" href="#main">${escape(c.skip)}</a>
 ${chrome(templates.header)}
 <main id="main" class="wrap guide-page">
-  <div class="guide-heading"><nav class="guide-back guide-breadcrumb" aria-label="${escape(c.breadcrumbLabel)}"><a href="${c.homePath}">${escape(c.breadcrumbHome)}</a><span aria-hidden="true">›</span><span aria-current="page">${escape(page.fields.H1)}</span></nav><span class="kicker">${escape(guide.label)}</span><h1>${escape(page.fields.H1)}</h1><p class="guide-intro">${escape(page.paragraphs[0])}</p><div class="guide-actions">${badge}${macBadge}<a class="section-link" href="#sample">${escape(guide.startLabel)} ↓</a></div>${specBar}</div>${page.decision ? `\n  ${guideDecision(page.decision)}` : ''}
+  <div class="guide-heading"><nav class="guide-back guide-breadcrumb" aria-label="${escape(c.breadcrumbLabel)}"><a href="${c.homePath}">${escape(c.breadcrumbHome)}</a><span aria-hidden="true">›</span><span aria-current="page">${escape(page.fields.H1)}</span></nav><span class="kicker">${escape(guide.label)}</span><h1>${escape(page.fields.H1)}</h1><p class="guide-intro">${escape(page.paragraphs[0])}</p><div class="guide-actions">${heroDownload}<a class="section-link" href="#sample">${escape(guide.startLabel)} ↓</a></div>${specBar}${heroNote}</div>${page.decision ? `\n  ${guideDecision(page.decision)}` : ''}${page.comparison ? `\n  ${guideComparison(page.comparison)}` : ''}
   <nav class="guide-contents" aria-label="${escape(guide.contentsLabel)}"><span>${escape(guide.contentsLabel)}</span><ul><li><a href="#sample">${escape(samples[lang].title)}</a></li>${guide.sections.map(section => `<li><a href="#${escape(section.id)}">${escape(section.title)}</a></li>`).join('')}</ul></nav>
   ${guideSample(lang, page.sampleTransition)}
   <article class="guide-article">${guide.sections.map(section => guideSection(section, lang)).join('\n')}</article>
-  <section id="faq" class="guide-faq"><h2>${escape(c.guideFaqTitle)}</h2><div class="faq-list">${page.faqs.map(([q,a])=>`<details><summary>${escape(q)}</summary><p>${escape(a)}</p></details>`).join('\n')}</div></section>
+  <section id="faq" class="guide-faq"><h2>${escape(c.guideFaqTitle)}</h2><div class="faq-list">${page.faqs.map(([q,a])=>`<details><summary>${escape(q)}</summary><p>${guideRichText(a)}</p></details>`).join('\n')}</div></section>
   <section class="guide-cta"><span class="kicker">${escape(c.guideRelated)}</span><h2>${escape(c.guideCtaTitle)}</h2>${badge}<p>${escape(c.guideCtaNote)}</p>${desktopDownload(lang, {macLinkLabel: page.macStoreLabel})}${related}<a class="section-link" href="${otherPath}">${escape(otherLabel)} ↗</a></section>
 </main>
 ${chrome(templates.footer)}

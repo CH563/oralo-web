@@ -7,6 +7,7 @@
 .guide-actions{display:flex;align-items:center;gap:26px;flex-wrap:wrap;margin-top:28px}
 .guide-actions .section-link{margin:0;font-size:14px}
 .guide-spec{margin:22px 0 0;font-size:14px;line-height:1.7;color:var(--muted);max-width:760px}
+.guide-heading .guide-spec a,.guide-comparison a,.guide-faq a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 .guide-decision{padding-top:8px}
 .guide-related{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 22px;margin-top:22px}
 .guide-related .section-link{margin:0;font-size:14px}

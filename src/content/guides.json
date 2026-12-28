@@ -462,13 +462,49 @@
     },
     "en": {
       "fields": {
-        "title": "Floating Teleprompter for iPhone & iPad | Oralo",
-        "description": "Read a script while recording on iPhone or iPad with a floating teleprompter. Set up Picture in Picture and test your camera and microphone before a take.",
-        "H1": "Floating teleprompter for iPhone & iPad"
+        "title": "Floating Teleprompter App for iPhone & iPad (PiP) | Oralo",
+        "description": "Float your script over Camera and other apps on iPhone or iPad with Picture in Picture. Choose fixed pace or voice following. One download, no subscriptions.",
+        "H1": "Floating teleprompter app for iPhone & iPad."
       },
       "paragraphs": [
-        "To read a script while recording video on an iPhone, open a floating prompt in Oralo, then switch to your camera app. Try Fixed pace first. It leaves the microphone available for recording. Check that the prompt stays visible and play back a short clip before you start."
+        "Keep a Picture-in-Picture script window over Camera or other apps while you record. Choose steady fixed-pace scrolling or voice following that waits when you pause—with no subscriptions."
       ],
+      "heroDownloadLabel": "Download on the App Store",
+      "heroNote": [
+        "Requires iOS 18 or later. Need a floating window on macOS? See ",
+        {"href": "/en/teleprompter-for-mac/", "text": "Teleprompter for Mac & MacBook"},
+        "."
+      ],
+      "comparison": {
+        "id": "modes",
+        "title": "Two floating modes: fixed pace vs. voice follow",
+        "intro": "Oralo uses system Picture in Picture on iPhone and iPad so your script stays in a movable, resizable window after you switch apps. Pick the mode that fits your recording setup:",
+        "headers": [
+          "Mode",
+          "How it moves",
+          "Microphone use",
+          "Best starting point"
+        ],
+        "rows": [
+          [
+            "Fixed pace",
+            "Scrolls at the speed you set after a 3-second countdown",
+            "Does not use the microphone",
+            "Start here if you want to leave the microphone fully free for your camera or recording app"
+          ],
+          [
+            "Voice follow",
+            "Follows your speech and holds your place when you pause or go off script",
+            "Uses the microphone (prepared in Oralo before switching apps)",
+            "Best when your pace changes mid-take and you want the script to wait for you"
+          ]
+        ],
+        "note": [
+          "Fixed pace and Voice follow are separate modes. If another app interrupts microphone input, Voice follow holds your place rather than silently switching to timed scrolling. Compatibility varies by device, iOS version, and target app—record a short test clip before an important take (see ",
+          {"href": "#compatibility", "text": "What has actually been checked"},
+          " below)."
+        ]
+      },
       "faqs": [
         [
           "Where do I find Floating prompt?",
@@ -481,12 +517,20 @@
         [
           "Does returning to Oralo keep the microphone running?",
           "No. Returning pauses the prompt and stops voice capture. Check voice following again in Oralo before reopening the window and switching apps. If another app repeatedly interrupts input, try Fixed pace, which uses no microphone."
+        ],
+        [
+          "Does Oralo also offer a floating teleprompter on Mac?",
+          [
+            "Yes. On macOS 15 or later, Oralo runs as a floating window you can place near your MacBook webcam or external camera. See the ",
+            {"href": "/en/teleprompter-for-mac/", "text": "Teleprompter for Mac & MacBook guide"},
+            " for details."
+          ]
         ]
       ],
       "guide": {
-        "label": "STEP-BY-STEP GUIDE",
+        "label": "FLOATING TELEPROMPTER · IPHONE & IPAD",
         "contentsLabel": "In this guide",
-        "startLabel": "Start with the sample",
+        "startLabel": "Jump to setup steps",
         "sections": [
           {
             "id": "prepare",
