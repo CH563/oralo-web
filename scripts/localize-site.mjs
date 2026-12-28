@@ -318,6 +318,9 @@ export async function localizeSite({root,urls,lastmod,locales,samples,product}) 
       // Keep the pre-revision English article and blog-index card so those editions stay unchanged.
       if (translated && (lang==='ja'||lang==='ko') && route==='blog/teleprompter-for-zoom/') html=await read('scripts/zoom-ja-ko-article-source.html');
       if (translated && (lang==='ja'||lang==='ko') && route==='blog/') html=englishZoomIndexCardForLocalization(html);
+      // Japanese and Korean floating-prompt pages are generated from English.
+      // Keep the pre-revision English guide so those editions stay unchanged.
+      if (translated && (lang==='ja'||lang==='ko') && route==='floating-prompt/') html=await read('scripts/floating-prompt-ja-ko-article-source.html');
       if(translated || isInfo){
         const headline=titles[route]?.[lang]||markets[lang]?.[route]?.[0];
         if(!headline)throw Error('Missing title '+canonical);
